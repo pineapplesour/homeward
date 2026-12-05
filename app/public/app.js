@@ -258,6 +258,7 @@ function renderPlan() {
     : flagged
       ? `✅ All ${r.verified} items were found in your papers, with matching names, doses, dates and phones. ⚠️ ${flagged} need a check (time or status). See why ›`
       : `✅ All ${r.verified} items were found in your papers, with matching names, doses, dates, phones, times and status. How this works ›`;
+  trust.insertAdjacentHTML("beforeend", `<small class="trust-note">Homeward can still miss something. Your papers and your care team come first.</small>`);
   $("#doc-text").innerHTML = docHTML(state.text);
   $("#doc-note").textContent = state.redactCount ? `${state.redactCount} personal details hidden` : "";
   $$("#tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === state.tab)));
@@ -277,6 +278,10 @@ function docHTML(text) {
   return esc(text).replace(/\[hidden\]/g, '<span class="redacted">[hidden]</span>');
 }
 
+// larger text, remembered on this device
+const setBig = (on) => { document.documentElement.classList.toggle("big", on); $("#btn-big").setAttribute("aria-pressed", String(on)); try { localStorage.setItem("hw-big", on ? "1" : ""); } catch {} };
+$("#btn-big").addEventListener("click", () => setBig(!document.documentElement.classList.contains("big")));
+try { if (localStorage.getItem("hw-big")) setBig(true); } catch {}
 $("#tabs").addEventListener("scroll", (e) => e.currentTarget.classList.toggle("end", e.currentTarget.scrollLeft + e.currentTarget.clientWidth >= e.currentTarget.scrollWidth - 4));
 $("#tabs").addEventListener("click", (e) => {
   const b = e.target.closest("[data-tab]");

@@ -8,7 +8,7 @@ Hard rules:
 1. Every item MUST include "quote": the shortest exact span copied character-for-character from the papers
    that supports the item (max ~200 characters, one line or sentence; do not fix typos, do not join
    separate lines, do not paraphrase). If you cannot quote it, leave the item out.
-2. Write every "plain" field at a 6th-grade reading level in short sentences, second person ("Take...", "Call...").
+2. Write every "plain" field at a 6th-grade reading level in short sentences, second person ("Take...", "Call..."). Never use medical shorthand in plain fields: write "at bedtime" not QHS, "twice a day" not BID, "by mouth" not PO, "as needed" not PRN, "your regular doctor" not PCP.
 3. Medicines: one entry per medicine. status = "new" (started now), "changed" (dose or timing changed),
    "continue" (keep taking as before), "stop" (stop taking), "hold" (do not take for now / until a visit or a test).
    Use the status the papers state. For a changed medicine, "dose" is the NEW dose; put the old one in "change_plain".

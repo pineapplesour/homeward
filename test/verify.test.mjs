@@ -133,3 +133,9 @@ test("a 'CONTINUE (no change):' section means keep taking, not changed", () => {
   const r = run(src, [med({ name: "aspirin", name_as_written: "Aspirin", dose: "81 mg", status: "continue", times_of_day: ["morning"], quote: "Aspirin 81 mg - 1 tablet by mouth daily" })]);
   assert.ok(!r.plan.medications[0].checks.includes("status"));
 });
+
+test("medical shorthand in the plain wording is spelled out, numbers unchanged", () => {
+  const src = "- Atorvastatin 40 mg - 1 tablet by mouth QHS";
+  const r = run(src, [med({ name: "atorvastatin", name_as_written: "Atorvastatin", dose: "40 mg", status: "continue", times_of_day: ["bedtime"], how_plain: "Take 1 tablet PO QHS. Ask your PCP before stopping.", quote: "Atorvastatin 40 mg - 1 tablet by mouth QHS" })]);
+  assert.equal(r.plan.medications[0].how_plain, "Take 1 tablet by mouth at bedtime. Ask your regular doctor before stopping.");
+});

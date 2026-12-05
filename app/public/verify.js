@@ -371,6 +371,22 @@ export const KINDS = ["medications", "followups", "warning_911", "warning_call",
 
 // Returns { plan, report }. plan keeps verified items (each with .source {start,end,exact});
 // report.unverified lists dropped items with the reason, report counts everything.
+// Medical shorthand the AI sometimes leaves in the plain-language wording. Replaced word for word, so no number changes.
+const SHORTHAND = [
+  [/\bQHS\b|\bq\.?h\.?s\.?(?=\s|$|[,;)])/g, "at bedtime"], [/\bHS\b/g, "at bedtime"], [/\bBID\b|\bb\.i\.d\.?/g, "twice a day"], [/\bTID\b|\bt\.i\.d\.?/g, "three times a day"],
+  [/\bQID\b|\bq\.i\.d\.?/g, "four times a day"], [/\bQD\b|\bq\.d\.?(?=\s)/g, "once a day"], [/\bQAM\b/g, "every morning"], [/\bQPM\b/g, "every evening"],
+  [/\bq\s?(\d{1,2})(?:-(\d{1,2}))?\s?(?:h|hr|hrs)\b/gi, (m, a, b) => `every ${a}${b ? ` to ${b}` : ""} hours`], [/\bPO\b/g, "by mouth"], [/\bPRN\b/g, "as needed"],
+  [/\bPCP\b/g, "your regular doctor"], [/\bSL\b/g, "under the tongue"], [/\b(?:SubQ|SQ|SC)\b/g, "under the skin"], [/\bNPO\b/g, "nothing to eat or drink"],
+  [/\bw\/(?=\s|[a-z])/g, "with "], [/\bAC\b/g, "before meals"], [/\bPC\b/g, "after meals"],
+];
+export function plainWords(t) {
+  if (typeof t !== "string") return t;
+  let out = t;
+  for (const [re, to] of SHORTHAND) out = out.replace(re, to);
+  return out.replace(/\bby mouth by mouth\b/g, "by mouth").replace(/\b(?:your|the|a|an|my) your regular doctor\b/gi, "your regular doctor").replace(/\s{2,}/g, " ");
+}
+const PLAIN_FIELDS = ["how_plain", "change_plain", "sign_plain", "plain", "why_plain", "purpose_plain"];
+
 export function verifyPlan(source, plan) {
   const out = { ...plan };
   const unverified = [];
@@ -401,6 +417,7 @@ export function verifyPlan(source, plan) {
       if (found.some((l) => !l.exact)) fuzzy++;
       verified++;
       const kept1 = { ...item, source: found, checks: flags };
+      for (const f of PLAIN_FIELDS) if (kept1[f]) kept1[f] = plainWords(kept1[f]);
       if (amounts && amounts.length) { kept1.dose = dropAmounts(item.dose, amounts); kept1.dose_trimmed = true; }
       if (flags.includes("hold")) {
         kept1.status = "hold";

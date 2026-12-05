@@ -28,14 +28,16 @@
   "gold_911": 35,
   "pred_911": 31,
   "gold_call": 40,
-  "pred_call": 36
+  "pred_call": 36,
+  "call_911_signs_shown": "34 of 35",
+  "call_team_signs_shown": "40 of 40"
  },
  "unclear_questions": 15,
  "stress_misses": {
   "times of day moved (e.g. morning -> evening)": [
    "h05-cellulitis-sliding-scale: {\"name\":\"cephalexin\",\"name_as_written\":\"Cephalexin\",\"dose\":\"500 mg\",\"how_plain\":\"Take 1 capsule by mouth every 6 hours.\",\"times_of_day\":[\"noon\",\"evening\",\"bedti",
    "h06-dvt-rivaroxaban: {\"name\":\"rivaroxaban\",\"name_as_written\":\"rivaroxaban 20 mg tablet\",\"dose\":\"20 mg\",\"how_plain\":\"Starting Jan 11, take one tablet by mouth once a day with your ev",
-   "h07-hip-fracture-opioid-bowel: {\"name\":\"acetaminophen\",\"name_as_written\":\"Acetaminophen\",\"dose\":\"500 mg, 2 tablets (1000 mg)\",\"how_plain\":\"Take 2 tablets by mouth q8h scheduled at 6 AM, 2 PM "
+   "h07-hip-fracture-opioid-bowel: {\"name\":\"acetaminophen\",\"name_as_written\":\"Acetaminophen\",\"dose\":\"500 mg, 2 tablets (1000 mg)\",\"how_plain\":\"Take 2 tablets by mouth every 8 hours scheduled at 6"
   ],
   "one extra daily dose added": [
    "h06-dvt-rivaroxaban: {\"name\":\"rivaroxaban\",\"name_as_written\":\"rivaroxaban 20 mg tablet\",\"dose\":\"20 mg\",\"how_plain\":\"Starting Jan 11, take one tablet by mouth once a day with your ev"
@@ -176,6 +178,9 @@
     "cephalexin:500 mg vs 500 mg (1 capsule)",
     "insulin lispro:sliding scale vs per sliding scale (0-8 units)",
     "metformin:1000 mg vs 1000 mg (1 tablet)"
+   ],
+   "missedWarnings": [
+    "warning_911: blood sugar under 70 with confusion, unable to swallow, or not improving after two treatments"
    ]
   },
   {

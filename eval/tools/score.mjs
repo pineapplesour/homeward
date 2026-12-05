@@ -60,6 +60,17 @@ for (const id of notes) {
   }
   acc.w911g += gold.warning_911.length; acc.w911p += plan.warning_911.length;
   acc.wcallg += gold.warning_call.length; acc.wcallp += plan.warning_call.length;
+  // warning-sign recall: a gold sign is covered when one shown item's quote (or plain wording) has most of its content words
+  const STOPW = new Set(["or", "and", "the", "a", "an", "of", "in", "to", "with", "your", "you", "for", "more", "than", "that", "is", "at", "on", "if", "any", "new", "be", "are"]);
+  const cw = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9. ]+/g, " ").split(/\s+/).filter((w) => w && !STOPW.has(w)).map((w) => w.replace(/(ing|es|s|ed)$/, ""));
+  const covers = (item, g) => { const have = new Set(cw([].concat(item.quote || []).join(" ") + " " + (item.sign_plain || item.plain || ""))); const need = cw(g); return need.length && need.filter((w) => have.has(w)).length / need.length >= 0.6; };
+  for (const [list, other, key] of [["warning_911", "warning_call", "w911"], ["warning_call", "warning_911", "wcall"]]) {
+    for (const g of gold[list]) {
+      if ((plan[list] || []).some((it) => covers(it, g))) acc[key + "Hit"] = (acc[key + "Hit"] || 0) + 1;
+      else if ((plan[other] || []).some((it) => covers(it, g))) acc[key + "Other"] = (acc[key + "Other"] || 0) + 1;
+      else row.missedWarnings = (row.missedWarnings || []).concat(`${list}: ${g}`);
+    }
+  }
   acc.unclear += (plan.unclear || []).length;
   per.push(row);
 
@@ -134,7 +145,9 @@ const out = {
   today_schedule: acc.timeN ? { medicines: acc.timeN, shown_at_the_gold_time: acc.timeRight || 0, shown_at_a_wrong_time: acc.timeWrong || 0, not_placed_on_schedule: acc.timeNotPlaced || 0,
     with_a_time_in_the_papers: { medicines: acc.tg || 0, shown_at_the_gold_time: acc.tgRight || 0, shown_at_a_wrong_time: acc.tgWrong || 0, kept_off_with_check_the_time: acc.tgOff || 0 } } : undefined,
   followups: { gold: acc.fuGold, recall: pct(acc.fuFound, acc.fuGold), date_recall: pct(acc.fuDate, acc.fuDateN) },
-  warnings: { gold_911: acc.w911g, pred_911: acc.w911p, gold_call: acc.wcallg, pred_call: acc.wcallp },
+  warnings: { gold_911: acc.w911g, pred_911: acc.w911p, gold_call: acc.wcallg, pred_call: acc.wcallp,
+    call_911_signs_shown: `${acc.w911Hit || 0} of ${acc.w911g}` + (acc.w911Other ? ` (+${acc.w911Other} shown under "call your care team")` : ""),
+    call_team_signs_shown: `${acc.wcallHit || 0} of ${acc.wcallg}` + (acc.wcallOther ? ` (+${acc.wcallOther} shown under "call 911")` : "") },
   unclear_questions: acc.unclear,
   stress_misses: stressMisses,
   stress_test: Object.fromEntries(Object.entries(stress).map(([k, v]) => [k, { ...v, catch_rate: pct(v.caught, v.n) }])),

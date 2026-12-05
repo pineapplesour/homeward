@@ -16,7 +16,9 @@
   "gold_911": 59,
   "pred_911": 52,
   "gold_call": 57,
-  "pred_call": 53
+  "pred_call": 53,
+  "call_911_signs_shown": "58 of 59",
+  "call_team_signs_shown": "56 of 57"
  },
  "unclear_questions": 0,
  "stress_misses": {
@@ -165,7 +167,10 @@
    "gold": 6,
    "found": 6,
    "status": 6,
-   "dose": 6
+   "dose": 6,
+   "missedWarnings": [
+    "warning_call: stone passes"
+   ]
   },
   {
    "id": "10-cesarean-postpartum",
@@ -179,7 +184,10 @@
    "gold": 7,
    "found": 7,
    "status": 7,
-   "dose": 7
+   "dose": 7,
+   "missedWarnings": [
+    "warning_911: seizure"
+   ]
   }
  ]
 }

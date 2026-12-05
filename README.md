@@ -13,7 +13,7 @@ Homeward reads the discharge instructions a patient gets when they leave the hos
 - **Do and don't** (activity, diet, wound care)
 - **Check yourself**: a teach-back quiz. The patient explains the plan in their own words (typed or spoken), and the AI checks the answer against the papers and lists what to ask the nurse before leaving
 - **Ask**: questions answered only from the papers, with the exact line shown, or "your papers don't say"
-- a printable fridge sheet, read-aloud, a family share link, and translation into 10 languages
+- a printable fridge sheet, read-aloud, larger text, a family share link, and translation into 10 languages; medical shorthand left in the plain wording (QHS, BID, PO, PRN, PCP...) is spelled out by code, word for word, so no number changes
 
 Every item has a **"See in my papers"** link that highlights the exact sentence it came from.
 
@@ -78,7 +78,8 @@ Reproduce: `node eval/tools/collect.mjs [url] [notesDir] [outDir]` then `node ev
 | Dose matches gold (all gold numbers present) | 100% | 89.5% (misses: amount such as "1 capsule" not given) |
 | Appointments found / dates right | 30 of 32 / 100% | 19 of 19 / 100% |
 | Medicines with a time in the papers that Today shows at the gold time (`today_schedule.with_a_time_in_the_papers`) | - | 21 of 27 (1 shown at evening instead of bedtime for 9 PM, 5 kept off the schedule as "check the time") |
-| Items that passed the verifier (none wrongly hidden that we found) | 300 of 300 | 195 of 195 |
+| Items that passed the verifier (none wrongly hidden that I found) | 300 of 300 | 195 of 195 |
+| Warning signs shown (`warnings.call_911_signs_shown`, `call_team_signs_shown`; a gold sign counts when a shown item quotes 60%+ of its words) | 911: 58 of 59, care team: 56 of 57 | 911: 34 of 35, care team: 40 of 40 |
 
 **Stress test of the verifier** (both sets, 19 papers): realistic errors injected into the model's own correct items. "Caught" means the error never reaches the patient as a fact: the item is hidden, or kept off the schedule with a warning.
 
@@ -99,9 +100,9 @@ Reproduce: `node eval/tools/collect.mjs [url] [notesDir] [outDir]` then `node ev
 
 The misses are listed in `eval/RESULTS.json` → `stress_misses`. Typical ones: a dose number that is also legitimately in the item (e.g. "two 500 mg tablets"), a status flip inside a prose paragraph that mentions several statuses, and 8-9 PM read as either evening or bedtime.
 
-**Redaction** (browser, before sending): 33 of 33 personal names in the held-out papers hidden, including names inside sentences ("Mr. Okafor should weigh himself", "so Lucia can rest"); doctors' names are kept on purpose. First version: 18 of 33 (see FIRST_RUN.md).
+**Redaction** (browser, before sending): 33 of 33 personal names in the held-out papers hidden after the redactor was rewritten using those papers (so not an unseen score; first run 18 of 33), including names inside sentences ("Mr. Okafor should weigh himself", "so Lucia can rest"); doctors' names are kept on purpose. First version: 18 of 33 (see FIRST_RUN.md).
 
-Honest limits: all papers are synthetic, English, and written for this project; the dev set was used to build the checker; warning signs are compared by count, not meaning; no real patients or nurses have used it yet. The verifier proves an item is **in the papers**; it cannot prove the papers are right, or that a plain-language sentence kept every nuance, which is why the original line is always one tap away.
+Honest limits: the injected errors come from my own scripts, so the catch rates show what the checker can detect, not real-world error rates; all papers are synthetic, English, and written for this project; the dev set was used to build the checker; warning signs are compared by count, not meaning; no real patients or nurses have used it yet. The verifier proves an item is **in the papers**; it cannot prove the papers are right, or that a plain-language sentence kept every nuance, which is why the original line is always one tap away.
 
 ## Responsible use
 
