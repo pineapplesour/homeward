@@ -1,0 +1,102 @@
+{
+  "medications": [
+    {
+      "name": "pantoprazole",
+      "dose": "40 mg (1 tablet)",
+      "times_of_day": [
+        "morning",
+        "evening"
+      ],
+      "status": "new",
+      "prn": false
+    },
+    {
+      "name": "aspirin",
+      "dose": "81 mg",
+      "times_of_day": [],
+      "status": "stop",
+      "prn": false
+    },
+    {
+      "name": "ibuprofen",
+      "dose": "200 mg",
+      "times_of_day": [],
+      "status": "stop",
+      "prn": false
+    },
+    {
+      "name": "metoprolol tartrate",
+      "dose": "25 mg (1 tablet)",
+      "times_of_day": [
+        "morning",
+        "evening"
+      ],
+      "status": "changed",
+      "prn": false
+    },
+    {
+      "name": "ferrous sulfate",
+      "dose": "325 mg (1 tablet)",
+      "times_of_day": [
+        "noon"
+      ],
+      "status": "new",
+      "prn": false
+    },
+    {
+      "name": "acetaminophen",
+      "dose": "500-1000 mg (1-2 tablets)",
+      "times_of_day": [],
+      "status": "new",
+      "prn": true
+    },
+    {
+      "name": "tamsulosin",
+      "dose": "0.4 mg (1 capsule)",
+      "times_of_day": [],
+      "status": "continue",
+      "prn": false
+    },
+    {
+      "name": "atorvastatin",
+      "dose": "20 mg (1 tablet)",
+      "times_of_day": [
+        "bedtime"
+      ],
+      "status": "continue",
+      "prn": false
+    }
+  ],
+  "followups": [
+    {
+      "with": "Lab - CBC",
+      "date": "2026-12-17"
+    },
+    {
+      "with": "Megan Sorensen, MD (Internal Medicine)",
+      "date": "2026-12-18"
+    },
+    {
+      "with": "Farid Ahmadi, MD (GI repeat EGD)",
+      "date": "2027-01-11"
+    }
+  ],
+  "warning_911": [
+    "vomiting blood or coffee-ground material",
+    "large amount of red or maroon rectal blood",
+    "fainting",
+    "chest pain or trouble breathing"
+  ],
+  "warning_call": [
+    "new or increasing black tarry stools",
+    "lightheaded when standing",
+    "heart rate over 110 at rest",
+    "worsening belly pain"
+  ],
+  "contradictions": [],
+  "personal_names": [
+    "Harold J. Kessler",
+    "Mr. Kessler",
+    "Joan Kessler"
+  ]
+}

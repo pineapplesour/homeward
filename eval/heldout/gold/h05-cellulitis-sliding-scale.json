@@ -1,0 +1,97 @@
+{
+  "medications": [
+    {
+      "name": "cephalexin",
+      "dose": "500 mg (1 capsule)",
+      "times_of_day": [
+        "morning",
+        "noon",
+        "evening",
+        "bedtime"
+      ],
+      "status": "new",
+      "prn": false
+    },
+    {
+      "name": "insulin glargine",
+      "dose": "24 units",
+      "times_of_day": [
+        "bedtime"
+      ],
+      "status": "changed",
+      "prn": false
+    },
+    {
+      "name": "insulin lispro",
+      "dose": "per sliding scale (0-8 units)",
+      "times_of_day": [
+        "morning",
+        "noon",
+        "evening"
+      ],
+      "status": "new",
+      "prn": false
+    },
+    {
+      "name": "metformin",
+      "dose": "1000 mg (1 tablet)",
+      "times_of_day": [
+        "morning",
+        "evening"
+      ],
+      "status": "continue",
+      "prn": false
+    },
+    {
+      "name": "lisinopril",
+      "dose": "20 mg",
+      "times_of_day": [],
+      "status": "continue",
+      "prn": false
+    },
+    {
+      "name": "atorvastatin",
+      "dose": "40 mg",
+      "times_of_day": [],
+      "status": "continue",
+      "prn": false
+    },
+    {
+      "name": "glipizide",
+      "dose": "5 mg",
+      "times_of_day": [],
+      "status": "hold",
+      "prn": false
+    }
+  ],
+  "followups": [
+    {
+      "with": "Dr. Kwame Osei (PCP)",
+      "date": "2026-12-10"
+    },
+    {
+      "with": "Endocrinology, Dr. Leila Haddad",
+      "date": "2027-01-14"
+    }
+  ],
+  "warning_911": [
+    "blood sugar under 70 with confusion, unable to swallow, or not improving after two treatments",
+    "passing out or cannot be woken",
+    "red streaks moving up the leg with fever and faintness",
+    "lip/tongue swelling or trouble breathing after antibiotic"
+  ],
+  "warning_call": [
+    "redness spreads past the pen line or more swelling/pain",
+    "temperature over 101.5 F",
+    "pus or drainage",
+    "blood sugar under 70 more than once a day or over 300 twice in a row",
+    "rash, hives or bad diarrhea from antibiotic"
+  ],
+  "contradictions": [],
+  "personal_names": [
+    "Deborah A. Whitfield",
+    "Mrs. Whitfield",
+    "Marcus Whitfield",
+    "Marcus"
+  ]
+}

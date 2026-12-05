@@ -9,30 +9,67 @@
  },
  "followups": {
   "gold": 32,
-  "recall": 96.9,
+  "recall": 93.8,
   "date_recall": 100
  },
  "warnings": {
   "gold_911": 59,
-  "pred_911": 58,
+  "pred_911": 52,
   "gold_call": 57,
-  "pred_call": 57
+  "pred_call": 53
  },
  "unclear_questions": 0,
+ "stress_misses": {
+  "dose replaced by another medicine's dose from the same papers": [
+   "02-appendectomy: {\"name\":\"acetaminophen\",\"name_as_written\":\"Acetaminophen (Tylenol)\",\"dose\":\"500 mg (two 500 mg tablets)\",\"how_plain\":\"Take by mouth every 6 hours as needed for ",
+   "04-new-diabetes-insulin: {\"name\":\"insulin glargine\",\"name_as_written\":\"Insulin glargine (Lantus SoloStar pen)\",\"dose\":\"14 units/mL, 14 units\",\"how_plain\":\"Inject 14 units under the skin",
+   "07-pneumonia-antibiotics: {\"name\":\"azithromycin\",\"name_as_written\":\"azithromycin\",\"dose\":\"875 mg\",\"how_plain\":\"Take azithromycin 250 mg by mouth once daily at 8 AM for 3 more days (12/05"
+  ],
+  "dose replaced by a time or day number from the same item": [
+   "04-new-diabetes-insulin: {\"name\":\"insulin glargine\",\"name_as_written\":\"Insulin glargine (Lantus SoloStar pen)\",\"dose\":\"9 units/mL, 14 units\",\"how_plain\":\"Inject 14 units under the skin "
+  ],
+  "dose replaced by a number not in the papers": [
+   "04-new-diabetes-insulin: {\"name\":\"insulin glargine\",\"name_as_written\":\"Insulin glargine (Lantus SoloStar pen)\",\"dose\":\"200 units/mL, 14 units\",\"how_plain\":\"Inject 14 units under the ski"
+  ],
+  "times of day moved (e.g. morning -> evening)": [
+   "06-hip-replacement-anticoag: {\"name\":\"acetaminophen\",\"name_as_written\":\"Acetaminophen (Tylenol)\",\"dose\":\"1000 mg\",\"how_plain\":\"Take every 8 hours at 6:00 AM, 2:00 PM, and 10:00 PM. Take eve"
+  ],
+  "status flipped (e.g. stop -> keep taking)": [
+   "07-pneumonia-antibiotics: {\"name\":\"guaifenesin\",\"name_as_written\":\"guaifenesin (Mucinex)\",\"dose\":\"600 mg\",\"how_plain\":\"Take guaifenesin 600 mg by mouth every 12 hours as needed to loosen",
+   "07-pneumonia-antibiotics: {\"name\":\"acetaminophen\",\"name_as_written\":\"acetaminophen (Tylenol)\",\"dose\":\"650 mg\",\"how_plain\":\"Take acetaminophen 650 mg by mouth every 6 hours as needed for ",
+   "07-pneumonia-antibiotics: {\"name\":\"levothyroxine\",\"name_as_written\":\"levothyroxine\",\"dose\":\"75 mcg\",\"how_plain\":\"Continue your levothyroxine 75 mcg by mouth once daily at 6 AM on an empt",
+   "07-pneumonia-antibiotics: {\"name\":\"lisinopril\",\"name_as_written\":\"lisinopril\",\"dose\":\"10 mg\",\"how_plain\":\"Continue your lisinopril 10 mg by mouth once daily in the morning.\",\"times_of_da"
+  ]
+ },
  "stress_test": {
-  "dose number changed": {
-   "n": 68,
-   "caught": 68,
-   "catch_rate": 100
+  "dose replaced by another medicine's dose from the same papers": {
+   "n": 64,
+   "caught": 61,
+   "catch_rate": 95.3
   },
-  "quote replaced by the AI's own plain wording (dropped, or still pointing at the right lines)": {
+  "dose replaced by a time or day number from the same item": {
+   "n": 36,
+   "caught": 35,
+   "catch_rate": 97.2
+  },
+  "dose replaced by a number not in the papers": {
+   "n": 66,
+   "caught": 65,
+   "catch_rate": 98.5
+  },
+  "status flipped (e.g. stop -> keep taking)": {
    "n": 69,
-   "caught": 69,
-   "catch_rate": 100
+   "caught": 65,
+   "catch_rate": 94.2
   },
-  "... of which kept because the plain wording is >=90% the papers' words": {
-   "n": 20,
-   "caught": 20,
+  "times of day moved (e.g. morning -> evening)": {
+   "n": 43,
+   "caught": 42,
+   "catch_rate": 97.7
+  },
+  "one extra daily dose added": {
+   "n": 32,
+   "caught": 32,
    "catch_rate": 100
   },
   "wrong drug name on a real line": {
@@ -40,7 +77,22 @@
    "caught": 69,
    "catch_rate": 100
   },
-  "appointment date shifted": {
+  "dose replaced by the OLD dose of a changed medicine": {
+   "n": 1,
+   "caught": 1,
+   "catch_rate": 100
+  },
+  "warning-sign threshold number changed": {
+   "n": 30,
+   "caught": 30,
+   "catch_rate": 100
+  },
+  "invented warning sign (real line with a changed number)": {
+   "n": 11,
+   "caught": 11,
+   "catch_rate": 100
+  },
+  "appointment date shifted 3 days": {
    "n": 29,
    "caught": 29,
    "catch_rate": 100
@@ -48,16 +100,6 @@
   "phone number changed": {
    "n": 32,
    "caught": 32,
-   "catch_rate": 100
-  },
-  "invented medicine": {
-   "n": 11,
-   "caught": 11,
-   "catch_rate": 100
-  },
-  "invented warning sign": {
-   "n": 11,
-   "caught": 11,
    "catch_rate": 100
   }
  },

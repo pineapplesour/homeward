@@ -1,12 +1,12 @@
 {
  "plan": {
-  "summary_plain": "You were in the hospital for an irregular heart rhythm called atrial fibrillation. The main goal at home is to keep your heart rate in check and lower your stroke risk.",
+  "summary_plain": "You were in the hospital for an irregular heart rhythm called atrial fibrillation. The main goal at home is to keep your heart rate controlled and lower your stroke risk.",
   "summary_quote": "Your heart went into an irregular rhythm called atrial fibrillation (AFib).",
   "medications": [
    {
     "name": "apixaban",
-    "name_as_written": "Apixaban (Eliquis) 5 mg tablet",
-    "dose": "5 mg",
+    "name_as_written": "Apixaban (Eliquis)",
+    "dose": "5 mg, 1 tablet",
     "how_plain": "Take 1 tablet by mouth twice daily, at 8:00 AM and 8:00 PM, about 12 hours apart.",
     "times_of_day": [
      "morning",
@@ -15,51 +15,29 @@
     "prn": false,
     "status": "new",
     "change_plain": "",
-    "purpose_plain": "lower your stroke risk",
+    "purpose_plain": "blood thinner to lower your stroke risk",
     "purpose_from_papers": true,
-    "quote": "Apixaban (Eliquis) 5 mg tablet\n      Take 1 tablet by mouth twice daily, at 8:00 AM and 8:00 PM",
+    "quote": "Take 1 tablet by mouth twice daily, at 8:00 AM and 8:00 PM,",
     "source": [
      {
-      "start": 908,
-      "end": 1003,
+      "start": 945,
+      "end": 1004,
       "exact": true,
       "score": 1
      }
-    ]
-   },
-   {
-    "name": "metoprolol",
-    "name_as_written": "Metoprolol succinate ER (Toprol XL)",
-    "dose": "50 mg",
-    "how_plain": "Take 50 mg once daily at 8:00 AM.",
-    "times_of_day": [
-     "morning"
     ],
-    "prn": false,
-    "status": "changed",
-    "change_plain": "Your dose was increased from 25 mg once daily to 50 mg once daily.",
-    "purpose_plain": "keep your heart rate under control",
-    "purpose_from_papers": true,
-    "quote": "NOW:    50 mg once daily at 8:00 AM\n      Your dose was increased to keep your heart rate under control.",
-    "source": [
-     {
-      "start": 1375,
-      "end": 1478,
-      "exact": true,
-      "score": 1
-     }
-    ]
+    "checks": []
    },
    {
     "name": "aspirin",
-    "name_as_written": "Aspirin 81 mg once daily",
+    "name_as_written": "Aspirin",
     "dose": "81 mg",
-    "how_plain": "Stop taking this medicine.",
+    "how_plain": "STOP taking aspirin.",
     "times_of_day": [],
     "prn": false,
     "status": "stop",
-    "change_plain": "Stop taking aspirin.",
-    "purpose_plain": "",
+    "change_plain": "",
+    "purpose_plain": "pain reliever and blood thinner",
     "purpose_from_papers": false,
     "quote": "STOP taking aspirin.",
     "source": [
@@ -69,12 +47,13 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "name": "losartan",
-    "name_as_written": "Losartan 50 mg tablet",
-    "dose": "50 mg",
+    "name_as_written": "Losartan",
+    "dose": "50 mg, 1 tablet",
     "how_plain": "Take 1 tablet by mouth once daily at 8:00 AM.",
     "times_of_day": [
      "morning"
@@ -82,7 +61,7 @@
     "prn": false,
     "status": "continue",
     "change_plain": "",
-    "purpose_plain": "",
+    "purpose_plain": "angiotensin II receptor blocker used for blood pressure",
     "purpose_from_papers": false,
     "quote": "Take 1 tablet by mouth once daily at 8:00 AM.",
     "source": [
@@ -92,20 +71,21 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "name": "rosuvastatin",
-    "name_as_written": "Rosuvastatin 10 mg tablet",
-    "dose": "10 mg",
+    "name_as_written": "Rosuvastatin",
+    "dose": "10 mg, 1 tablet",
     "how_plain": "Take 1 tablet by mouth once daily at 9:00 PM.",
     "times_of_day": [
-     "evening"
+     "bedtime"
     ],
     "prn": false,
     "status": "continue",
     "change_plain": "",
-    "purpose_plain": "",
+    "purpose_plain": "statin used to lower cholesterol",
     "purpose_from_papers": false,
     "quote": "Take 1 tablet by mouth once daily at 9:00 PM.",
     "source": [
@@ -115,57 +95,61 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "followups": [
    {
-    "with": "Cardiology: Dr. Ignatius Moreau-Adeyemi",
+    "with": "Dr. Ignatius Moreau-Adeyemi",
     "date": "2026-12-14",
     "time": "1:00 PM",
     "phone": "555-233-0907",
-    "why_plain": "Cardiology follow-up.",
-    "quote": "Cardiology: Dr. Ignatius Moreau-Adeyemi\n  Monday, December 14, 2026, 1:00 PM\n  Harborview Heart & Rhythm Clinic, Tower 2   Tel: 555-233-0907",
+    "why_plain": "Cardiology follow-up",
+    "quote": "Monday, December 14, 2026, 1:00 PM\n  Harborview Heart & Rhythm Clinic, Tower 2   Tel: 555-233-0907",
     "source": [
      {
-      "start": 2064,
+      "start": 2106,
       "end": 2204,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
-    "with": "Primary care: Dr. Clara Westbrook",
+    "with": "Dr. Clara Westbrook",
     "date": "2026-12-21",
     "time": "10:00 AM",
     "phone": "555-233-4416",
-    "why_plain": "Primary care follow-up.",
-    "quote": "Primary care: Dr. Clara Westbrook\n  Monday, December 21, 2026, 10:00 AM         Tel: 555-233-4416",
+    "why_plain": "Primary care follow-up",
+    "quote": "Monday, December 21, 2026, 10:00 AM         Tel: 555-233-4416",
     "source": [
      {
-      "start": 2207,
+      "start": 2243,
       "end": 2304,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "with": "Heart monitor (14-day patch) return and results visit",
     "date": "2027-01-04",
     "time": "8:30 AM",
     "phone": "555-233-0950",
-    "why_plain": "Heart monitor return and results visit.",
-    "quote": "Heart monitor (14-day patch) return and results visit:\n  Monday, January 4, 2027, 8:30 AM            Tel: 555-233-0950",
+    "why_plain": "Heart monitor (14-day patch) return and results visit",
+    "quote": "Monday, January 4, 2027, 8:30 AM            Tel: 555-233-0950",
     "source": [
      {
-      "start": 2307,
+      "start": 2364,
       "end": 2425,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "warning_911": [
@@ -179,7 +163,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Chest pain or pressure",
@@ -191,7 +176,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Fainting or passing out",
@@ -203,7 +189,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Vomiting blood, or black, tarry, or bloody stools",
@@ -215,7 +202,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "A fall with a hit to the head, even if you feel fine",
@@ -227,7 +215,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "warning_call": [
@@ -242,7 +231,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Feeling more tired, dizzy, or lightheaded than usual",
@@ -255,7 +245,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Nosebleeds or bleeding gums that are hard to stop",
@@ -268,7 +259,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Pink, red, or brown urine",
@@ -281,7 +273,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Easy bruising or large bruises without injury",
@@ -294,7 +287,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "dos": [
@@ -308,7 +302,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "plain": "Tell every doctor and dentist that you take a blood thinner.",
@@ -320,7 +315,21 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
+   },
+   {
+    "plain": "You may return to your usual activities as tolerated.",
+    "quote": "You may return to your usual activities as tolerated.",
+    "source": [
+     {
+      "start": 2503,
+      "end": 2555,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
    },
    {
     "plain": "Use a soft toothbrush and an electric razor.",
@@ -332,25 +341,53 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
-    "plain": "Mail the heart monitor patch back on 12/19.",
-    "quote": "(The patch was placed before you left. Mail it back on 12/19.)",
+    "plain": "Eat a heart-healthy, low-salt diet.",
+    "quote": "Heart-healthy, low-salt diet.",
     "source": [
      {
-      "start": 2428,
-      "end": 2490,
+      "start": 2713,
+      "end": 2741,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Mail the heart monitor patch back on 12/19.",
+    "quote": "Mail it back on 12/19.",
+    "source": [
+     {
+      "start": 2467,
+      "end": 2488,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
    }
   ],
   "donts": [
    {
+    "plain": "Do not skip doses of apixaban.",
+    "quote": "Do NOT skip doses.",
+    "source": [
+     {
+      "start": 1033,
+      "end": 1050,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
     "plain": "Do not stop apixaban unless your cardiologist tells you to.",
-    "quote": "Do not stop this\n      medicine unless your cardiologist tells you to, even before\n      dental work or procedures - call us first.",
+    "quote": "Do not stop this medicine unless your cardiologist tells you to, even before dental work or procedures - call us first.",
     "source": [
      {
       "start": 1052,
@@ -358,7 +395,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "plain": "Do not crush or chew metoprolol succinate ER.",
@@ -370,11 +408,12 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "plain": "Avoid over-the-counter ibuprofen (Advil, Motrin) and naproxen (Aleve) while on apixaban.",
-    "quote": "Avoid over-the-counter ibuprofen (Advil, Motrin) and naproxen (Aleve)\n      while on apixaban.",
+    "quote": "Avoid over-the-counter ibuprofen (Advil, Motrin) and naproxen (Aleve)\n  while on apixaban.",
     "source": [
      {
       "start": 1852,
@@ -382,11 +421,12 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "plain": "Avoid contact sports or activities with a high risk of falls or injury while on a blood thinner.",
-    "quote": "Avoid contact sports or activities with a high risk of falls or\n      injury while on a blood thinner.",
+    "quote": "Avoid contact sports or activities with a high risk of falls or\n  injury while on a blood thinner.",
     "source": [
      {
       "start": 2559,
@@ -394,11 +434,12 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "plain": "Limit alcohol to no more than 1 drink per day.",
-    "quote": "Limit alcohol to no more than 1 drink per day; alcohol can trigger\n      AFib.",
+    "quote": "Limit alcohol to no more than 1 drink per day; alcohol can trigger\n  AFib.",
     "source": [
      {
       "start": 2745,
@@ -406,7 +447,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "plain": "Limit caffeine to 1-2 cups of coffee per day.",
@@ -418,19 +460,41 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "unclear": []
  },
  "report": {
-  "total": 28,
-  "verified": 28,
+  "total": 31,
+  "verified": 30,
   "fuzzy": 0,
-  "dropped": 0,
-  "unverified": []
+  "flagged": 0,
+  "dropped": 1,
+  "unverified": [
+   {
+    "kind": "medications",
+    "item": {
+     "name": "metoprolol",
+     "name_as_written": "Metoprolol succinate ER (Toprol XL)",
+     "dose": "50 mg, 1 tablet",
+     "how_plain": "NOW:    50 mg once daily at 8:00 AM",
+     "times_of_day": [
+      "morning"
+     ],
+     "prn": false,
+     "status": "changed",
+     "change_plain": "Your dose was increased from 25 mg once daily to 50 mg once daily to keep your heart rate under control.",
+     "purpose_plain": "keep your heart rate under control",
+     "purpose_from_papers": true,
+     "quote": "NOW:    50 mg once daily at 8:00 AM"
+    },
+    "reason": "the dose \"1 tab\" is not written for this medicine (old-dose lines are ignored)"
+   }
+  ]
  },
  "model": "gemini-3.5-flash-lite",
- "ms": 7008,
+ "ms": 5596,
  "cached": false
 }

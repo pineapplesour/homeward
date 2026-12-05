@@ -213,3 +213,5 @@ mark.flash{animation:flash 1.2s ease 2}
   .print-only td,.print-only th{border:1px solid #999;padding:4px 6px;text-align:left;vertical-align:top}
   .print-only .red{border:3px solid #000;padding:8px;margin-top:8px}
 }
+.badge.hold{background:#efe7ff;color:#6b3fd4}
+.badge.warn{background:var(--orange50);color:#a35d00}

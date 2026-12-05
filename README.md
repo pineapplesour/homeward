@@ -1,13 +1,13 @@
 # Homeward
 
-**Hospital discharge papers, made into a plan you can follow, where every line is checked against the papers' own words.**
+**Hospital discharge papers, made into a plan you can follow. Every item links to the exact line it came from, and plain code checks names, doses, dates, phones, status and times against that line.**
 
-Live demo: **https://homeward-care.pages.dev** (no sign-up; tap one of the three example patients)
+Live demo: **https://homeward-care.pages.dev** (no sign-up; tap one of the four example patients, "A medicine on hold" shows the safety checks)
 
 Homeward reads the discharge instructions a patient gets when they leave the hospital (pasted text or a photo) and turns them into:
 
 - a **Today** schedule: which medicine to take in the morning, midday, evening and at bedtime, with tick-off circles
-- **Medicines** grouped as New / Changed / Stop / Keep taking, in plain words
+- **Medicines** grouped as New / Changed / On hold / Stop / Keep taking, in plain words
 - **Warning signs** split into "call 911 now" and "call your care team", with one-tap call buttons
 - **Appointments** with dates, phones and a calendar file (`.ics`) with reminders
 - **Do and don't** (activity, diet, wound care)
@@ -29,70 +29,87 @@ General chatbots can summarize discharge papers, but a summary that silently cha
 
 ```
 photo ──► Tesseract.js OCR (in the browser, photo never uploaded) ──► patient checks the text
-text  ──► redaction in the browser (name, DOB, MRN, address → [hidden])
+text  ──► redaction in the browser (names, DOB, record numbers, address, personal phone → [hidden]/[name])
       ──► /api/extract: LLM returns JSON; every item must carry a verbatim quote
       ──► verifier (plain code, no AI) ──► plan shown to the patient
-                                       └─► failed items: hidden, listed with the reason
+                                       ├─► failed items: hidden, listed with the reason
+                                       └─► doubtful items: shown with a warning, kept off the schedule
 ```
 
-The verifier (`app/public/verify.js`, about 200 lines, shared by the browser, the API and the evaluation) checks each item:
+The verifier (`app/public/verify.js`, shared by the browser, the API and the evaluation) looks at the quote and the **list item it belongs to** (grown to the bullet, table row or sentence, never into a neighbouring drug). It then applies two kinds of checks.
 
-1. the quote really occurs in the papers (after normalizing spaces, quotes and dashes; a 90% word-overlap fallback tolerates OCR noise and is reported as such),
-2. for medicines, the drug name and **every dose number** appear in the quoted line's list item (the item is grown to the bullet it belongs to, never into a neighbouring drug),
-3. for appointments, the **date** is written there in some common form (12/17, Dec 17, 2026-12-17...),
-4. any phone number exists in the papers,
-5. if the same sentence appears several times (e.g. "1 tab PO daily" under three drugs), the occurrence whose surroundings pass the checks is used, so the highlight lands on the right drug.
+**Hard checks** (fail = the item is not shown):
+1. the quote really occurs in the papers (after normalizing spaces, quotes and dashes; a 90% word-overlap fallback tolerates OCR noise, but never a different number),
+2. the drug name is in the item, and the **dose strength with its unit** (mg, mcg, units, mL...) is written for this drug. Lines and parts that describe the old regimen (`OLD: 20 mg daily`) are ignored, product strengths (`100 units/mL`, `15 mg per 5 mL`) are not accepted as doses, and in a prose paragraph only the quoted sentence and its neighbours count,
+3. every number in the plain-language wording the patient reads (`how_plain`, `sign_plain`...) is in the item, and for warning signs, as many times as in the papers, so "3 lb in a day or 5 lb in a week" cannot become "5 lb ... 5 lb",
+4. appointment dates are written there in some form (12/17, Dec 17, 2026-12-17...), and phone numbers exist in the papers.
 
-Items that fail are never shown as facts. The summary bar says how many items passed, and a sheet lists the dropped ones and why.
+**Soft checks** (fail = shown with a warning, not placed on the Today schedule, and turned into an "Ask before you leave" question):
+5. **status**: the status the papers declare for the item (`NEW metformin`, `[STOPPED] Aspirin`, a status column in a table, or the section header such as `CHANGED - Take these differently`) must match the AI's status; in prose, the status word must be in the quoted sentence or next to it. If the papers say **hold** ("do not take until seen by your doctor"), the medicine is shown as *on hold*, whatever the AI said,
+6. **times of day**: the AI's morning / midday / evening / bedtime must match the clock times (8 AM, 9 PM, noon, midnight) or the words (breakfast, QHS, BID, TID...) in the item. A medicine whose papers say "once daily" but no time is listed under "Your papers don't say what time" instead of being given a guessed time,
+7. an **amount** the papers don't write (the AI adding "1 tablet" when the papers say "take 40 mg" of 20 mg tablets) is removed from the displayed dose and marked.
 
-The **Ask** answers follow the same rule: an answer that claims to come from the papers must carry a quote that is found in the papers, or it is downgraded to "I could not find this in your papers, so I won't guess."
+If the same sentence appears several times (e.g. "1 tab PO daily" under three drugs), the occurrence whose surroundings pass is used, so the highlight lands on the right drug. The **Ask** answers follow the same rule: an answer that claims to come from the papers must carry a quote that is found in the papers, or it is downgraded to "I could not find this in your papers, so I won't guess." **Translations** keep a sentence only if it contains exactly the same numbers as the English one; otherwise that line stays in English. A **shared link** is re-verified on the receiving device.
 
 ## AI used
 
 | Part | Model / tech | Role |
 | --- | --- | --- |
 | Extraction, teach-back grading, Ask, translation | Google **Gemini 3.5 Flash-Lite** via the Gemini API (fallbacks: Gemini 3.1 Flash-Lite, Gemma 4 26B, then Cloudflare Workers AI `gpt-oss-120b`) | structured JSON extraction with quotes; grading free-text answers against quoted facts |
-| OCR | **Tesseract.js 5** (WebAssembly, runs on the device) | photo to text without uploading the photo |
+| OCR | **Tesseract.js 5** (WebAssembly, loaded from the jsDelivr CDN, runs on the device) | photo to text without uploading the photo |
 | Voice answers, read-aloud | Web Speech API (browser) | speak answers in the quiz; read a tab aloud |
-| Verification | none (deterministic JavaScript) | the safety layer |
+| Verification, redaction | none (deterministic JavaScript) | the safety layer |
 
 Server: Cloudflare Pages Functions (`app/functions/`). The API key lives only in a Cloudflare secret. The only stored data is a 24-hour cache of the model output keyed by a SHA-256 hash of the (already redacted) text, so repeated runs are instant; there is no database and no account.
 
 ## Evaluation
 
-`eval/` holds 11 synthetic discharge papers (fictional patients, 6,602 words in total: heart failure, appendectomy, child asthma, new insulin, COPD steroid taper, hip replacement with enoxaparin, pneumonia, atrial fibrillation, kidney stone, C-section, stroke/TIA) with hand-written gold labels. They vary in layout: tables, dense prose, abbreviations (BID, PRN, q6h), a weight-based child dose, a taper schedule.
+Two sets of synthetic discharge papers (fictional patients, gold labels written by hand):
 
-Results with the deployed pipeline (`node eval/tools/collect.mjs && node eval/tools/score.mjs`):
+- `eval/notes/` (11 papers, development set): heart failure, appendectomy, child asthma, new insulin, COPD steroid taper, hip replacement with enoxaparin, pneumonia, atrial fibrillation, kidney stone, C-section, stroke/TIA. Tables, dense prose, abbreviations, a weight-based child dose.
+- `eval/heldout/` (8 papers, written separately to be hard): medicines on HOLD, OLD vs NEW dose lines, dates without a year, clock times and BID/TID/QHS/q8h, sliding-scale insulin, a rivaroxaban starter pack, portal tables, the patient's and family's names inside the text, numeric thresholds, a contradictory instruction. **Their first, unseen run is recorded in [`eval/heldout/FIRST_RUN.md`](eval/heldout/FIRST_RUN.md)**; bugs it exposed were then fixed, so the numbers below for this set are after those fixes.
 
-| Measure | Result |
-| --- | --- |
-| Medicines found (recall / precision), 69 gold | 100% / 100% |
-| New / changed / stop / continue status correct | 100% |
-| Dose matches gold | 100% |
-| Follow-up appointments found, 32 gold | 96.9% (dates 100%) |
-| Warning signs extracted vs gold count | 911: 58 of 59, call: 57 of 57 |
+Reproduce: `node eval/tools/collect.mjs [url] [notesDir] [outDir]` then `node eval/tools/score.mjs [notesDir] [goldDir] [outDir] [results.json]`.
 
-**Stress test of the verifier**: errors were injected into the model's own correct items, and the verifier had to catch them.
+| Measure | Dev (11) | Held-out (8) |
+| --- | --- | --- |
+| Medicines found / precision | 69 of 69 / 100% | 60 of 60 / 100% |
+| Status (new, changed, stop, continue, hold) matches gold | 100% | 91.7% (mismatches are flagged "status unclear" on screen) |
+| Dose matches gold (all gold numbers present) | 100% | 89.5% (misses: amount such as "1 capsule" not given) |
+| Appointments found / dates right | 30 of 32 / 100% | 19 of 19 / 100% |
+| Medicines with a time in the papers that Today shows at the gold time | - | 21 of 27 (1 shown at evening instead of bedtime for 9 PM, 5 kept off the schedule as "check the time") |
+| Items that passed the verifier (none wrongly hidden that we found) | 300 of 300 | 195 of 195 |
+
+**Stress test of the verifier** (both sets, 19 papers): realistic errors injected into the model's own correct items. "Caught" means the error never reaches the patient as a fact: the item is hidden, or kept off the schedule with a warning.
 
 | Injected error | Caught |
 | --- | --- |
-| a dose number changed | 68 / 68 |
-| the drug name swapped on a real line | 69 / 69 |
-| an appointment date moved 3 days | 29 / 29 |
-| a phone digit changed | 32 / 32 |
-| an invented medicine with an invented quote | 11 / 11 |
-| an invented 911 warning sign | 11 / 11 |
-| the quote replaced by the AI's plain rewrite | 69 / 69 dropped or still pointing at the right lines (20 rewrites were ≥90% the papers' own words) |
+| dose replaced by the OLD dose of a changed medicine | 5 / 5 |
+| dose replaced by another medicine's dose in the same papers | 109 / 115 |
+| dose replaced by a clock-time or day number from the same item | 53 / 55 |
+| dose replaced by a number not in the papers | 119 / 121 |
+| drug name swapped on a real line | 129 / 129 |
+| status flipped (stop → keep taking, new → continue...) | 122 / 129 |
+| times of day moved one slot (morning → midday...) | 67 / 71 |
+| an extra daily dose added | 49 / 50 |
+| warning-sign threshold changed in the plain wording ("3 lb" → "5 lb") | 47 / 47 |
+| invented warning sign (a real warning line with its number changed) | 19 / 19 |
+| appointment date moved 3 days | 48 / 48 |
+| phone digit changed | 35 / 35 |
 
-Honest limits of this evaluation: the notes are synthetic and written in English by the project; the verifier's context rules were developed while looking at these 11 notes; warning signs are compared by count, not meaning. The verifier proves an item is **in the papers**; it cannot prove the papers are right, or that a plain-language rewrite (the "how" sentence) kept every nuance, which is why the original line is always one tap away.
+The misses are listed in `eval/RESULTS.json` → `stress_misses`. Typical ones: a dose number that is also legitimately in the item (e.g. "two 500 mg tablets"), a status flip inside a prose paragraph that mentions several statuses, and 8-9 PM read as either evening or bedtime.
+
+**Redaction** (browser, before sending): 33 of 33 personal names in the held-out papers hidden, including names inside sentences ("Mr. Okafor should weigh himself", "so Lucia can rest"); doctors' names are kept on purpose. First version: 18 of 33 (see FIRST_RUN.md).
+
+Honest limits: all papers are synthetic, English, and written for this project; the dev set was used to build the checker; warning signs are compared by count, not meaning; no real patients or nurses have used it yet. The verifier proves an item is **in the papers**; it cannot prove the papers are right, or that a plain-language sentence kept every nuance, which is why the original line is always one tap away.
 
 ## Responsible use
 
 - Not medical advice and not a medical device; the care team's instructions always come first (stated on the home page, the plan, the fridge sheet).
-- Personal identifiers are hidden **in the browser before sending** (on by default); photos are read on the device.
+- Personal identifiers are hidden **in the browser before sending** (on by default); photos are read on the device; the server stores no papers, only a 24-hour hashed cache of the model output.
 - Purpose text that is *not* in the papers is labelled "general info".
 - Emergency questions in Ask return "call 911 now".
-- Confusing or contradictory instructions are turned into "Ask before you leave" questions instead of guesses.
+- Hold, unclear status or unclear times become "Ask before you leave" questions instead of guesses.
 - All demo patients are fictional.
 
 ## Run it yourself
@@ -107,7 +124,7 @@ npx wrangler pages dev public        # http://localhost:8788
 Deploy: create a KV namespace, put its id in `app/wrangler.toml`, then
 `npx wrangler pages secret put GEMINI_KEYS --project-name <name>` and `npx wrangler pages deploy public --project-name <name>`.
 
-Evaluation (no dependencies), from the repo root: `node eval/tools/collect.mjs [url]`, `node eval/tools/score.mjs`. Browser end-to-end test with screenshots: `cd e2e && npm i && node e2e.mjs [url]`.
+Evaluation (no dependencies), from the repo root: `node eval/tools/collect.mjs [url]`, `node eval/tools/score.mjs` (add `eval/heldout/notes eval/heldout/gold eval/heldout/out eval/heldout/RESULTS.json` for the held-out set). Browser end-to-end test with screenshots: `cd e2e && npm i && node e2e.mjs [url]`.
 
 ## Layout
 

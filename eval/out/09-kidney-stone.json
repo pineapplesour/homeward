@@ -1,13 +1,13 @@
 {
  "plan": {
-  "summary_plain": "You were in the hospital for a kidney stone. The main goal at home is to help the stone pass and manage your pain.",
-  "summary_quote": "DIAGNOSIS: Left ureteral stone (kidney stone), 5 mm, at the lower ureter, with mild hydronephrosis. Kidney function normal.",
+  "summary_plain": "You were in the hospital for a kidney stone and hydronephrosis. The main goal at home is to help the stone pass and control your pain.",
+  "summary_quote": "Left ureteral stone (kidney stone), 5 mm, at the lower ureter, with mild hydronephrosis.",
   "medications": [
    {
     "name": "tamsulosin",
     "name_as_written": "Tamsulosin",
-    "dose": "0.4 mg capsule - 1 capsule",
-    "how_plain": "Take 1 capsule by mouth once daily. Take it 30 minutes after supper, about 7:00 PM. Stand up slowly.",
+    "dose": "0.4 mg (1 capsule)",
+    "how_plain": "Take 30 minutes after supper, about 7:00 PM. Stand up slowly; it can make you dizzy. Keep taking it until the stone passes or until your urology visit, whichever comes first.",
     "times_of_day": [
      "evening"
     ],
@@ -16,57 +16,62 @@
     "change_plain": "",
     "purpose_plain": "helps the stone pass",
     "purpose_from_papers": true,
-    "quote": "NEW  Tamsulosin 0.4 mg capsule - 1 capsule PO once daily",
+    "quote": "Tamsulosin 0.4 mg capsule - 1 capsule PO once daily",
     "source": [
      {
-      "start": 595,
+      "start": 600,
       "end": 651,
       "exact": true,
       "score": 1
      }
+    ],
+    "checks": [
+     "time_unspecified"
     ]
    },
    {
     "name": "ibuprofen",
     "name_as_written": "Ibuprofen",
-    "dose": "600 mg tablet - 1 tab",
-    "how_plain": "Take 1 tablet by mouth every 6 hours as needed for pain, with food.",
+    "dose": "600 mg (1 tab)",
+    "how_plain": "Take by mouth every 6 hours as needed for pain, with food.",
     "times_of_day": [],
     "prn": true,
     "status": "new",
     "change_plain": "",
     "purpose_plain": "control pain",
     "purpose_from_papers": true,
-    "quote": "NEW  Ibuprofen 600 mg tablet - 1 tab PO q6h PRN pain, with food",
+    "quote": "Ibuprofen 600 mg tablet - 1 tab PO q6h PRN pain, with food",
     "source": [
      {
-      "start": 652,
+      "start": 657,
       "end": 715,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "name": "oxycodone-acetaminophen",
     "name_as_written": "Oxycodone-acetaminophen (Percocet)",
-    "dose": "5/325 mg - 1 tab",
-    "how_plain": "Take 1 tablet by mouth every 6 hours as needed for severe pain not relieved by ibuprofen.",
+    "dose": "5/325 mg (1 tab)",
+    "how_plain": "Take by mouth every 6 hours as needed for severe pain not relieved by ibuprofen.",
     "times_of_day": [],
     "prn": true,
     "status": "new",
     "change_plain": "",
-    "purpose_plain": "control pain",
+    "purpose_plain": "severe pain not relieved by ibuprofen",
     "purpose_from_papers": true,
-    "quote": "NEW  Oxycodone-acetaminophen (Percocet) 5/325 mg - 1 tab PO q6h PRN severe pain not relieved by ibuprofen (#10, no refills)",
+    "quote": "Oxycodone-acetaminophen (Percocet) 5/325 mg - 1 tab PO q6h PRN",
     "source": [
      {
-      "start": 716,
-      "end": 844,
+      "start": 721,
+      "end": 783,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "name": "acetaminophen",
@@ -77,61 +82,64 @@
     "prn": true,
     "status": "new",
     "change_plain": "",
-    "purpose_plain": "control pain",
+    "purpose_plain": "mild pain",
     "purpose_from_papers": true,
-    "quote": "NEW  Acetaminophen 650 mg - PO q6h PRN mild pain",
+    "quote": "Acetaminophen 650 mg - PO q6h PRN mild pain",
     "source": [
      {
-      "start": 845,
+      "start": 850,
       "end": 893,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "name": "ondansetron",
     "name_as_written": "Ondansetron ODT",
-    "dose": "4 mg - 1 tab",
-    "how_plain": "Dissolve 1 tablet on your tongue every 8 hours as needed for nausea.",
+    "dose": "4 mg (1 tab)",
+    "how_plain": "Dissolve 1 tablet on tongue every 8 hours as needed for nausea.",
     "times_of_day": [],
     "prn": true,
     "status": "new",
     "change_plain": "",
-    "purpose_plain": "control nausea",
+    "purpose_plain": "nausea",
     "purpose_from_papers": true,
-    "quote": "NEW  Ondansetron ODT 4 mg - dissolve 1 tab on tongue q8h PRN nausea",
+    "quote": "Ondansetron ODT 4 mg - dissolve 1 tab on tongue q8h PRN nausea",
     "source": [
      {
-      "start": 894,
+      "start": 899,
       "end": 961,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "name": "omeprazole",
     "name_as_written": "Omeprazole",
-    "dose": "20 mg - 1 cap",
-    "how_plain": "Take 1 capsule by mouth daily before breakfast.",
+    "dose": "20 mg (1 cap)",
+    "how_plain": "Take by mouth daily before breakfast.",
     "times_of_day": [
      "morning"
     ],
     "prn": false,
     "status": "continue",
     "change_plain": "",
-    "purpose_plain": "proton pump inhibitor that decreases stomach acid",
+    "purpose_plain": "A medication that reduces stomach acid",
     "purpose_from_papers": false,
-    "quote": "CONT Omeprazole 20 mg - 1 cap PO daily before breakfast",
+    "quote": "Omeprazole 20 mg - 1 cap PO daily before breakfast",
     "source": [
      {
-      "start": 962,
+      "start": 967,
       "end": 1017,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "followups": [
@@ -141,22 +149,23 @@
     "time": "3:15 PM",
     "phone": "555-650-3088",
     "why_plain": "Get a KUB x-ray at the 4th floor imaging desk 30 minutes before this visit.",
-    "quote": "Wednesday 12/16/2026 at 3:15 PM, Pine Ridge Urology, 4th floor\n  Phone 555-650-3088. Get a KUB x-ray at the 4th floor imaging desk\n  30 minutes before this visit (no separate appointment).",
+    "quote": "- Urology clinic - Dr. Kwame Oduya-Fairbanks\n  Wednesday 12/16/2026 at 3:15 PM, Pine Ridge Urology, 4th floor\n  Phone 555-650-3088. Get a KUB x-ray at the 4th floor imaging desk\n  30 minutes before this visit (no separate appointment).",
     "source": [
      {
-      "start": 2336,
+      "start": 2289,
       "end": 2523,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "with": "Primary care - Dr. Yolanda Prescott",
     "date": null,
     "time": "",
     "phone": "555-650-7120",
-    "why_plain": "Within 1-2 weeks for blood pressure recheck.",
+    "why_plain": "For blood pressure recheck within 1-2 weeks.",
     "quote": "- Primary care - Dr. Yolanda Prescott: within 1-2 weeks for blood\n  pressure recheck, call 555-650-7120 to schedule.",
     "source": [
      {
@@ -165,69 +174,75 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "warning_911": [
    {
     "sign_plain": "Fever of 100.4 F (38 C) or higher, or shaking chills",
-    "quote": "- Fever of 100.4 F (38 C) or higher, or shaking chills - an infected,\n  blocked kidney is an emergency",
+    "quote": "Fever of 100.4 F (38 C) or higher, or shaking chills - an infected,",
     "source": [
      {
-      "start": 3396,
-      "end": 3498,
+      "start": 3398,
+      "end": 3465,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Unable to urinate at all",
-    "quote": "- Unable to urinate at all",
+    "quote": "Unable to urinate at all",
     "source": [
      {
-      "start": 3499,
+      "start": 3501,
       "end": 3525,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Severe pain with vomiting that does not stop",
-    "quote": "- Severe pain with vomiting that does not stop",
+    "quote": "Severe pain with vomiting that does not stop",
     "source": [
      {
-      "start": 3526,
+      "start": 3528,
       "end": 3572,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Heavy bleeding in urine with clots",
-    "quote": "- Heavy bleeding in urine with clots",
+    "quote": "Heavy bleeding in urine with clots",
     "source": [
      {
-      "start": 3573,
+      "start": 3575,
       "end": 3609,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Confusion, or feeling faint with a racing heart",
-    "quote": "- Confusion, or feeling faint with a racing heart",
+    "quote": "Confusion, or feeling faint with a racing heart",
     "source": [
      {
-      "start": 3610,
+      "start": 3612,
       "end": 3659,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "warning_call": [
@@ -242,7 +257,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Nausea or vomiting and you cannot keep fluids or pills down",
@@ -255,7 +271,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "You see the stone pass",
@@ -268,7 +285,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Pain has not improved after 2 weeks",
@@ -281,7 +299,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Dizziness or fainting feeling when standing, from tamsulosin",
@@ -294,12 +313,13 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "dos": [
    {
-    "plain": "Strain all urine through the strainer provided and save any stone in the cup to bring to your urology visit.",
+    "plain": "Strain ALL urine through the strainer provided and save any stone in the cup to bring to your urology visit.",
     "quote": "- Strain ALL urine through the strainer provided. Save any stone in\n  the cup and bring it to your urology visit.",
     "source": [
      {
@@ -308,7 +328,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "plain": "Drink 2.5-3 liters (10-12 cups) of fluid daily, mostly water, so your urine is pale yellow.",
@@ -320,7 +341,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "plain": "Stay active; walking may help the stone move.",
@@ -332,12 +354,13 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "donts": [
    {
-    "plain": "Do not drive or drink alcohol within 6 hours of a Percocet dose.",
+    "plain": "No driving or alcohol within 6 hours of a Percocet dose.",
     "quote": "- No driving or alcohol within 6 hours of a Percocet dose.",
     "source": [
      {
@@ -346,7 +369,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "plain": "Limit salt and avoid large servings of meat until seen by urology.",
@@ -358,31 +382,21 @@
       "exact": true,
       "score": 1
      }
-    ]
-   },
-   {
-    "plain": "Never take acetaminophen (Tylenol or regular acetaminophen doses) and Percocet within 6 hours of each other, and do not take more than 3,000 mg of acetaminophen total in 24 hours.",
-    "quote": "You MAY use both, but never within 6 hours\n  of each other, and do not take more than 3,000 mg of acetaminophen\n  total in 24 hours",
-    "source": [
-     {
-      "start": 1646,
-      "end": 1779,
-      "exact": true,
-      "score": 1
-     }
-    ]
+    ],
+    "checks": []
    }
   ],
   "unclear": []
  },
  "report": {
-  "total": 24,
-  "verified": 24,
+  "total": 23,
+  "verified": 23,
   "fuzzy": 0,
+  "flagged": 1,
   "dropped": 0,
   "unverified": []
  },
  "model": "gemini-3.5-flash-lite",
- "ms": 8471,
+ "ms": 3932,
  "cached": false
 }

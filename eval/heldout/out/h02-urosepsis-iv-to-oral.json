@@ -1,0 +1,367 @@
+{
+ "plan": {
+  "summary_plain": "You were in the hospital for a severe bladder and blood infection. The main goal at home is to finish your antibiotics and recover.",
+  "summary_quote": "You were admitted on December 6 with a high fever, low blood pressure and confusion caused by a bladder infection that spread into your blood",
+  "medications": [
+   {
+    "name": "cefpodoxime",
+    "name_as_written": "cefpodoxime",
+    "dose": "200 mg, 1 tablet",
+    "how_plain": "Take one tablet by mouth twice a day, at 9 AM and 9 PM, with food, until all tablets are gone.",
+    "times_of_day": [
+     "morning",
+     "evening"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "an antibiotic pill to finish the course at home",
+    "purpose_from_papers": true,
+    "quote": "Your new antibiotic is cefpodoxime 200 mg. Take one tablet by mouth twice a day, at 9 AM and 9 PM, with food, until all tablets are gone.",
+    "source": [
+     {
+      "start": 688,
+      "end": 824,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "nitrofurantoin",
+    "name_as_written": "nitrofurantoin",
+    "dose": "",
+    "how_plain": "Stop and throw away.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "stop",
+    "change_plain": "",
+    "purpose_plain": "antibiotic",
+    "purpose_from_papers": false,
+    "quote": "The nitrofurantoin that the urgent care clinic gave you last week should be stopped and thrown away, because the bacteria were resistant to it.",
+    "source": [
+     {
+      "start": 930,
+      "end": 1072,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "hydrochlorothiazide",
+    "name_as_written": "hydrochlorothiazide",
+    "dose": "25 mg",
+    "how_plain": "Do not take until Dr. Banerjee checks your blood pressure and kidney labs at your follow-up visit.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "hold",
+    "change_plain": "",
+    "purpose_plain": "diuretic",
+    "purpose_from_papers": false,
+    "quote": "do not take your hydrochlorothiazide 25 mg until Dr. Banerjee checks your blood pressure and kidney labs at your follow-up visit.",
+    "source": [
+     {
+      "start": 1141,
+      "end": 1269,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": [
+     "status"
+    ]
+   },
+   {
+    "name": "levothyroxine",
+    "name_as_written": "levothyroxine",
+    "dose": "75 mcg",
+    "how_plain": "Keep taking every morning on an empty stomach, 30 minutes before breakfast.",
+    "times_of_day": [
+     "morning"
+    ],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "thyroid hormone",
+    "purpose_from_papers": false,
+    "quote": "Keep taking your levothyroxine 75 mcg every morning on an empty stomach, 30 minutes before breakfast, the same as before.",
+    "source": [
+     {
+      "start": 1271,
+      "end": 1391,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "acetaminophen",
+    "name_as_written": "acetaminophen (Tylenol)",
+    "dose": "650 mg",
+    "how_plain": "Take every 6 hours as needed for fever or aches, but no more than 3,000 mg in a day.",
+    "times_of_day": [],
+    "prn": true,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "for fever or aches",
+    "purpose_from_papers": true,
+    "quote": "You may take acetaminophen (Tylenol) 650 mg every 6 hours as needed for fever or aches, but no more than 3,000 mg in a day.",
+    "source": [
+     {
+      "start": 1393,
+      "end": 1515,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "followups": [
+   {
+    "with": "Dr. Anil Banerjee",
+    "date": "2026-12-14",
+    "time": "11:40 AM",
+    "phone": "330-555-0101",
+    "why_plain": "Primary doctor visit and basic metabolic panel.",
+    "quote": "Your follow-up visit is with your primary doctor, Dr. Anil Banerjee, on Monday, December 14 at 11:40 AM at Cuyahoga Falls Internal Medicine. A basic metabolic panel will be drawn at that visit.",
+    "source": [
+     {
+      "start": 1968,
+      "end": 2160,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "with": "Dr. Stefan Hollis",
+    "date": "2027-01-07",
+    "time": "9:00 AM",
+    "phone": "",
+    "why_plain": "Urology appointment to look for a reason you keep getting bladder infections.",
+    "quote": "You also have an appointment with Urology, Dr. Stefan Hollis, on 1/7 at 9:00 AM to look for a reason you keep getting bladder infections (this is your third this year).",
+    "source": [
+     {
+      "start": 2162,
+      "end": 2329,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "warning_911": [
+   {
+    "sign_plain": "Become confused or very hard to wake up",
+    "quote": "Call 911 or go straight to the emergency department if you become confused or very hard to wake up,",
+    "source": [
+     {
+      "start": 2661,
+      "end": 2760,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Faint",
+    "quote": "if you faint,",
+    "source": [
+     {
+      "start": 2761,
+      "end": 2774,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Have shaking chills with a fever and feel like you did when you came in",
+    "quote": "if you have shaking chills with a fever and feel like you did when you came in,",
+    "source": [
+     {
+      "start": 2775,
+      "end": 2854,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Have trouble breathing",
+    "quote": "or if you have trouble breathing.",
+    "source": [
+     {
+      "start": 2855,
+      "end": 2887,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "warning_call": [
+   {
+    "sign_plain": "Temperature is over 101.5 F",
+    "phone": "330-555-0101",
+    "quote": "Please call Dr. Banerjee's office at 330-555-0101 if your temperature is over 101.5 F,",
+    "source": [
+     {
+      "start": 2383,
+      "end": 2469,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Burning with urination or the pain in your side or back comes back",
+    "phone": "330-555-0101",
+    "quote": "if the burning with urination or the pain in your side or back comes back,",
+    "source": [
+     {
+      "start": 2470,
+      "end": 2544,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Cannot keep the antibiotic pills down because of vomiting",
+    "phone": "330-555-0101",
+    "quote": "if you cannot keep the antibiotic pills down because of vomiting,",
+    "source": [
+     {
+      "start": 2545,
+      "end": 2610,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Passing much less urine than usual",
+    "phone": "330-555-0101",
+    "quote": "or if you are passing much less urine than usual.",
+    "source": [
+     {
+      "start": 2611,
+      "end": 2659,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "dos": [
+   {
+    "plain": "Drink plenty of fluids, at least 6 to 8 glasses of water a day unless another doctor has told you to limit fluids.",
+    "quote": "Drink plenty of fluids, at least 6 to 8 glasses of water a day unless another doctor has told you to limit fluids.",
+    "source": [
+     {
+      "start": 1606,
+      "end": 1719,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Bring a list of all your medicines to both visits.",
+    "quote": "Bring a list of all your medicines to both visits.",
+    "source": [
+     {
+      "start": 2331,
+      "end": 2380,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "donts": [
+   {
+    "plain": "Do not stop early even if you feel completely well.",
+    "quote": "Please do not stop early even if you feel completely well.",
+    "source": [
+     {
+      "start": 871,
+      "end": 928,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Avoid ibuprofen and naproxen until your kidney numbers are fully back to normal.",
+    "quote": "Please avoid ibuprofen and naproxen until your kidney numbers are fully back to normal.",
+    "source": [
+     {
+      "start": 1517,
+      "end": 1603,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Do not drive until you have been off all sedating medicine and feel fully clear-headed.",
+    "quote": "Rosalind should not drive until she has been off all sedating medicine and feels fully clear-headed.",
+    "source": [
+     {
+      "start": 1866,
+      "end": 1965,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "unclear": [
+   {
+    "question": "Your papers don't clearly say whether hydrochlorothiazide is new, changed, stopped or continued. Ask which one.",
+    "source": [
+     {
+      "start": 1141,
+      "end": 1269,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "auto": true
+   }
+  ]
+ },
+ "report": {
+  "total": 20,
+  "verified": 20,
+  "fuzzy": 0,
+  "flagged": 1,
+  "dropped": 0,
+  "unverified": []
+ },
+ "model": "gemini-3.5-flash-lite",
+ "ms": 4650,
+ "cached": false
+}

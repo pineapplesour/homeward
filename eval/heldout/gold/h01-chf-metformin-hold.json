@@ -1,0 +1,104 @@
+{
+  "medications": [
+    {
+      "name": "furosemide",
+      "dose": "40 mg",
+      "times_of_day": [
+        "morning",
+        "noon"
+      ],
+      "status": "changed",
+      "prn": false
+    },
+    {
+      "name": "sacubitril-valsartan",
+      "dose": "24-26 mg (1 tablet)",
+      "times_of_day": [
+        "morning",
+        "evening"
+      ],
+      "status": "new",
+      "prn": false
+    },
+    {
+      "name": "potassium chloride",
+      "dose": "20 mEq (1 tablet)",
+      "times_of_day": [
+        "morning"
+      ],
+      "status": "new",
+      "prn": false
+    },
+    {
+      "name": "lisinopril",
+      "dose": "10 mg",
+      "times_of_day": [],
+      "status": "stop",
+      "prn": false
+    },
+    {
+      "name": "metformin",
+      "dose": "500 mg",
+      "times_of_day": [],
+      "status": "hold",
+      "prn": false
+    },
+    {
+      "name": "metoprolol succinate",
+      "dose": "25 mg",
+      "times_of_day": [],
+      "status": "continue",
+      "prn": false
+    },
+    {
+      "name": "atorvastatin",
+      "dose": "40 mg",
+      "times_of_day": [
+        "bedtime"
+      ],
+      "status": "continue",
+      "prn": false
+    },
+    {
+      "name": "aspirin",
+      "dose": "81 mg",
+      "times_of_day": [],
+      "status": "continue",
+      "prn": false
+    }
+  ],
+  "followups": [
+    {
+      "with": "Lab - basic metabolic panel",
+      "date": "2026-12-07"
+    },
+    {
+      "with": "Dr. Ingrid Lindqvist (Primary Care)",
+      "date": "2026-12-09"
+    },
+    {
+      "with": "Heart Failure Clinic",
+      "date": "2026-12-16"
+    }
+  ],
+  "warning_911": [
+    "chest pain or pressure not relieved by rest",
+    "severe shortness of breath at rest",
+    "fainting",
+    "coughing up pink frothy sputum"
+  ],
+  "warning_call": [
+    "weight up 3 lb in a day or 5 lb in a week",
+    "more swelling in legs, feet or belly",
+    "needing more pillows / waking up short of breath",
+    "dizzy when standing",
+    "blood sugar over 300 twice in a row"
+  ],
+  "contradictions": [],
+  "personal_names": [
+    "OKAFOR, EMEKA C",
+    "Mr. Okafor",
+    "Adaeze Okafor",
+    "Adaeze"
+  ]
+}

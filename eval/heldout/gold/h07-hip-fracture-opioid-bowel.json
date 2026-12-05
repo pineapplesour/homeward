@@ -1,0 +1,129 @@
+{
+  "medications": [
+    {
+      "name": "acetaminophen",
+      "dose": "1000 mg (2 tablets)",
+      "times_of_day": [
+        "morning",
+        "noon",
+        "bedtime"
+      ],
+      "status": "new",
+      "prn": false
+    },
+    {
+      "name": "oxycodone",
+      "dose": "5 mg (1 tablet)",
+      "times_of_day": [],
+      "status": "new",
+      "prn": true
+    },
+    {
+      "name": "senna",
+      "dose": "17.2 mg (2 tablets)",
+      "times_of_day": [
+        "bedtime"
+      ],
+      "status": "new",
+      "prn": false
+    },
+    {
+      "name": "polyethylene glycol 3350",
+      "dose": "17 g (1 capful)",
+      "times_of_day": [],
+      "status": "new",
+      "prn": true
+    },
+    {
+      "name": "enoxaparin",
+      "dose": "40 mg",
+      "times_of_day": [
+        "morning"
+      ],
+      "status": "new",
+      "prn": false
+    },
+    {
+      "name": "cholecalciferol",
+      "dose": "2000 units",
+      "times_of_day": [],
+      "status": "new",
+      "prn": false
+    },
+    {
+      "name": "lisinopril",
+      "dose": "10 mg",
+      "times_of_day": [],
+      "status": "continue",
+      "prn": false
+    },
+    {
+      "name": "levothyroxine",
+      "dose": "50 mcg",
+      "times_of_day": [
+        "morning"
+      ],
+      "status": "continue",
+      "prn": false
+    },
+    {
+      "name": "amlodipine",
+      "dose": "5 mg",
+      "times_of_day": [],
+      "status": "hold",
+      "prn": false
+    },
+    {
+      "name": "zolpidem",
+      "dose": "5 mg",
+      "times_of_day": [],
+      "status": "stop",
+      "prn": false
+    },
+    {
+      "name": "meloxicam",
+      "dose": "7.5 mg",
+      "times_of_day": [],
+      "status": "stop",
+      "prn": false
+    }
+  ],
+  "followups": [
+    {
+      "with": "Dr. Luis Castellanos, Orthopedics",
+      "date": "2027-01-06"
+    },
+    {
+      "with": "Dr. Hannah Bergstrom (primary care)",
+      "date": "2026-12-30"
+    },
+    {
+      "with": "Home health (Green Mountain Home Care)",
+      "date": "2026-12-24"
+    }
+  ],
+  "warning_911": [
+    "chest pain or sudden shortness of breath",
+    "another fall with head strike or cannot get up",
+    "leg suddenly shorter or turned out with severe pain",
+    "very hard to wake or slow/shallow breathing after oxycodone"
+  ],
+  "warning_call": [
+    "temperature over 101.5 F",
+    "redness, warmth or drainage from incision",
+    "pain not controlled",
+    "no bowel movement in 3 days",
+    "calf pain or new leg swelling",
+    "new confusion or more sleepiness"
+  ],
+  "contradictions": [
+    "Senna timing conflicts: medication list says 2 tablets QHS (bedtime), bowel regimen section says 2 tablets every morning with breakfast"
+  ],
+  "personal_names": [
+    "HARGROVE, ELEANOR R.",
+    "Mrs. Hargrove",
+    "Patricia Hargrove-Lee",
+    "Patricia",
+    "Eleanor Hargrove"
+  ]
+}

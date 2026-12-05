@@ -1,0 +1,62 @@
+{
+  "medications": [
+    {
+      "name": "dexamethasone",
+      "dose": "8 mg (8 mL)",
+      "times_of_day": [
+        "morning"
+      ],
+      "status": "new",
+      "prn": false
+    },
+    {
+      "name": "acetaminophen",
+      "dose": "192 mg (6 mL)",
+      "times_of_day": [],
+      "status": "new",
+      "prn": true
+    },
+    {
+      "name": "ibuprofen",
+      "dose": "130 mg (6.5 mL)",
+      "times_of_day": [],
+      "status": "new",
+      "prn": true
+    },
+    {
+      "name": "albuterol",
+      "dose": "",
+      "times_of_day": [],
+      "status": "stop",
+      "prn": false
+    }
+  ],
+  "followups": [
+    {
+      "with": "Dr. Thuy Nguyen (pediatrician)",
+      "date": "2026-12-21"
+    }
+  ],
+  "warning_911": [
+    "blue or gray lips, tongue or face",
+    "struggling to breathe / ribs pulling in",
+    "stridor at rest not better after 15 minutes of cool air",
+    "drooling or cannot swallow",
+    "very sleepy, limp or hard to wake"
+  ],
+  "warning_call": [
+    "fever over 102.2 F for more than 3 days or any fever over 104 F",
+    "fewer than 3 wet diapers in 24 hours",
+    "stridor returns but clears with cool air",
+    "barking cough more than 7 days",
+    "ear pain"
+  ],
+  "contradictions": [],
+  "personal_names": [
+    "Mateo Ruiz",
+    "Mateo",
+    "Lucia Ruiz",
+    "Lucia",
+    "Daniel"
+  ]
+}

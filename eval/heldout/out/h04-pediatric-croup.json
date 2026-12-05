@@ -1,0 +1,379 @@
+{
+ "plan": {
+  "summary_plain": "Mateo was in the hospital for croup and the main goal at home is to finish his medicine and watch his breathing.",
+  "summary_quote": "Diagnosis: Croup (laryngotracheobronchitis), moderate, improved after dexamethasone and 1 racemic epinephrine treatment",
+  "medications": [
+   {
+    "name": "dexamethasone",
+    "name_as_written": "Dexamethasone",
+    "dose": "8 mg (8 mL)",
+    "how_plain": "Give by mouth. You may mix it with a small amount of juice.",
+    "times_of_day": [
+     "morning"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "",
+    "purpose_from_papers": false,
+    "quote": "Give ONE more dose: 8 mg (8 mL) by mouth tomorrow morning, Dec 19, at 8 AM. Then stop.",
+    "source": [
+     {
+      "start": 833,
+      "end": 921,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "acetaminophen",
+    "name_as_written": "Acetaminophen",
+    "dose": "192 mg (6 mL)",
+    "how_plain": "Give by mouth every 6 hours as needed.",
+    "times_of_day": [],
+    "prn": true,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "for fever or fussiness",
+    "purpose_from_papers": true,
+    "quote": "Give 6 mL (192 mg) by mouth every 6 hours AS NEEDED.",
+    "source": [
+     {
+      "start": 1047,
+      "end": 1098,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": [
+     "status"
+    ]
+   },
+   {
+    "name": "ibuprofen",
+    "name_as_written": "Ibuprofen",
+    "dose": "130 mg (6.5 mL)",
+    "how_plain": "Give by mouth with food or milk. You may alternate with acetaminophen.",
+    "times_of_day": [],
+    "prn": true,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "for fever or fussiness",
+    "purpose_from_papers": true,
+    "quote": "Give 6.5 mL (130 mg) by mouth every 8 hours AS NEEDED with food or milk.",
+    "source": [
+     {
+      "start": 1220,
+      "end": 1291,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": [
+     "status"
+    ]
+   },
+   {
+    "name": "albuterol",
+    "name_as_written": "albuterol inhaler",
+    "dose": "",
+    "how_plain": "Stop taking this medicine.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "stop",
+    "change_plain": "",
+    "purpose_plain": "",
+    "purpose_from_papers": false,
+    "quote": "STOP the albuterol inhaler that urgent care prescribed on 12/15.",
+    "source": [
+     {
+      "start": 1338,
+      "end": 1401,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "followups": [
+   {
+    "with": "Dr. Thuy Nguyen, Valley Kids Pediatrics",
+    "date": "2026-12-21",
+    "time": "9:15 AM",
+    "phone": "(559) 555-0110",
+    "why_plain": "Pediatrician follow-up",
+    "quote": "Pediatrician: Dr. Thuy Nguyen, Valley Kids Pediatrics - Monday 12/21 at 9:15 AM.",
+    "source": [
+     {
+      "start": 2115,
+      "end": 2197,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "warning_911": [
+   {
+    "sign_plain": "Lips, tongue or face look blue or gray",
+    "quote": "Lips, tongue or face look blue or gray",
+    "source": [
+     {
+      "start": 2639,
+      "end": 2677,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Mateo is struggling to breathe, the skin between his ribs pulls in with each breath, or he cannot speak or cry",
+    "quote": "Mateo is struggling to breathe, the skin between his ribs pulls in with each breath, or he cannot speak or cry",
+    "source": [
+     {
+      "start": 2681,
+      "end": 2794,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Noisy breathing (stridor) at rest that does not get better after 15 minutes of cool air",
+    "quote": "Noisy breathing (stridor) at rest that does not get better after 15 minutes of cool air",
+    "source": [
+     {
+      "start": 2798,
+      "end": 2888,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Drooling or cannot swallow",
+    "quote": "Drooling or cannot swallow",
+    "source": [
+     {
+      "start": 2892,
+      "end": 2918,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Very sleepy, limp, or hard to wake",
+    "quote": "Very sleepy, limp, or hard to wake",
+    "source": [
+     {
+      "start": 2922,
+      "end": 2956,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "warning_call": [
+   {
+    "sign_plain": "Fever over 102.2 F (39 C) lasting more than 3 days, or any fever over 104 F (40 C)",
+    "phone": "",
+    "quote": "Fever over 102.2 F (39 C) lasting more than 3 days, or any fever over 104 F (40 C)",
+    "source": [
+     {
+      "start": 2343,
+      "end": 2428,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Fewer than 3 wet diapers in 24 hours",
+    "phone": "",
+    "quote": "Fewer than 3 wet diapers in 24 hours",
+    "source": [
+     {
+      "start": 2432,
+      "end": 2468,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Stridor comes back but goes away within 15 minutes with cool air",
+    "phone": "",
+    "quote": "Stridor comes back but goes away within 15 minutes with cool air",
+    "source": [
+     {
+      "start": 2472,
+      "end": 2536,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Barking cough lasting more than 7 days",
+    "phone": "",
+    "quote": "Barking cough lasting more than 7 days",
+    "source": [
+     {
+      "start": 2540,
+      "end": 2578,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Ear pain or pulling at ears",
+    "phone": "",
+    "quote": "Ear pain or pulling at ears",
+    "source": [
+     {
+      "start": 2582,
+      "end": 2609,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "dos": [
+   {
+    "plain": "Keep Mateo calm. Hold him upright on your lap.",
+    "quote": "Keep Mateo calm. Crying makes stridor worse. Hold him upright on your lap.",
+    "source": [
+     {
+      "start": 1573,
+      "end": 1646,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "If he wakes up with stridor, take him outside into the cool night air or in front of an open freezer for 10 to 15 minutes.",
+    "quote": "If he wakes up with stridor, take him outside into the cool night air or in front of an open freezer for 10 to 15 minutes.",
+    "source": [
+     {
+      "start": 1651,
+      "end": 1775,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Offer fluids often (milk, water, popsicles).",
+    "quote": "Offer fluids often (milk, water, popsicles).",
+    "source": [
+     {
+      "start": 1780,
+      "end": 1823,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Sleep in the same room as him for the next 2 nights.",
+    "quote": "Sleep in the same room as him for the next 2 nights.",
+    "source": [
+     {
+      "start": 1885,
+      "end": 1936,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Keep him home from daycare until he has no fever for 24 hours without medicine.",
+    "quote": "Keep him home from daycare until he has no fever for 24 hours without medicine.",
+    "source": [
+     {
+      "start": 2017,
+      "end": 2098,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "donts": [
+   {
+    "plain": "Do not give over-the-counter cough or cold medicines.",
+    "quote": "Do NOT give over-the-counter cough or cold medicines.",
+    "source": [
+     {
+      "start": 1470,
+      "end": 1522,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "unclear": [
+   {
+    "question": "Your papers don't clearly say whether Acetaminophen is new, changed, stopped or continued. Ask which one.",
+    "source": [
+     {
+      "start": 1047,
+      "end": 1098,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "auto": true
+   },
+   {
+    "question": "Your papers don't clearly say whether Ibuprofen is new, changed, stopped or continued. Ask which one.",
+    "source": [
+     {
+      "start": 1220,
+      "end": 1291,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "auto": true
+   }
+  ]
+ },
+ "report": {
+  "total": 21,
+  "verified": 21,
+  "fuzzy": 0,
+  "flagged": 2,
+  "dropped": 0,
+  "unverified": []
+ },
+ "model": "gemini-3.5-flash-lite",
+ "ms": 4577,
+ "cached": false
+}

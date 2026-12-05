@@ -1,0 +1,471 @@
+{
+ "plan": {
+  "summary_plain": "You were in the hospital for shortness of breath and leg swelling from fluid build-up. The main goal at home is to keep track of your weight, fluids, and medicines.",
+  "summary_quote": "You came in with shortness of breath and leg swelling from fluid build-up\n(heart failure).",
+  "medications": [
+   {
+    "name": "sacubitril-valsartan",
+    "name_as_written": "Sacubitril-valsartan (Entresto)",
+    "dose": "24-26 mg (1 tablet)",
+    "how_plain": "Take 1 tablet by mouth twice a day.",
+    "times_of_day": [
+     "morning",
+     "evening"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "Heart failure medication",
+    "purpose_from_papers": false,
+    "quote": "Sacubitril-valsartan (Entresto) 24-26 mg tablet - 1 tablet by mouth BID",
+    "source": [
+     {
+      "start": 1249,
+      "end": 1320,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "potassium chloride",
+    "name_as_written": "Potassium chloride ER",
+    "dose": "20 mEq (1 tablet)",
+    "how_plain": "Take 1 tablet by mouth daily with breakfast. Swallow whole.",
+    "times_of_day": [
+     "morning"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "Electrolyte supplement",
+    "purpose_from_papers": false,
+    "quote": "Potassium chloride ER 20 mEq tablet - 1 tablet by mouth daily with\n     breakfast. Swallow whole.",
+    "source": [
+     {
+      "start": 1323,
+      "end": 1419,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "lisinopril",
+    "name_as_written": "Lisinopril",
+    "dose": "10 mg",
+    "how_plain": "Do not take.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "stop",
+    "change_plain": "",
+    "purpose_plain": "Blood pressure and heart medication",
+    "purpose_from_papers": false,
+    "quote": "Lisinopril 10 mg - STOP. Do not take lisinopril together with Entresto.",
+    "source": [
+     {
+      "start": 1430,
+      "end": 1500,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "metformin",
+    "name_as_written": "metformin",
+    "dose": "500 mg",
+    "how_plain": "Hold until seen by your PCP.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "hold",
+    "change_plain": "",
+    "purpose_plain": "Diabetes medication",
+    "purpose_from_papers": false,
+    "quote": "HOLD metformin 500 mg until seen by PCP.",
+    "source": [
+     {
+      "start": 1569,
+      "end": 1608,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "metoprolol succinate",
+    "name_as_written": "Metoprolol succinate ER",
+    "dose": "25 mg (1 tablet)",
+    "how_plain": "Take 1 tablet by mouth daily.",
+    "times_of_day": [
+     "morning"
+    ],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "Beta blocker for heart",
+    "purpose_from_papers": false,
+    "quote": "Metoprolol succinate ER 25 mg - 1 tablet by mouth daily",
+    "source": [
+     {
+      "start": 1788,
+      "end": 1843,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": [
+     "time_unspecified"
+    ]
+   },
+   {
+    "name": "atorvastatin",
+    "name_as_written": "Atorvastatin",
+    "dose": "40 mg (1 tablet)",
+    "how_plain": "Take 1 tablet by mouth at bedtime.",
+    "times_of_day": [
+     "bedtime"
+    ],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "Cholesterol medication",
+    "purpose_from_papers": false,
+    "quote": "Atorvastatin 40 mg - 1 tablet by mouth QHS",
+    "source": [
+     {
+      "start": 1846,
+      "end": 1888,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "aspirin",
+    "name_as_written": "Aspirin",
+    "dose": "81 mg (1 tablet)",
+    "how_plain": "Take 1 tablet by mouth daily.",
+    "times_of_day": [
+     "morning"
+    ],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "Blood thinner",
+    "purpose_from_papers": false,
+    "quote": "Aspirin 81 mg - 1 tablet by mouth daily",
+    "source": [
+     {
+      "start": 1891,
+      "end": 1930,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": [
+     "time_unspecified"
+    ]
+   }
+  ],
+  "followups": [
+   {
+    "with": "Riverbend Outpatient Lab",
+    "date": "2026-12-07",
+    "time": "7 AM - 4 PM",
+    "phone": "",
+    "why_plain": "Basic metabolic panel (kidney and potassium)",
+    "quote": "LAB: Basic metabolic panel (kidney and potassium) - Monday Dec 7,\n     Riverbend Outpatient Lab, walk in 7 AM - 4 PM.",
+    "source": [
+     {
+      "start": 2492,
+      "end": 2608,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "with": "Dr. Ingrid Lindqvist (Primary Care)",
+    "date": "2026-12-09",
+    "time": "10:15 AM",
+    "phone": "",
+    "why_plain": "Primary care visit. Bring medicine bottles and meter.",
+    "quote": "2) Dr. Ingrid Lindqvist (Primary Care) - Dec 9 at 10:15 AM\n     Northside Family Medicine, 2200 Karl Rd. Bring medicine bottles.",
+    "source": [
+     {
+      "start": 2631,
+      "end": 2758,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "with": "Heart Failure Clinic - Dr. Delacroix-Moore / NP Hutchins",
+    "date": "2026-12-16",
+    "time": "1:30 PM",
+    "phone": "",
+    "why_plain": "Heart failure follow-up",
+    "quote": "3) Heart Failure Clinic - Dr. Delacroix-Moore / NP Hutchins\n     12/16 at 1:30 PM, Riverbend Heart & Vascular, 3rd floor",
+    "source": [
+     {
+      "start": 2762,
+      "end": 2882,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "warning_911": [
+   {
+    "sign_plain": "Chest pain or pressure that does not go away with rest",
+    "quote": "Chest pain or pressure that does not go away with rest",
+    "source": [
+     {
+      "start": 3224,
+      "end": 3278,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Severe shortness of breath at rest or cannot speak in full sentences",
+    "quote": "Severe shortness of breath at rest or cannot speak in full sentences",
+    "source": [
+     {
+      "start": 3282,
+      "end": 3350,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Fainting / passing out",
+    "quote": "Fainting / passing out",
+    "source": [
+     {
+      "start": 3354,
+      "end": 3376,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Coughing up pink frothy sputum",
+    "quote": "Coughing up pink frothy sputum",
+    "source": [
+     {
+      "start": 3380,
+      "end": 3410,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "warning_call": [
+   {
+    "sign_plain": "Weight up 3 lb in a day or 5 lb in a week",
+    "phone": "(614) 555-0190",
+    "quote": "Weight up 3 lb in a day or 5 lb in a week",
+    "source": [
+     {
+      "start": 2940,
+      "end": 2981,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "More swelling in the legs, feet or belly",
+    "phone": "(614) 555-0190",
+    "quote": "More swelling in the legs, feet or belly",
+    "source": [
+     {
+      "start": 2985,
+      "end": 3025,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Needing more pillows to sleep / waking up short of breath",
+    "phone": "(614) 555-0190",
+    "quote": "Needing more pillows to sleep / waking up short of breath",
+    "source": [
+     {
+      "start": 3029,
+      "end": 3086,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Dizzy or lightheaded when standing up",
+    "phone": "(614) 555-0190",
+    "quote": "Dizzy or lightheaded when standing up",
+    "source": [
+     {
+      "start": 3090,
+      "end": 3127,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Blood sugar over 300 two times in a row",
+    "phone": "(614) 555-0190",
+    "quote": "Blood sugar over 300 two times in a row",
+    "source": [
+     {
+      "start": 3131,
+      "end": 3170,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "dos": [
+   {
+    "plain": "Weigh yourself every morning after urinating and before breakfast, using the same scale and same clothes.",
+    "quote": "Mr. Okafor should weigh himself every morning after urinating and before breakfast, same scale, same clothes, and write it on the log sheet.",
+    "source": [
+     {
+      "start": 2085,
+      "end": 2224,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Check your blood sugar before breakfast and before supper while metformin is on hold.",
+    "quote": "While metformin is on hold check blood sugar before breakfast and before supper.",
+    "source": [
+     {
+      "start": 2347,
+      "end": 2426,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "donts": [
+   {
+    "plain": "Do not take furosemide later than 2 PM.",
+    "quote": "(do not take it later than 2 PM or you will be up all night\n     urinating)",
+    "source": [
+     {
+      "start": 1165,
+      "end": 1240,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Do not restart metformin on your own.",
+    "quote": "Do not restart on your own even if your\n     sugars run high - call the office instead.",
+    "source": [
+     {
+      "start": 1678,
+      "end": 1761,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Limit sodium to 2,000 mg per day.",
+    "quote": "2,000 mg sodium (salt) per day.",
+    "source": [
+     {
+      "start": 1946,
+      "end": 1976,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Limit all fluids to 2 liters (about 8 cups) per day.",
+    "quote": "Limit all fluids to 2 liters (about 8 cups)\n     per day.",
+    "source": [
+     {
+      "start": 1978,
+      "end": 2029,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "unclear": []
+ },
+ "report": {
+  "total": 26,
+  "verified": 25,
+  "fuzzy": 0,
+  "flagged": 2,
+  "dropped": 1,
+  "unverified": [
+   {
+    "kind": "medications",
+    "item": {
+     "name": "furosemide",
+     "name_as_written": "Furosemide (Lasix)",
+     "dose": "40 mg (1 tablet)",
+     "how_plain": "Take by mouth twice daily at 8 AM and 2 PM.",
+     "times_of_day": [
+      "morning",
+      "afternoon"
+     ],
+     "prn": false,
+     "status": "changed",
+     "change_plain": "OLD: 20 mg by mouth once daily",
+     "purpose_plain": "Water pill to remove extra fluid",
+     "purpose_from_papers": false,
+     "quote": "NEW: 40 mg by mouth twice daily - take at 8 AM and 2 PM"
+    },
+    "reason": "the dose \"1 tab\" is not written for this medicine (old-dose lines are ignored)"
+   }
+  ]
+ },
+ "model": "gemini-3.5-flash-lite",
+ "ms": 5827,
+ "cached": false
+}

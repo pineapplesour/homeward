@@ -1,0 +1,506 @@
+{
+ "plan": {
+  "summary_plain": "You were in the hospital for a bleeding ulcer in your stomach. Your main goal at home is to heal and take your new medicines safely.",
+  "summary_quote": "Diagnosis: Upper GI bleed from gastric ulcer (aspirin/NSAID related),",
+  "medications": [
+   {
+    "name": "pantoprazole",
+    "name_as_written": "pantoprazole 40 mg tablet",
+    "dose": "40 mg (1 tablet)",
+    "how_plain": "Take 1 tablet by mouth twice daily, 30 min before breakfast and before dinner, for 8 weeks. Then once daily.",
+    "times_of_day": [
+     "morning",
+     "evening"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "Reduces stomach acid",
+    "purpose_from_papers": false,
+    "quote": "pantoprazole 40 mg tablet | Take 1 tablet (40 mg) by mouth twice daily, 30 min before breakfast and before dinner, for 8 weeks. Then once daily. | NEW",
+    "source": [
+     {
+      "start": 648,
+      "end": 798,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "aspirin",
+    "name_as_written": "aspirin 81 mg EC tablet",
+    "dose": "81 mg",
+    "how_plain": "Do not take.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "stop",
+    "change_plain": "",
+    "purpose_plain": "Prevents blood clots",
+    "purpose_from_papers": false,
+    "quote": "aspirin 81 mg EC tablet | Do not take. | STOP",
+    "source": [
+     {
+      "start": 803,
+      "end": 848,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "ibuprofen",
+    "name_as_written": "ibuprofen 200 mg tablet (Advil)",
+    "dose": "200 mg",
+    "how_plain": "Do not take. Avoid all NSAIDs (Advil, Motrin, Aleve, naproxen, Goody's powder).",
+    "times_of_day": [],
+    "prn": false,
+    "status": "stop",
+    "change_plain": "",
+    "purpose_plain": "Treats pain and inflammation",
+    "purpose_from_papers": false,
+    "quote": "ibuprofen 200 mg tablet (Advil) | Do not take. Avoid all NSAIDs (Advil, Motrin, Aleve, naproxen, Goody's powder). | STOP",
+    "source": [
+     {
+      "start": 853,
+      "end": 973,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "metoprolol tartrate",
+    "name_as_written": "metoprolol tartrate 25 mg tablet",
+    "dose": "25 mg (1 tablet)",
+    "how_plain": "Take 25 mg twice daily. Hold dose if heart rate under 55.",
+    "times_of_day": [
+     "morning",
+     "evening"
+    ],
+    "prn": false,
+    "status": "hold",
+    "change_plain": "OLD: 50 mg twice daily / NEW: 25 mg (1 tablet) twice daily.",
+    "purpose_plain": "Lowers blood pressure and heart rate",
+    "purpose_from_papers": false,
+    "quote": "metoprolol tartrate 25 mg tablet | OLD: 50 mg twice daily / NEW: 25 mg (1 tablet) twice daily. Hold dose if heart rate under 55. | CHANGED",
+    "source": [
+     {
+      "start": 978,
+      "end": 1116,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": [
+     "hold"
+    ]
+   },
+   {
+    "name": "ferrous sulfate",
+    "name_as_written": "ferrous sulfate 325 mg tablet",
+    "dose": "325 mg (1 tablet)",
+    "how_plain": "Take 1 tablet by mouth once daily at 12 noon with orange juice. Not within 2 hours of pantoprazole.",
+    "times_of_day": [
+     "noon"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "Treats or prevents low iron levels",
+    "purpose_from_papers": false,
+    "quote": "ferrous sulfate 325 mg tablet | Take 1 tablet by mouth once daily at 12 noon with orange juice. Not within 2 hours of pantoprazole. | NEW",
+    "source": [
+     {
+      "start": 1121,
+      "end": 1258,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "acetaminophen",
+    "name_as_written": "acetaminophen 500 mg tablet",
+    "dose": "500-1000 mg (1-2 tablets)",
+    "how_plain": "Take 1-2 tablets by mouth every 6 hours as needed for pain. Max 3000 mg per day.",
+    "times_of_day": [],
+    "prn": true,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "Treats pain",
+    "purpose_from_papers": false,
+    "quote": "acetaminophen 500 mg tablet | Take 1-2 tablets (500-1000 mg) by mouth every 6 hours as needed for pain. Max 3000 mg per day. | NEW",
+    "source": [
+     {
+      "start": 1263,
+      "end": 1393,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "tamsulosin",
+    "name_as_written": "tamsulosin 0.4 mg capsule",
+    "dose": "0.4 mg (1 capsule)",
+    "how_plain": "Take 1 capsule by mouth daily, 30 minutes after the same meal each day.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "",
+    "purpose_from_papers": false,
+    "quote": "tamsulosin 0.4 mg capsule | Take 1 capsule by mouth daily, 30 minutes after the same meal each day. | CONTINUE",
+    "source": [
+     {
+      "start": 1398,
+      "end": 1508,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "atorvastatin",
+    "name_as_written": "atorvastatin 20 mg tablet",
+    "dose": "20 mg (1 tablet)",
+    "how_plain": "Take 1 tablet by mouth at bedtime.",
+    "times_of_day": [
+     "bedtime"
+    ],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "",
+    "purpose_from_papers": false,
+    "quote": "atorvastatin 20 mg tablet | Take 1 tablet by mouth at bedtime. | CONTINUE",
+    "source": [
+     {
+      "start": 1513,
+      "end": 1586,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "followups": [
+   {
+    "with": "Lab only - CBC",
+    "date": "2026-12-17",
+    "time": "8:00 AM",
+    "phone": "",
+    "why_plain": "Lab work",
+    "quote": "12/17 | 8:00 AM | Lab only - CBC | Lakeshore Lab, Bldg C",
+    "source": [
+     {
+      "start": 1672,
+      "end": 1728,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "with": "Megan Sorensen, MD",
+    "date": "2026-12-18",
+    "time": "3:20 PM",
+    "phone": "",
+    "why_plain": "Internal Medicine follow-up",
+    "quote": "12/18 | 3:20 PM | Megan Sorensen, MD | Internal Medicine (PCP)",
+    "source": [
+     {
+      "start": 1733,
+      "end": 1795,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "with": "Farid Ahmadi, MD",
+    "date": "2027-01-11",
+    "time": "7:30 AM",
+    "phone": "",
+    "why_plain": "GI repeat EGD procedure",
+    "quote": "Jan 11 | 7:30 AM | Farid Ahmadi, MD | GI - repeat EGD (procedure). Nothing to eat or drink after midnight. Driver required.",
+    "source": [
+     {
+      "start": 1800,
+      "end": 1922,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "warning_911": [
+   {
+    "sign_plain": "Vomiting blood or material that looks like coffee grounds",
+    "quote": "Vomiting blood or material that looks like coffee grounds",
+    "source": [
+     {
+      "start": 2691,
+      "end": 2748,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Large amount of red or maroon blood from the rectum",
+    "quote": "Large amount of red or maroon blood from the rectum",
+    "source": [
+     {
+      "start": 2753,
+      "end": 2804,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Fainting or passing out",
+    "quote": "Fainting or passing out",
+    "source": [
+     {
+      "start": 2809,
+      "end": 2832,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Chest pain or trouble breathing",
+    "quote": "Chest pain or trouble breathing",
+    "source": [
+     {
+      "start": 2837,
+      "end": 2868,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "warning_call": [
+   {
+    "sign_plain": "Black or tarry stools that are new or increasing",
+    "phone": "262-555-0122",
+    "quote": "Black or tarry stools that are new or increasing",
+    "source": [
+     {
+      "start": 2486,
+      "end": 2534,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Feeling lightheaded when you stand up",
+    "phone": "262-555-0122",
+    "quote": "Feeling lightheaded when you stand up",
+    "source": [
+     {
+      "start": 2539,
+      "end": 2576,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Heart rate over 110 at rest",
+    "phone": "262-555-0122",
+    "quote": "Heart rate over 110 at rest",
+    "source": [
+     {
+      "start": 2581,
+      "end": 2608,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Belly pain that is getting worsening",
+    "phone": "262-555-0122",
+    "quote": "Belly pain that is getting worse",
+    "source": [
+     {
+      "start": 2613,
+      "end": 2645,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "dos": [
+   {
+    "plain": "Take your iron pills with orange juice at 12 noon",
+    "quote": "Take 1 tablet by mouth once daily at 12 noon with orange juice.",
+    "source": [
+     {
+      "start": 1153,
+      "end": 1215,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Avoid alcohol for at least 8 weeks",
+    "quote": "avoid alcohol for at least 8 weeks because it irritates the ulcer.",
+    "source": [
+     {
+      "start": 1999,
+      "end": 2064,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Have nothing to eat or drink after midnight before your Jan 11 procedure",
+    "quote": "Nothing to eat or drink after midnight.",
+    "source": [
+     {
+      "start": 1867,
+      "end": 1905,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Have a driver for your Jan 11 procedure",
+    "quote": "Driver required.",
+    "source": [
+     {
+      "start": 1907,
+      "end": 1922,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "donts": [
+   {
+    "plain": "Do not take aspirin",
+    "quote": "Do not take.",
+    "source": [
+     {
+      "start": 829,
+      "end": 840,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Do not take ibuprofen or other NSAIDs like Advil, Motrin, Aleve, naproxen, and Goody's powder",
+    "quote": "Do not take. Avoid all NSAIDs (Advil, Motrin, Aleve, naproxen, Goody's powder).",
+    "source": [
+     {
+      "start": 887,
+      "end": 965,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Do not restart aspirin on your own",
+    "quote": "Do not restart it on your own.",
+    "source": [
+     {
+      "start": 2350,
+      "end": 2379,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Do not take iron within 2 hours of pantoprazole",
+    "quote": "Not within 2 hours of pantoprazole.",
+    "source": [
+     {
+      "start": 1217,
+      "end": 1251,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "unclear": [
+   {
+    "question": "What are the results of the H. pylori biopsies?",
+    "quote": "Biopsies were sent to check for H. pylori; we will call you with the result.",
+    "source": [
+     {
+      "start": 486,
+      "end": 561,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "question": "Your papers say to hold metoprolol tartrate 25 mg tablet. Ask when, and whether, to start it again.",
+    "source": [
+     {
+      "start": 978,
+      "end": 1116,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "auto": true
+   }
+  ]
+ },
+ "report": {
+  "total": 27,
+  "verified": 27,
+  "fuzzy": 0,
+  "flagged": 1,
+  "dropped": 0,
+  "unverified": []
+ },
+ "model": "gemini-3.5-flash-lite",
+ "ms": 4696,
+ "cached": false
+}

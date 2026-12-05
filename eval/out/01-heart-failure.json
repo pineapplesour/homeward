@@ -1,12 +1,12 @@
 {
  "plan": {
-  "summary_plain": "You were in the hospital for heart failure because extra fluid built up in your body. The main goal at home is to keep your fluid down and follow your new routine.",
-  "summary_quote": "Extra fluid built up in your lungs and legs, which made you short of breath. We removed the extra fluid with IV water pills (diuretics).",
+  "summary_plain": "You were in the hospital for heart failure because extra fluid built up in your body. The main goal at home is to keep track of your weight and follow your new medicine and diet plan.",
+  "summary_quote": "Diagnosis: Acute on chronic heart failure with reduced ejection fraction (heart failure exacerbation).",
   "medications": [
    {
     "name": "spironolactone",
-    "name_as_written": "Spironolactone 25 mg tablet",
-    "dose": "25 mg",
+    "name_as_written": "Spironolactone",
+    "dose": "25 mg (1 tablet)",
     "how_plain": "Take 1 tablet by mouth once daily at 8:00 AM.",
     "times_of_day": [
      "morning"
@@ -16,44 +16,21 @@
     "change_plain": "",
     "purpose_plain": "Helps remove fluid and protects your heart.",
     "purpose_from_papers": true,
-    "quote": "Spironolactone 25 mg tablet",
+    "quote": "Spironolactone 25 mg tablet\n    Take 1 tablet by mouth once daily at 8:00 AM.\n    Helps remove fluid and protects your heart.",
     "source": [
      {
       "start": 1113,
-      "end": 1140,
+      "end": 1237,
       "exact": true,
       "score": 1
      }
-    ]
-   },
-   {
-    "name": "furosemide",
-    "name_as_written": "Furosemide (Lasix) 40 mg tablet",
-    "dose": "40 mg",
-    "how_plain": "Take 40 mg by mouth twice daily at 8:00 AM and 2:00 PM.",
-    "times_of_day": [
-     "morning",
-     "noon"
     ],
-    "prn": false,
-    "status": "changed",
-    "change_plain": "Take 40 mg by mouth twice daily at 8:00 AM and 2:00 PM.",
-    "purpose_plain": "",
-    "purpose_from_papers": false,
-    "quote": "Furosemide (Lasix) 40 mg tablet",
-    "source": [
-     {
-      "start": 1290,
-      "end": 1321,
-      "exact": true,
-      "score": 1
-     }
-    ]
+    "checks": []
    },
    {
     "name": "metoprolol succinate",
-    "name_as_written": "Metoprolol succinate ER 50 mg tablet",
-    "dose": "50 mg",
+    "name_as_written": "Metoprolol succinate ER",
+    "dose": "50 mg (1 tablet)",
     "how_plain": "Take 1 tablet by mouth once daily at 8:00 AM.",
     "times_of_day": [
      "morning"
@@ -61,22 +38,23 @@
     "prn": false,
     "status": "continue",
     "change_plain": "",
-    "purpose_plain": "",
+    "purpose_plain": "beta blocker",
     "purpose_from_papers": false,
-    "quote": "Metoprolol succinate ER 50 mg tablet",
+    "quote": "Metoprolol succinate ER 50 mg tablet\n    Take 1 tablet by mouth once daily at 8:00 AM.",
     "source": [
      {
       "start": 1554,
-      "end": 1590,
+      "end": 1639,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "name": "lisinopril",
-    "name_as_written": "Lisinopril 10 mg tablet",
-    "dose": "10 mg",
+    "name_as_written": "Lisinopril",
+    "dose": "10 mg (1 tablet)",
     "how_plain": "Take 1 tablet by mouth once daily at 8:00 AM.",
     "times_of_day": [
      "morning"
@@ -84,22 +62,23 @@
     "prn": false,
     "status": "continue",
     "change_plain": "",
-    "purpose_plain": "",
+    "purpose_plain": "ACE inhibitor",
     "purpose_from_papers": false,
-    "quote": "Lisinopril 10 mg tablet",
+    "quote": "Lisinopril 10 mg tablet\n    Take 1 tablet by mouth once daily at 8:00 AM.",
     "source": [
      {
       "start": 1645,
-      "end": 1668,
+      "end": 1717,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "name": "atorvastatin",
-    "name_as_written": "Atorvastatin 40 mg tablet",
-    "dose": "40 mg",
+    "name_as_written": "Atorvastatin",
+    "dose": "40 mg (1 tablet)",
     "how_plain": "Take 1 tablet by mouth once daily at bedtime (9:00 PM).",
     "times_of_day": [
      "bedtime"
@@ -107,64 +86,45 @@
     "prn": false,
     "status": "continue",
     "change_plain": "",
-    "purpose_plain": "",
+    "purpose_plain": "statin",
     "purpose_from_papers": false,
-    "quote": "Atorvastatin 40 mg tablet",
+    "quote": "Atorvastatin 40 mg tablet\n    Take 1 tablet by mouth once daily at bedtime (9:00 PM).",
     "source": [
      {
       "start": 1723,
-      "end": 1748,
+      "end": 1807,
       "exact": true,
       "score": 1
      }
-    ]
-   },
-   {
-    "name": "potassium chloride",
-    "name_as_written": "Potassium chloride 20 mEq tablet (once daily)",
-    "dose": "20 mEq",
-    "how_plain": "Stop.",
-    "times_of_day": [],
-    "prn": false,
-    "status": "stop",
-    "change_plain": "Stop. Your new medicine, spironolactone, keeps your potassium up.",
-    "purpose_plain": "",
-    "purpose_from_papers": false,
-    "quote": "Potassium chloride 20 mEq tablet (once daily)",
-    "source": [
-     {
-      "start": 1848,
-      "end": 1893,
-      "exact": true,
-      "score": 1
-     }
-    ]
+    ],
+    "checks": []
    },
    {
     "name": "ibuprofen",
-    "name_as_written": "Ibuprofen (Advil, Motrin) 400 mg as needed",
+    "name_as_written": "Ibuprofen (Advil, Motrin)",
     "dose": "400 mg",
-    "how_plain": "Stop.",
+    "how_plain": "Stop. Use acetaminophen (Tylenol) for pain instead.",
     "times_of_day": [],
     "prn": true,
     "status": "stop",
-    "change_plain": "Stop. Ibuprofen and similar pain relievers (naproxen, Aleve) make your body hold on to fluid. Use acetaminophen (Tylenol) for pain instead.",
-    "purpose_plain": "",
-    "purpose_from_papers": false,
-    "quote": "Ibuprofen (Advil, Motrin) 400 mg as needed",
+    "change_plain": "",
+    "purpose_plain": "pain relievers",
+    "purpose_from_papers": true,
+    "quote": "Ibuprofen (Advil, Motrin) 400 mg as needed\n    Stop. Ibuprofen and similar pain relievers (naproxen, Aleve) make\n    your body hold on to fluid. Use acetaminophen (Tylenol) for pain\n    instead.",
     "source": [
      {
       "start": 1968,
-      "end": 2010,
+      "end": 2161,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "followups": [
    {
-    "with": "Blood test (lab draw) to check potassium and kidney function",
+    "with": "Lakeside Outpatient Lab",
     "date": "2026-12-08",
     "time": "9:00 AM",
     "phone": "(555) 201-4410",
@@ -177,7 +137,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "with": "Dr. Renata Fieldstone",
@@ -193,7 +154,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "with": "Dr. Alan Brookmere",
@@ -209,7 +171,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "warning_911": [
@@ -223,7 +186,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Severe shortness of breath, or trouble breathing while resting",
@@ -235,7 +199,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Coughing up pink, frothy mucus",
@@ -247,7 +212,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Fainting or passing out",
@@ -259,7 +225,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "A very fast or pounding heartbeat with dizziness",
@@ -271,7 +238,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "warning_call": [
@@ -286,7 +254,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "More swelling in your feet, ankles, legs, or belly",
@@ -299,7 +268,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Shortness of breath that is getting worse with activity",
@@ -312,7 +282,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Needing more pillows to sleep, or waking up at night short of breath",
@@ -325,7 +296,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Feeling dizzy or lightheaded when you stand up",
@@ -338,24 +310,26 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "dos": [
    {
     "plain": "Weigh yourself every morning after you urinate and before breakfast, wearing the same amount of clothing.",
-    "quote": "Weigh yourself every morning after you urinate and before breakfast,\nwearing the same amount of clothing. Write the number in your log.",
+    "quote": "Weigh yourself every morning after you urinate and before breakfast, wearing the same amount of clothing.",
     "source": [
      {
       "start": 2955,
-      "end": 3089,
+      "end": 3059,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
-    "plain": "Walk for 10 to 15 minutes, 3 times a day.",
+    "plain": "Walk for 10 to 15 minutes, 3 times a day. Add a few minutes each week as you feel able.",
     "quote": "Walk for 10 to 15 minutes, 3 times a day. Add a few minutes each\n    week as you feel able.",
     "source": [
      {
@@ -364,7 +338,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "plain": "Rest with your legs raised when you sit.",
@@ -376,31 +351,34 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "plain": "Eat less than 2,000 mg of sodium (salt) per day.",
-    "quote": "Eat less than 2,000 mg of sodium (salt) per day. Do not add salt\n    at the table. Avoid canned soups, deli meats, and fast food.",
+    "quote": "Eat less than 2,000 mg of sodium (salt) per day.",
     "source": [
      {
       "start": 3556,
-      "end": 3684,
+      "end": 3603,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
-    "plain": "Limit all fluids to 2 liters (about 8 cups) per day.",
-    "quote": "Limit all fluids to 2 liters (about 8 cups) per day. This\n    includes water, coffee, soup, and ice cream.",
+    "plain": "Use acetaminophen (Tylenol) for pain instead.",
+    "quote": "Use acetaminophen (Tylenol) for pain instead.",
     "source": [
      {
-      "start": 3690,
-      "end": 3795,
+      "start": 2113,
+      "end": 2161,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "donts": [
@@ -414,19 +392,47 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
-    "plain": "Do not add salt at the table. Avoid canned soups, deli meats, and fast food.",
-    "quote": "Do not add salt\n    at the table. Avoid canned soups, deli meats, and fast food.",
+    "plain": "Do not add salt at the table.",
+    "quote": "Do not add salt\n    at the table.",
     "source": [
      {
       "start": 3605,
+      "end": 3637,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Avoid canned soups, deli meats, and fast food.",
+    "quote": "Avoid canned soups, deli meats, and fast food.",
+    "source": [
+     {
+      "start": 3639,
       "end": 3684,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Limit all fluids to 2 liters (about 8 cups) per day.",
+    "quote": "Limit all fluids to 2 liters (about 8 cups) per day.",
+    "source": [
+     {
+      "start": 3690,
+      "end": 3741,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
    },
    {
     "plain": "Do not drink alcohol.",
@@ -438,19 +444,59 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "unclear": []
  },
  "report": {
-  "total": 28,
+  "total": 30,
   "verified": 28,
   "fuzzy": 0,
-  "dropped": 0,
-  "unverified": []
+  "flagged": 0,
+  "dropped": 2,
+  "unverified": [
+   {
+    "kind": "medications",
+    "item": {
+     "name": "furosemide",
+     "name_as_written": "Furosemide (Lasix)",
+     "dose": "40 mg (1 tablet)",
+     "how_plain": "Take 40 mg by mouth twice daily at 8:00 AM and 2:00 PM.",
+     "times_of_day": [
+      "morning",
+      "noon"
+     ],
+     "prn": false,
+     "status": "changed",
+     "change_plain": "OLD: 20 mg once daily",
+     "purpose_plain": "water pills (diuretics)",
+     "purpose_from_papers": true,
+     "quote": "Furosemide (Lasix) 40 mg tablet\n    OLD: 20 mg once daily\n    NEW: Take 40 mg by mouth twice daily at 8:00 AM and 2:00 PM."
+    },
+    "reason": "the dose \"1 tab\" is not written for this medicine (old-dose lines are ignored)"
+   },
+   {
+    "kind": "medications",
+    "item": {
+     "name": "potassium chloride",
+     "name_as_written": "Potassium chloride",
+     "dose": "20 mEq (1 tablet)",
+     "how_plain": "Stop. Your new medicine, spironolactone, keeps your potassium up.",
+     "times_of_day": [],
+     "prn": false,
+     "status": "stop",
+     "change_plain": "",
+     "purpose_plain": "Your new medicine, spironolactone, keeps your potassium up.",
+     "purpose_from_papers": true,
+     "quote": "Potassium chloride 20 mEq tablet (once daily)\n    Stop. Your new medicine, spironolactone, keeps your potassium up."
+    },
+    "reason": "the dose \"1 tab\" is not written for this medicine"
+   }
+  ]
  },
  "model": "gemini-3.5-flash-lite",
- "ms": 8008,
+ "ms": 6385,
  "cached": false
 }

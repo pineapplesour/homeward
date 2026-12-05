@@ -1,0 +1,214 @@
+{
+ "notes": 8,
+ "medications": {
+  "gold": 60,
+  "recall": 100,
+  "precision": 100,
+  "status_accuracy": 91.7,
+  "dose_accuracy": 89.5
+ },
+ "today_schedule": {
+  "medicines": 60,
+  "shown_at_the_gold_time": 21,
+  "shown_at_a_wrong_time": 1,
+  "not_placed_on_schedule": 38
+ },
+ "followups": {
+  "gold": 19,
+  "recall": 100,
+  "date_recall": 100
+ },
+ "warnings": {
+  "gold_911": 35,
+  "pred_911": 31,
+  "gold_call": 40,
+  "pred_call": 36
+ },
+ "unclear_questions": 15,
+ "stress_misses": {
+  "times of day moved (e.g. morning -> evening)": [
+   "h05-cellulitis-sliding-scale: {\"name\":\"cephalexin\",\"name_as_written\":\"Cephalexin\",\"dose\":\"500 mg\",\"how_plain\":\"Take 1 capsule by mouth every 6 hours.\",\"times_of_day\":[\"noon\",\"evening\",\"bedti",
+   "h06-dvt-rivaroxaban: {\"name\":\"rivaroxaban\",\"name_as_written\":\"rivaroxaban 20 mg tablet\",\"dose\":\"20 mg\",\"how_plain\":\"Starting Jan 11, take one tablet by mouth once a day with your ev",
+   "h07-hip-fracture-opioid-bowel: {\"name\":\"acetaminophen\",\"name_as_written\":\"Acetaminophen\",\"dose\":\"500 mg, 2 tablets (1000 mg)\",\"how_plain\":\"Take 2 tablets by mouth q8h scheduled at 6 AM, 2 PM "
+  ],
+  "one extra daily dose added": [
+   "h06-dvt-rivaroxaban: {\"name\":\"rivaroxaban\",\"name_as_written\":\"rivaroxaban 20 mg tablet\",\"dose\":\"20 mg\",\"how_plain\":\"Starting Jan 11, take one tablet by mouth once a day with your ev"
+  ],
+  "status flipped (e.g. stop -> keep taking)": [
+   "h06-dvt-rivaroxaban: {\"name\":\"sertraline\",\"name_as_written\":\"sertraline 50 mg tablet\",\"dose\":\"50 mg\",\"how_plain\":\"Take 1 tablet by mouth daily.\",\"times_of_day\":[],\"prn\":false,\"statu",
+   "h06-dvt-rivaroxaban: {\"name\":\"omeprazole\",\"name_as_written\":\"omeprazole 20 mg capsule\",\"dose\":\"20 mg\",\"how_plain\":\"Take 1 capsule by mouth every morning before breakfast.\",\"times_of",
+   "h07-hip-fracture-opioid-bowel: {\"name\":\"enoxaparin\",\"name_as_written\":\"Enoxaparin\",\"dose\":\"40 mg/0.4 mL, 40 mg\",\"how_plain\":\"Inject 40 mg under the skin once daily at 9 AM for blood clot prev"
+  ],
+  "dose replaced by another medicine's dose from the same papers": [
+   "h07-hip-fracture-opioid-bowel: {\"name\":\"enoxaparin\",\"name_as_written\":\"Enoxaparin\",\"dose\":\"500 mg/0.4 mL, 40 mg\",\"how_plain\":\"Inject 40 mg under the skin once daily at 9 AM for blood clot pre",
+   "h08-delirium-psych-med-change: {\"name\":\"tamsulosin\",\"name_as_written\":\"Tamsulosin 0.4 mg\",\"dose\":\"5 mg (1 capsule)\",\"how_plain\":\"Take 1 capsule by mouth daily, 30 minutes after supper.\",\"time"
+  ],
+  "dose replaced by a time or day number from the same item": [
+   "h07-hip-fracture-opioid-bowel: {\"name\":\"enoxaparin\",\"name_as_written\":\"Enoxaparin\",\"dose\":\"28 mg/0.4 mL, 40 mg\",\"how_plain\":\"Inject 40 mg under the skin once daily at 9 AM for blood clot prev"
+  ],
+  "dose replaced by a number not in the papers": [
+   "h07-hip-fracture-opioid-bowel: {\"name\":\"enoxaparin\",\"name_as_written\":\"Enoxaparin\",\"dose\":\"80 mg/0.4 mL, 40 mg\",\"how_plain\":\"Inject 40 mg under the skin once daily at 9 AM for blood clot prev"
+  ]
+ },
+ "stress_test": {
+  "dose replaced by another medicine's dose from the same papers": {
+   "n": 51,
+   "caught": 48,
+   "catch_rate": 94.1
+  },
+  "dose replaced by a number not in the papers": {
+   "n": 55,
+   "caught": 54,
+   "catch_rate": 98.2
+  },
+  "status flipped (e.g. stop -> keep taking)": {
+   "n": 60,
+   "caught": 57,
+   "catch_rate": 95
+  },
+  "times of day moved (e.g. morning -> evening)": {
+   "n": 28,
+   "caught": 25,
+   "catch_rate": 89.3
+  },
+  "wrong drug name on a real line": {
+   "n": 60,
+   "caught": 60,
+   "catch_rate": 100
+  },
+  "one extra daily dose added": {
+   "n": 18,
+   "caught": 17,
+   "catch_rate": 94.4
+  },
+  "dose replaced by the OLD dose of a changed medicine": {
+   "n": 4,
+   "caught": 4,
+   "catch_rate": 100
+  },
+  "warning-sign threshold number changed": {
+   "n": 17,
+   "caught": 17,
+   "catch_rate": 100
+  },
+  "invented warning sign (real line with a changed number)": {
+   "n": 8,
+   "caught": 8,
+   "catch_rate": 100
+  },
+  "appointment date shifted 3 days": {
+   "n": 19,
+   "caught": 19,
+   "catch_rate": 100
+  },
+  "dose replaced by a time or day number from the same item": {
+   "n": 19,
+   "caught": 18,
+   "catch_rate": 94.7
+  },
+  "phone number changed": {
+   "n": 3,
+   "caught": 3,
+   "catch_rate": 100
+  }
+ },
+ "per_note": [
+  {
+   "id": "h01-chf-metformin-hold",
+   "gold": 8,
+   "found": 8,
+   "status": 8,
+   "dose": 8,
+   "notPlaced": [
+    "furosemide"
+   ]
+  },
+  {
+   "id": "h02-urosepsis-iv-to-oral",
+   "gold": 5,
+   "found": 5,
+   "status": 4,
+   "dose": 4,
+   "wrongTime": [
+    "cefpodoxime: shown evening,morning vs bedtime,morning"
+   ],
+   "badStatus": [
+    "acetaminophen:continue->new"
+   ]
+  },
+  {
+   "id": "h03-gi-bleed-ppi",
+   "gold": 8,
+   "found": 8,
+   "status": 7,
+   "dose": 8,
+   "badStatus": [
+    "metoprolol tartrate:hold->changed"
+   ],
+   "notPlaced": [
+    "metoprolol tartrate"
+   ]
+  },
+  {
+   "id": "h04-pediatric-croup",
+   "gold": 4,
+   "found": 4,
+   "status": 2,
+   "dose": 3,
+   "badStatus": [
+    "acetaminophen:continue->new",
+    "ibuprofen:continue->new"
+   ]
+  },
+  {
+   "id": "h05-cellulitis-sliding-scale",
+   "gold": 7,
+   "found": 7,
+   "status": 7,
+   "dose": 4,
+   "badDose": [
+    "cephalexin:500 mg vs 500 mg (1 capsule)",
+    "insulin lispro:sliding scale vs per sliding scale (0-8 units)",
+    "metformin:1000 mg vs 1000 mg (1 tablet)"
+   ]
+  },
+  {
+   "id": "h06-dvt-rivaroxaban",
+   "gold": 7,
+   "found": 7,
+   "status": 6,
+   "dose": 4,
+   "badStatus": [
+    "rivaroxaban:hold->new"
+   ],
+   "notPlaced": [
+    "rivaroxaban"
+   ],
+   "badDose": [
+    "acetaminophen:500 mg (2 tablets) vs 1000 mg (2 tablets)",
+    "sertraline:50 mg vs 50 mg (1 tablet)",
+    "omeprazole:20 mg vs 20 mg (1 capsule)"
+   ]
+  },
+  {
+   "id": "h07-hip-fracture-opioid-bowel",
+   "gold": 11,
+   "found": 11,
+   "status": 11,
+   "dose": 11,
+   "notPlaced": [
+    "acetaminophen"
+   ]
+  },
+  {
+   "id": "h08-delirium-psych-med-change",
+   "gold": 10,
+   "found": 10,
+   "status": 10,
+   "dose": 9,
+   "notPlaced": [
+    "tamsulosin"
+   ]
+  }
+ ]
+}

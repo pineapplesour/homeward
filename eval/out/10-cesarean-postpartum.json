@@ -1,18 +1,18 @@
 {
  "plan": {
-  "summary_plain": "You had a repeat cesarean delivery at Brightwater Women's & Family Hospital and are now going home with your healthy baby girl.",
-  "summary_quote": "Delivery: 12/01/2026 - Low transverse cesarean section (repeat), healthy baby girl",
+  "summary_plain": "You had a repeat cesarean delivery at the hospital and your main goal at home is to heal, care for your baby, and manage your recovery.",
+  "summary_quote": "Delivery: 12/01/2026 - Low transverse cesarean section (repeat),",
   "medications": [
    {
     "name": "ibuprofen",
     "name_as_written": "Ibuprofen",
     "dose": "600 mg",
-    "how_plain": "Take by mouth every 6 hours as needed for pain. Take with food.",
+    "how_plain": "Take 600 mg by mouth every 6 hours as needed for pain. Take with food.",
     "times_of_day": [],
     "prn": true,
     "status": "new",
     "change_plain": "",
-    "purpose_plain": "For pain.",
+    "purpose_plain": "for pain",
     "purpose_from_papers": true,
     "quote": "Ibuprofen 600 mg by mouth every 6 hours as needed for pain.",
     "source": [
@@ -22,18 +22,19 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "name": "acetaminophen",
     "name_as_written": "Acetaminophen",
     "dose": "1,000 mg",
-    "how_plain": "Take by mouth every 8 hours as needed for pain.",
+    "how_plain": "Take 1,000 mg by mouth every 8 hours as needed for pain.",
     "times_of_day": [],
     "prn": true,
     "status": "new",
     "change_plain": "",
-    "purpose_plain": "For pain.",
+    "purpose_plain": "for pain",
     "purpose_from_papers": true,
     "quote": "Acetaminophen 1,000 mg by mouth every 8 hours as needed for pain.",
     "source": [
@@ -43,34 +44,36 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "name": "oxycodone",
     "name_as_written": "Oxycodone",
     "dose": "5 mg",
-    "how_plain": "Take by mouth every 4 hours as needed for severe pain only.",
+    "how_plain": "Take 5 mg by mouth every 4 hours as needed for severe pain only.",
     "times_of_day": [],
     "prn": true,
     "status": "new",
     "change_plain": "",
-    "purpose_plain": "For severe pain only.",
+    "purpose_plain": "for severe pain only",
     "purpose_from_papers": true,
-    "quote": "Oxycodone 5 mg by mouth every 4 hours as needed for severe pain only (10 tablets).",
+    "quote": "Oxycodone 5 mg by mouth every 4 hours as needed for severe pain",
     "source": [
      {
       "start": 919,
-      "end": 1004,
+      "end": 982,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "name": "docusate sodium",
     "name_as_written": "Docusate sodium",
     "dose": "100 mg",
-    "how_plain": "Take by mouth twice daily.",
+    "how_plain": "Take 100 mg by mouth twice daily.",
     "times_of_day": [
      "morning",
      "evening"
@@ -78,30 +81,31 @@
     "prn": false,
     "status": "new",
     "change_plain": "",
-    "purpose_plain": "As a stool softener.",
+    "purpose_plain": "as a stool softener",
     "purpose_from_papers": true,
-    "quote": "Docusate sodium 100 mg by mouth twice daily (morning and evening) as a stool softener.",
+    "quote": "Docusate sodium 100 mg by mouth twice daily (morning and evening)",
     "source": [
      {
       "start": 1080,
-      "end": 1169,
+      "end": 1145,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "name": "ferrous sulfate",
     "name_as_written": "Ferrous sulfate",
     "dose": "325 mg",
-    "how_plain": "Take by mouth once daily with orange juice.",
+    "how_plain": "Take 325 mg by mouth once daily.",
     "times_of_day": [
      "morning"
     ],
     "prn": false,
     "status": "new",
     "change_plain": "",
-    "purpose_plain": "For anemia.",
+    "purpose_plain": "for anemia",
     "purpose_from_papers": true,
     "quote": "Ferrous sulfate 325 mg by mouth once daily for anemia.",
     "source": [
@@ -111,20 +115,23 @@
       "exact": true,
       "score": 1
      }
+    ],
+    "checks": [
+     "time_unspecified"
     ]
    },
    {
     "name": "prenatal vitamin",
     "name_as_written": "Prenatal vitamin",
     "dose": "1 tablet",
-    "how_plain": "Take by mouth once daily.",
+    "how_plain": "Take 1 tablet by mouth once daily.",
     "times_of_day": [
      "morning"
     ],
     "prn": false,
     "status": "continue",
     "change_plain": "",
-    "purpose_plain": "A vitamin supplement.",
+    "purpose_plain": "Dietary supplement",
     "purpose_from_papers": false,
     "quote": "Prenatal vitamin, 1 tablet by mouth once daily.",
     "source": [
@@ -134,65 +141,68 @@
       "exact": true,
       "score": 1
      }
+    ],
+    "checks": [
+     "time_unspecified"
     ]
    },
    {
     "name": "labetalol",
     "name_as_written": "Labetalol",
     "dose": "200 mg",
-    "how_plain": "Do not take.",
-    "times_of_day": [
-     "morning",
-     "evening"
-    ],
+    "how_plain": "Stop taking this medicine.",
+    "times_of_day": [],
     "prn": false,
     "status": "stop",
     "change_plain": "Your blood pressure has been normal for 48 hours without it.",
-    "purpose_plain": "Blood pressure medication.",
+    "purpose_plain": "Blood pressure control",
     "purpose_from_papers": false,
-    "quote": "Labetalol 200 mg twice daily. Your blood pressure has been normal for 48 hours without it.",
+    "quote": "Labetalol 200 mg twice daily.",
     "source": [
      {
       "start": 1416,
-      "end": 1509,
+      "end": 1444,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "followups": [
    {
-    "with": "Brightwater OB/GYN, Suite 120",
+    "with": "Brightwater OB/GYN",
     "date": "2026-12-07",
     "time": "10:00 AM",
     "phone": "555-574-2200",
     "why_plain": "Blood pressure check and incision check",
-    "quote": "Monday 12/07/2026 at 10:00 AM - Brightwater OB/GYN, Suite 120, phone 555-574-2200",
+    "quote": "Monday 12/07/2026 at 10:00 AM - Brightwater OB/GYN, Suite 120,",
     "source": [
      {
       "start": 1769,
-      "end": 1854,
+      "end": 1831,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "with": "Lactation consultant",
     "date": "2026-12-09",
     "time": "1:30 PM",
     "phone": "555-574-2290",
-    "why_plain": "Lactation consultant appointment",
-    "quote": "Lactation consultant: Wednesday 12/09/2026 at 1:30 PM, phone 555-574-2290",
+    "why_plain": "Lactation support",
+    "quote": "Lactation consultant: Wednesday 12/09/2026 at 1:30 PM,",
     "source": [
      {
       "start": 1859,
-      "end": 1936,
+      "end": 1913,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "with": "Dr. Felix Amundsen-Rao",
@@ -200,15 +210,16 @@
     "time": "9:00 AM",
     "phone": "555-574-6060",
     "why_plain": "Baby's first pediatrician visit",
-    "quote": "Baby's first pediatrician visit (Dr. Felix Amundsen-Rao): Saturday 12/05/2026 at 9:00 AM, phone 555-574-6060",
+    "quote": "Baby's first pediatrician visit (Dr. Felix Amundsen-Rao):",
     "source": [
      {
       "start": 1941,
-      "end": 2053,
+      "end": 1998,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "with": "Dr. Achebe-Whitfield",
@@ -216,41 +227,44 @@
     "time": "11:20 AM",
     "phone": "555-574-2200",
     "why_plain": "Postpartum visit",
-    "quote": "Postpartum visit with Dr. Achebe-Whitfield: Tuesday 01/12/2027 at 11:20 AM, phone 555-574-2200",
+    "quote": "Postpartum visit with Dr. Achebe-Whitfield:",
     "source": [
      {
       "start": 2058,
-      "end": 2156,
+      "end": 2101,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "warning_911": [
    {
     "sign_plain": "Heavy bleeding that soaks a pad in 1 hour, or large clots bigger than an egg",
-    "quote": "Heavy bleeding that soaks a pad in 1 hour, or large clots bigger than an egg",
+    "quote": "Heavy bleeding that soaks a pad in 1 hour, or large clots bigger",
     "source": [
      {
       "start": 4049,
-      "end": 4129,
+      "end": 4113,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Blood pressure 160/110 or higher, a severe headache that does not go away, vision changes, or pain under your right ribs",
-    "quote": "Blood pressure 160/110 or higher, a severe headache that does not go away, vision changes, or pain under your right ribs",
+    "quote": "Blood pressure 160/110 or higher, a severe headache that does not",
     "source": [
      {
       "start": 4134,
-      "end": 4258,
+      "end": 4199,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Chest pain or trouble breathing",
@@ -262,7 +276,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "A seizure",
@@ -274,7 +289,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Pain, swelling, and redness in one leg",
@@ -286,7 +302,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Thoughts of harming yourself or your baby",
@@ -298,7 +315,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "warning_call": [
@@ -313,20 +331,22 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Redness, swelling, or drainage from your incision, or the incision opens",
     "phone": "555-574-2200",
-    "quote": "Redness, swelling, or drainage from your incision, or the incision opens",
+    "quote": "Redness, swelling, or drainage from your incision, or the",
     "source": [
      {
       "start": 3543,
-      "end": 3619,
+      "end": 3600,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Foul-smelling vaginal discharge",
@@ -339,7 +359,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "A red, hard, painful area on your breast with fever",
@@ -352,7 +373,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Pain or burning with urination",
@@ -365,23 +387,38 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Feeling sad, hopeless, or anxious most of the day for more than 2 weeks, or unable to care for yourself or your baby",
     "phone": "555-574-2200",
-    "quote": "Feeling sad, hopeless, or anxious most of the day for more than 2 weeks, or unable to care for yourself or your baby",
+    "quote": "Feeling sad, hopeless, or anxious most of the day for more than",
     "source": [
      {
       "start": 3751,
-      "end": 3871,
+      "end": 3814,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "dos": [
+   {
+    "plain": "Let the steri-strips fall off on their own; remove any left after 10 days.",
+    "quote": "Let the steri-strips fall off on their own; remove any left after",
+    "source": [
+     {
+      "start": 2370,
+      "end": 2435,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
    {
     "plain": "Shower daily. Let water run over the incision and pat it dry.",
     "quote": "Shower daily. Let water run over the incision and pat it dry.",
@@ -392,19 +429,21 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "plain": "Keep the skin fold over your incision dry; a clean folded gauze may help.",
-    "quote": "Keep the skin fold over your incision dry; a clean folded gauze may help.",
+    "quote": "Keep the skin fold over your incision dry; a clean folded gauze",
     "source": [
      {
       "start": 2584,
-      "end": 2660,
+      "end": 2647,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "plain": "Walk short distances several times a day.",
@@ -416,7 +455,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "plain": "Rest when your baby sleeps; accept help with chores.",
@@ -428,7 +468,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "plain": "Eat a regular diet with plenty of protein, fruits, and vegetables.",
@@ -440,7 +481,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "plain": "Drink plenty of water, especially while breastfeeding.",
@@ -452,7 +494,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "donts": [
@@ -466,7 +509,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "plain": "Do not lift anything heavier than your baby for 6 weeks.",
@@ -478,7 +522,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "plain": "Do not drive for 2 weeks, or while taking oxycodone.",
@@ -490,10 +535,11 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
-    "plain": "Do nothing in the vagina (no tampons, douching, or sex) for 6 weeks.",
+    "plain": "Do not put anything in the vagina (no tampons, douching, or sex) for 6 weeks.",
     "quote": "Nothing in the vagina (no tampons, douching, or sex) for 6 weeks.",
     "source": [
      {
@@ -502,19 +548,21 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "unclear": []
  },
  "report": {
-  "total": 33,
-  "verified": 33,
+  "total": 34,
+  "verified": 34,
   "fuzzy": 0,
+  "flagged": 2,
   "dropped": 0,
   "unverified": []
  },
  "model": "gemini-3.5-flash-lite",
- "ms": 7441,
+ "ms": 6538,
  "cached": false
 }

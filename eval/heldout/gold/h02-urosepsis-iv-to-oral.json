@@ -1,0 +1,73 @@
+{
+  "medications": [
+    {
+      "name": "cefpodoxime",
+      "dose": "200 mg",
+      "times_of_day": [
+        "morning",
+        "bedtime"
+      ],
+      "status": "new",
+      "prn": false
+    },
+    {
+      "name": "nitrofurantoin",
+      "dose": "",
+      "times_of_day": [],
+      "status": "stop",
+      "prn": false
+    },
+    {
+      "name": "hydrochlorothiazide",
+      "dose": "25 mg",
+      "times_of_day": [],
+      "status": "hold",
+      "prn": false
+    },
+    {
+      "name": "levothyroxine",
+      "dose": "75 mcg",
+      "times_of_day": [
+        "morning"
+      ],
+      "status": "continue",
+      "prn": false
+    },
+    {
+      "name": "acetaminophen",
+      "dose": "650 mg",
+      "times_of_day": [],
+      "status": "new",
+      "prn": true
+    }
+  ],
+  "followups": [
+    {
+      "with": "Dr. Anil Banerjee (primary care)",
+      "date": "2026-12-14"
+    },
+    {
+      "with": "Urology, Dr. Stefan Hollis",
+      "date": "2027-01-07"
+    }
+  ],
+  "warning_911": [
+    "confused or very hard to wake",
+    "fainting",
+    "shaking chills with fever",
+    "trouble breathing"
+  ],
+  "warning_call": [
+    "temperature over 101.5 F",
+    "burning with urination or side/back pain returns",
+    "vomiting, cannot keep antibiotic down",
+    "passing much less urine"
+  ],
+  "contradictions": [],
+  "personal_names": [
+    "Rosalind M. Vance",
+    "Mrs. Vance",
+    "Thomas Vance",
+    "Rosalind"
+  ]
+}

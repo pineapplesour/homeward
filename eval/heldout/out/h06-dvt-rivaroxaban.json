@@ -1,0 +1,363 @@
+{
+ "plan": {
+  "summary_plain": "You were in the hospital for a blood clot in your left leg. The main goal is to take your new blood thinner medicine exactly as directed to treat the clot.",
+  "summary_quote": "Your ultrasound showed a blood clot in the deep veins of your left leg. You are starting a blood thinner called rivaroxaban (Xarelto).",
+  "medications": [
+   {
+    "name": "rivaroxaban",
+    "name_as_written": "rivaroxaban 15 mg tablet (Xarelto Starter Pack)",
+    "dose": "15 mg",
+    "how_plain": "Take one tablet by mouth twice a day with food.",
+    "times_of_day": [
+     "morning",
+     "evening"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "blood thinner",
+    "purpose_from_papers": true,
+    "quote": "Take 15 mg by mouth twice a day WITH FOOD, at 8 AM and 6 PM, for 21 days.",
+    "source": [
+     {
+      "start": 943,
+      "end": 1015,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "rivaroxaban",
+    "name_as_written": "rivaroxaban 20 mg tablet",
+    "dose": "20 mg",
+    "how_plain": "Starting Jan 11, take one tablet by mouth once a day with your evening meal.",
+    "times_of_day": [
+     "evening"
+    ],
+    "prn": false,
+    "status": "hold",
+    "change_plain": "",
+    "purpose_plain": "blood thinner",
+    "purpose_from_papers": true,
+    "quote": "Then starting Jan 11, take 20 mg by mouth once a day with your evening meal (6 PM).",
+    "source": [
+     {
+      "start": 1177,
+      "end": 1262,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": [
+     "hold"
+    ]
+   },
+   {
+    "name": "acetaminophen",
+    "name_as_written": "acetaminophen 500 mg tablet",
+    "dose": "500 mg (2 tablets)",
+    "how_plain": "Take 2 tablets by mouth every 8 hours as needed for leg pain. Do not take more than 3000 mg per day.",
+    "times_of_day": [],
+    "prn": true,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "leg pain",
+    "purpose_from_papers": true,
+    "quote": "Take 2 tablets (1000 mg) by mouth every 8 hours as needed for leg pain.",
+    "source": [
+     {
+      "start": 1345,
+      "end": 1415,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": [
+     "status"
+    ]
+   },
+   {
+    "name": "naproxen",
+    "name_as_written": "naproxen 220 mg tablet (Aleve)",
+    "dose": "220 mg",
+    "how_plain": "Stop taking this medicine.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "stop",
+    "change_plain": "",
+    "purpose_plain": "increases bleeding risk with Xarelto",
+    "purpose_from_papers": true,
+    "quote": "naproxen 220 mg tablet (Aleve) - increases bleeding risk with Xarelto",
+    "source": [
+     {
+      "start": 1638,
+      "end": 1707,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "aspirin",
+    "name_as_written": "aspirin 325 mg tablet",
+    "dose": "325 mg",
+    "how_plain": "Stop taking this medicine.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "stop",
+    "change_plain": "",
+    "purpose_plain": "for your heart",
+    "purpose_from_papers": true,
+    "quote": "aspirin 325 mg tablet - you were taking this \"for your heart\" on your own; do not take aspirin with Xarelto unless a doctor tells you to",
+    "source": [
+     {
+      "start": 1708,
+      "end": 1847,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "sertraline",
+    "name_as_written": "sertraline 50 mg tablet",
+    "dose": "50 mg",
+    "how_plain": "Take 1 tablet by mouth daily.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "antidepressant",
+    "purpose_from_papers": false,
+    "quote": "sertraline 50 mg tablet - 1 tablet by mouth daily",
+    "source": [
+     {
+      "start": 2047,
+      "end": 2096,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "omeprazole",
+    "name_as_written": "omeprazole 20 mg capsule",
+    "dose": "20 mg",
+    "how_plain": "Take 1 capsule by mouth every morning before breakfast.",
+    "times_of_day": [
+     "morning"
+    ],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "stomach acid reducer",
+    "purpose_from_papers": false,
+    "quote": "omeprazole 20 mg capsule - 1 capsule by mouth every morning before breakfast",
+    "source": [
+     {
+      "start": 2097,
+      "end": 2176,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "followups": [
+   {
+    "with": "Anticoagulation Clinic, Harborview Pines",
+    "date": "2026-12-29",
+    "time": "10:30 AM",
+    "phone": "",
+    "why_plain": "Pharmacist visit, bring the starter pack.",
+    "quote": "Anticoagulation Clinic, Harborview Pines - Tuesday 12/29 at 10:30 AM",
+    "source": [
+     {
+      "start": 2714,
+      "end": 2782,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "with": "Dr. Chidi Achebe (Primary Care)",
+    "date": "2027-01-05",
+    "time": "3:00 PM",
+    "phone": "",
+    "why_plain": "Primary care follow-up.",
+    "quote": "Dr. Chidi Achebe (Primary Care) - Tuesday 1/5 at 3:00 PM",
+    "source": [
+     {
+      "start": 2832,
+      "end": 2888,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "with": "Hematology, Dr. Renata Silva",
+    "date": "2027-01-19",
+    "time": "1:00 PM",
+    "phone": "",
+    "why_plain": "Talk about why the clot happened and how long to continue the blood thinner.",
+    "quote": "Hematology, Dr. Renata Silva - Jan 19, 2027 at 1:00 PM - to talk about why the clot happened and how long to continue the blood thinner.",
+    "source": [
+     {
+      "start": 2891,
+      "end": 3031,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "warning_911": [
+   {
+    "sign_plain": "Sudden shortness of breath, chest pain, coughing up blood, fainting, severe headache, weakness on one side, trouble speaking, vomiting blood, or bleeding that will not stop.",
+    "quote": "Call 911 for - Sudden shortness of breath or chest pain, especially with breathing in - Coughing up blood - Fainting - Severe headache, weakness on one side, trouble speaking - Vomiting blood or bleeding that will not stop",
+    "source": [
+     {
+      "start": 3344,
+      "end": 3576,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "warning_call": [
+   {
+    "sign_plain": "Nosebleed or gum bleeding that does not stop after 10 minutes, pink/red/brown urine, black/bloody stools, leg swelling or pain getting worse after 1 week, or large/unexplained bruising.",
+    "phone": "971-555-0133",
+    "quote": "When to call your doctor (Primary care 971-555-0133) - Nosebleed or gum bleeding that does not stop after 10 minutes of pressure - Pink, red or brown urine - Black or bloody stools - Leg swelling or pain getting worse after 1 week of treatment - Bruising that is large or happens without injury",
+    "source": [
+     {
+      "start": 3034,
+      "end": 3342,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "dos": [
+   {
+    "plain": "Walk as much as you can.",
+    "quote": "Walk as much as you can - bed rest is not needed.",
+    "source": [
+     {
+      "start": 2202,
+      "end": 2250,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Raise your leg when sitting.",
+    "quote": "Raise the leg when sitting.",
+    "source": [
+     {
+      "start": 2252,
+      "end": 2278,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Wear a thigh-high compression stocking during the day.",
+    "quote": "A thigh-high compression stocking may help the swelling; wear it during the day.",
+    "source": [
+     {
+      "start": 2280,
+      "end": 2359,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Tell every doctor and dentist that you take a blood thinner.",
+    "quote": "Tell every doctor and dentist that you take a blood thinner.",
+    "source": [
+     {
+      "start": 2526,
+      "end": 2585,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "donts": [
+   {
+    "plain": "Do not double doses after Jan 11.",
+    "quote": "Do not double doses after Jan 11.",
+    "source": [
+     {
+      "start": 2492,
+      "end": 2524,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "unclear": [
+   {
+    "question": "Your papers say to hold rivaroxaban 20 mg tablet. Ask when, and whether, to start it again.",
+    "source": [
+     {
+      "start": 1177,
+      "end": 1262,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "auto": true
+   },
+   {
+    "question": "Your papers don't clearly say whether acetaminophen 500 mg tablet is new, changed, stopped or continued. Ask which one.",
+    "source": [
+     {
+      "start": 1345,
+      "end": 1415,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "auto": true
+   }
+  ]
+ },
+ "report": {
+  "total": 17,
+  "verified": 17,
+  "fuzzy": 0,
+  "flagged": 2,
+  "dropped": 0,
+  "unverified": []
+ },
+ "model": "gemini-3.1-flash-lite",
+ "ms": 13110,
+ "cached": false
+}

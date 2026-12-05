@@ -1,36 +1,37 @@
 {
  "plan": {
-  "summary_plain": "Oliver was in the hospital for an asthma attack caused by a cold virus. Your main goal at home is to help him finish his medicines and watch his breathing.",
+  "summary_plain": "Oliver was in the hospital for an asthma attack from a cold virus. The main goal at home is to keep him breathing comfortably with his medicines.",
   "summary_quote": "Diagnosis: Asthma exacerbation (asthma attack), triggered by a cold virus.",
   "medications": [
    {
     "name": "prednisolone",
     "name_as_written": "Prednisolone oral liquid",
     "dose": "18 mg = 6 mL",
-    "how_plain": "Give 6 mL by mouth once daily at 8:00 AM, with food. Give for 3 more days: 12/05, 12/06, and 12/07. Then STOP.",
+    "how_plain": "Give 6 mL by mouth once daily at 8:00 AM, with food.",
     "times_of_day": [
      "morning"
     ],
     "prn": false,
     "status": "new",
     "change_plain": "",
-    "purpose_plain": "steroid medicine",
-    "purpose_from_papers": true,
-    "quote": "Prednisolone oral liquid (15 mg per 5 mL)",
+    "purpose_plain": "Reduces inflammation and helps with breathing",
+    "purpose_from_papers": false,
+    "quote": "Give 6 mL by mouth once daily at 8:00 AM, with food.",
     "source": [
      {
-      "start": 1125,
-      "end": 1166,
+      "start": 1208,
+      "end": 1259,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "name": "fluticasone",
     "name_as_written": "Fluticasone inhaler",
     "dose": "44 mcg, 2 puffs",
-    "how_plain": "Give 2 puffs with the spacer and mask twice daily, at 8:00 AM and 8:00 PM, EVERY DAY, even when Oliver feels well. Rinse his mouth with water after each dose.",
+    "how_plain": "Give 2 puffs with the spacer and mask twice daily, at 8:00 AM and 8:00 PM, EVERY DAY, even when Oliver feels well.",
     "times_of_day": [
      "morning",
      "evening"
@@ -40,41 +41,43 @@
     "change_plain": "",
     "purpose_plain": "This prevents future attacks.",
     "purpose_from_papers": true,
-    "quote": "Fluticasone inhaler 44 mcg (orange \"controller\" inhaler)",
+    "quote": "Give 2 puffs with the spacer and mask twice daily, at 8:00 AM\n    and 8:00 PM, EVERY DAY, even when Oliver feels well.",
     "source": [
      {
-      "start": 1383,
-      "end": 1439,
+      "start": 1444,
+      "end": 1561,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "name": "albuterol",
     "name_as_written": "Albuterol inhaler",
     "dose": "90 mcg, 4 puffs",
-    "how_plain": "Give 4 puffs with the spacer and mask every 4 hours while awake for the next 2 days (through 12/06). After that, give 4 puffs every 4 hours only as needed for cough, wheeze, or trouble breathing.",
+    "how_plain": "Give 4 puffs with the spacer and mask every 4 hours while awake for the next 2 days (through 12/06).",
     "times_of_day": [],
-    "prn": true,
+    "prn": false,
     "status": "changed",
-    "change_plain": "Give 4 puffs with the spacer and mask every 4 hours while awake for the next 2 days (through 12/06). After that, give 4 puffs every 4 hours only as needed for cough, wheeze, or trouble breathing.",
-    "purpose_plain": "",
+    "change_plain": "OLD: 2 puffs as needed",
+    "purpose_plain": "Relaxes airway muscles to help with breathing",
     "purpose_from_papers": false,
-    "quote": "Albuterol inhaler 90 mcg (blue \"rescue\" inhaler)",
+    "quote": "NEW: Give 4 puffs with the spacer and mask every 4 hours while\n    awake for the next 2 days (through 12/06).",
     "source": [
      {
-      "start": 1695,
-      "end": 1743,
+      "start": 1775,
+      "end": 1883,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "name": "cetirizine",
     "name_as_written": "Cetirizine oral liquid",
-    "dose": "5 mL (5 mg)",
+    "dose": "5 mg = 5 mL",
     "how_plain": "Give 5 mL (5 mg) by mouth once daily at bedtime for allergies.",
     "times_of_day": [
      "bedtime"
@@ -82,17 +85,18 @@
     "prn": false,
     "status": "continue",
     "change_plain": "",
-    "purpose_plain": "for allergies",
+    "purpose_plain": "for allergies.",
     "purpose_from_papers": true,
-    "quote": "Cetirizine oral liquid (1 mg per mL)",
+    "quote": "Give 5 mL (5 mg) by mouth once daily at bedtime for allergies.",
     "source": [
      {
-      "start": 2035,
-      "end": 2071,
+      "start": 2076,
+      "end": 2137,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "followups": [
@@ -101,7 +105,7 @@
     "date": "2026-12-09",
     "time": "3:30 PM",
     "phone": "(555) 618-2040",
-    "why_plain": "Pediatrician",
+    "why_plain": "Pediatrician follow-up",
     "quote": "1. Pediatrician - Dr. Samuel Greenbriar\n   Date: Wednesday, 12/09/2026 at 3:30 PM\n   Greenbriar Pediatrics. Phone: (555) 618-2040",
     "source": [
      {
@@ -110,7 +114,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "with": "Dr. Hana Lindqvist",
@@ -126,13 +131,14 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "warning_911": [
    {
     "sign_plain": "Is struggling to breathe, or the skin is pulling in between the ribs or at the neck with each breath",
-    "quote": "Is struggling to breathe, or the skin is pulling in between the ribs or at the neck with each breath",
+    "quote": "Is struggling to breathe, or the skin is pulling in between the\n    ribs or at the neck with each breath",
     "source": [
      {
       "start": 4064,
@@ -140,7 +146,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Has blue or gray lips or fingernails",
@@ -152,7 +159,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Is too short of breath to talk, cry, or eat",
@@ -164,7 +172,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Is very sleepy, confused, or hard to wake up",
@@ -176,7 +185,8 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Is not better 15 minutes after a 4-puff albuterol dose",
@@ -188,13 +198,14 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "warning_call": [
    {
     "sign_plain": "Needs albuterol more often than every 4 hours",
-    "phone": "(555) 618-2040",
+    "phone": "555-618-2040",
     "quote": "Needs albuterol more often than every 4 hours",
     "source": [
      {
@@ -203,11 +214,12 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Has a fever of 102 F (38.9 C) or higher",
-    "phone": "(555) 618-2040",
+    "phone": "555-618-2040",
     "quote": "Has a fever of 102 F (38.9 C) or higher",
     "source": [
      {
@@ -216,11 +228,12 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Vomits within 30 minutes of a prednisolone dose",
-    "phone": "(555) 618-2040",
+    "phone": "555-618-2040",
     "quote": "Vomits within 30 minutes of a prednisolone dose",
     "source": [
      {
@@ -229,11 +242,12 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Has a cough or wheeze that is not getting better after 2 days",
-    "phone": "(555) 618-2040",
+    "phone": "555-618-2040",
     "quote": "Has a cough or wheeze that is not getting better after 2 days",
     "source": [
      {
@@ -242,12 +256,13 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Is not drinking well or has fewer than 3 wet diapers or bathroom trips in a day",
-    "phone": "(555) 618-2040",
-    "quote": "Is not drinking well or has fewer than 3 wet diapers or bathroom trips in a day",
+    "phone": "555-618-2040",
+    "quote": "Is not drinking well or has fewer than 3 wet diapers or bathroom\n    trips in a day",
     "source": [
      {
       "start": 3801,
@@ -255,10 +270,24 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "dos": [
+   {
+    "plain": "Rinse his mouth with water after each dose.",
+    "quote": "Rinse his mouth with water after\n    each dose.",
+    "source": [
+     {
+      "start": 1597,
+      "end": 1643,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
    {
     "plain": "Let him rest and play quietly.",
     "quote": "Let him rest and play quietly.",
@@ -269,11 +298,12 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "plain": "Offer plenty of fluids (water, milk, diluted juice) to keep him well hydrated.",
-    "quote": "Offer plenty of fluids (water, milk, diluted juice) to keep him well hydrated.",
+    "quote": "Offer plenty of fluids (water, milk, diluted juice) to keep him\n    well hydrated.",
     "source": [
      {
       "start": 3326,
@@ -281,7 +311,21 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Please bring all of Oliver's inhalers and his spacer to both visits.",
+    "quote": "Please bring all of Oliver's inhalers and his spacer to both visits.",
+    "source": [
+     {
+      "start": 2599,
+      "end": 2666,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
    }
   ],
   "donts": [
@@ -295,19 +339,21 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "unclear": []
  },
  "report": {
-  "total": 19,
-  "verified": 19,
+  "total": 21,
+  "verified": 21,
   "fuzzy": 0,
+  "flagged": 0,
   "dropped": 0,
   "unverified": []
  },
  "model": "gemini-3.5-flash-lite",
- "ms": 7488,
+ "ms": 4385,
  "cached": false
 }

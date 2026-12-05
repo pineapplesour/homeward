@@ -1,0 +1,117 @@
+{
+  "medications": [
+    {
+      "name": "diphenhydramine",
+      "dose": "",
+      "times_of_day": [],
+      "status": "stop",
+      "prn": false
+    },
+    {
+      "name": "oxybutynin",
+      "dose": "5 mg",
+      "times_of_day": [],
+      "status": "stop",
+      "prn": false
+    },
+    {
+      "name": "quetiapine",
+      "dose": "25 mg (1 tablet)",
+      "times_of_day": [
+        "bedtime"
+      ],
+      "status": "new",
+      "prn": false
+    },
+    {
+      "name": "mirabegron",
+      "dose": "25 mg (1 tablet)",
+      "times_of_day": [],
+      "status": "new",
+      "prn": false
+    },
+    {
+      "name": "melatonin",
+      "dose": "3 mg (1 tablet)",
+      "times_of_day": [
+        "bedtime"
+      ],
+      "status": "new",
+      "prn": false
+    },
+    {
+      "name": "sertraline",
+      "dose": "50 mg",
+      "times_of_day": [
+        "morning"
+      ],
+      "status": "changed",
+      "prn": false
+    },
+    {
+      "name": "lorazepam",
+      "dose": "0.5 mg, then 0.25 mg (taper, then stop)",
+      "times_of_day": [
+        "bedtime"
+      ],
+      "status": "changed",
+      "prn": false
+    },
+    {
+      "name": "donepezil",
+      "dose": "5 mg",
+      "times_of_day": [],
+      "status": "continue",
+      "prn": false
+    },
+    {
+      "name": "tamsulosin",
+      "dose": "0.4 mg (1 capsule)",
+      "times_of_day": [
+        "evening"
+      ],
+      "status": "continue",
+      "prn": false
+    },
+    {
+      "name": "amlodipine",
+      "dose": "5 mg",
+      "times_of_day": [],
+      "status": "continue",
+      "prn": false
+    }
+  ],
+  "followups": [
+    {
+      "with": "Dr. Samuel Whitlock (PCP)",
+      "date": "2026-12-16"
+    },
+    {
+      "with": "Geriatric Psychiatry, Dr. Corinne Fairbanks",
+      "date": "2026-12-22"
+    }
+  ],
+  "warning_911": [
+    "talks about harming himself or others",
+    "unresponsive or cannot be woken",
+    "fall with head injury",
+    "seizure",
+    "chest pain or trouble breathing"
+  ],
+  "warning_call": [
+    "confusion, hallucinations or night agitation return",
+    "much sleepier or hard to wake",
+    "unable to urinate for 8 hours",
+    "temperature over 100.4 F",
+    "shakiness, sweating or anxiety during lorazepam taper",
+    "dizziness or falls when standing"
+  ],
+  "contradictions": [],
+  "personal_names": [
+    "Walter G. Abernathy",
+    "Mr. Abernathy",
+    "Margaret Abernathy",
+    "Margaret",
+    "Walter"
+  ]
+}

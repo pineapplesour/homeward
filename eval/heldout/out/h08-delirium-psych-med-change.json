@@ -1,0 +1,519 @@
+{
+ "plan": {
+  "summary_plain": "You were in the hospital because you were confused and could not sleep. The main goal at home is to stay on your new medicine plan and keep a regular daily routine.",
+  "summary_quote": "Mr. Abernathy was brought in on 12/06 by his wife because he was suddenly confused, seeing things that were not there, and up all night.",
+  "medications": [
+   {
+    "name": "diphenhydramine",
+    "name_as_written": "diphenhydramine",
+    "dose": "",
+    "how_plain": "Stop taking this medicine.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "stop",
+    "change_plain": "",
+    "purpose_plain": "sleep aid and allergy relief",
+    "purpose_from_papers": false,
+    "quote": "STOP diphenhydramine.",
+    "source": [
+     {
+      "start": 883,
+      "end": 903,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "oxybutynin",
+    "name_as_written": "oxybutynin 5 mg",
+    "dose": "5 mg",
+    "how_plain": "Stop taking this medicine. It is replaced by mirabegron.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "stop",
+    "change_plain": "",
+    "purpose_plain": "bladder pill",
+    "purpose_from_papers": true,
+    "quote": "STOP oxybutynin 5 mg (bladder pill); it is replaced by mirabegron below.",
+    "source": [
+     {
+      "start": 1049,
+      "end": 1120,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "quetiapine",
+    "name_as_written": "Quetiapine 25 mg",
+    "dose": "25 mg (1 tablet)",
+    "how_plain": "Take 1 tablet by mouth at bedtime.",
+    "times_of_day": [
+     "bedtime"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "sleep and nighttime agitation",
+    "purpose_from_papers": true,
+    "quote": "Quetiapine 25 mg tablet. Take 1 tablet by mouth at bedtime for sleep and nighttime agitation.",
+    "source": [
+     {
+      "start": 1137,
+      "end": 1229,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "mirabegron",
+    "name_as_written": "Mirabegron ER 25 mg",
+    "dose": "25 mg (1 tablet)",
+    "how_plain": "Take 1 tablet by mouth daily. Swallow whole.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "overactive bladder",
+    "purpose_from_papers": true,
+    "quote": "Mirabegron ER 25 mg tablet. Take 1 tablet by mouth daily for overactive bladder. Swallow whole.",
+    "source": [
+     {
+      "start": 1312,
+      "end": 1406,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "melatonin",
+    "name_as_written": "Melatonin 3 mg",
+    "dose": "3 mg (1 tablet)",
+    "how_plain": "Take 1 tablet at 9pm every night.",
+    "times_of_day": [
+     "bedtime"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "supplement often used to help with sleep",
+    "purpose_from_papers": false,
+    "quote": "Melatonin 3 mg tablet. Take 1 tablet at 9pm every night.",
+    "source": [
+     {
+      "start": 1409,
+      "end": 1464,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "sertraline",
+    "name_as_written": "Sertraline",
+    "dose": "50 mg",
+    "how_plain": "Take every morning with breakfast.",
+    "times_of_day": [
+     "morning"
+    ],
+    "prn": false,
+    "status": "changed",
+    "change_plain": "OLD 100 mg daily / NEW 50 mg every morning with breakfast.",
+    "purpose_plain": "antidepressant",
+    "purpose_from_papers": false,
+    "quote": "Sertraline: OLD 100 mg daily / NEW 50 mg every morning with breakfast.",
+    "source": [
+     {
+      "start": 1485,
+      "end": 1554,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "lorazepam",
+    "name_as_written": "Lorazepam",
+    "dose": "0.5 mg or 0.25 mg",
+    "how_plain": "Take 0.5 mg at bedtime on the nights of 12/11, 12/12 and 12/13, then 0.25 mg at bedtime on 12/14, 12/15 and 12/16, then stop.",
+    "times_of_day": [
+     "bedtime"
+    ],
+    "prn": false,
+    "status": "changed",
+    "change_plain": "Tapering down from 1 mg daily to stop completely.",
+    "purpose_plain": "anxiety or sleep medicine",
+    "purpose_from_papers": false,
+    "quote": "0.5 mg at bedtime on the nights of 12/11, 12/12 and 12/13, then",
+    "source": [
+     {
+      "start": 1763,
+      "end": 1826,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "donepezil",
+    "name_as_written": "Donepezil 5 mg",
+    "dose": "5 mg (1 tablet)",
+    "how_plain": "Take 1 tablet by mouth daily.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "medication for memory and cognition",
+    "purpose_from_papers": false,
+    "quote": "Donepezil 5 mg - 1 tablet by mouth daily (no change)",
+    "source": [
+     {
+      "start": 1926,
+      "end": 1978,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "tamsulosin",
+    "name_as_written": "Tamsulosin 0.4 mg",
+    "dose": "0.4 mg (1 capsule)",
+    "how_plain": "Take 1 capsule by mouth daily, 30 minutes after supper.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "medication for prostate or urinary symptoms",
+    "purpose_from_papers": false,
+    "quote": "Tamsulosin 0.4 mg - 1 capsule by mouth daily, 30 minutes after supper",
+    "source": [
+     {
+      "start": 1979,
+      "end": 2048,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "amlodipine",
+    "name_as_written": "Amlodipine 5 mg",
+    "dose": "5 mg (1 tablet)",
+    "how_plain": "Take 1 tablet by mouth daily.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "blood pressure medication",
+    "purpose_from_papers": false,
+    "quote": "Amlodipine 5 mg - 1 tablet by mouth daily",
+    "source": [
+     {
+      "start": 2049,
+      "end": 2090,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "followups": [
+   {
+    "with": "Dr. Samuel Whitlock (PCP)",
+    "date": "2026-12-16",
+    "time": "9:30 AM",
+    "phone": "",
+    "why_plain": "Sodium level blood test and blood pressure check.",
+    "quote": "Dr. Samuel Whitlock (PCP): Wed Dec 16 at 9:30 AM - sodium level blood test and blood pressure check.",
+    "source": [
+     {
+      "start": 2429,
+      "end": 2528,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "with": "Geriatric Psychiatry, Dr. Corinne Fairbanks",
+    "date": "2026-12-22",
+    "time": "2:00 PM",
+    "phone": "",
+    "why_plain": "Review of quetiapine and sertraline.",
+    "quote": "Geriatric Psychiatry, Dr. Corinne Fairbanks: 12/22 at 2:00 PM, Greenfield Behavioral Health, 2nd floor - review of quetiapine and sertraline.",
+    "source": [
+     {
+      "start": 2530,
+      "end": 2670,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "warning_911": [
+   {
+    "sign_plain": "He talks about harming himself or others",
+    "quote": "He talks about harming himself or others",
+    "source": [
+     {
+      "start": 3046,
+      "end": 3086,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "He is unresponsive or cannot be woken",
+    "quote": "He is unresponsive or cannot be woken",
+    "source": [
+     {
+      "start": 3089,
+      "end": 3126,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "A fall with a head injury",
+    "quote": "A fall with a head injury",
+    "source": [
+     {
+      "start": 3129,
+      "end": 3154,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "A seizure",
+    "quote": "A seizure",
+    "source": [
+     {
+      "start": 3157,
+      "end": 3166,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Chest pain or trouble breathing",
+    "quote": "Chest pain or trouble breathing",
+    "source": [
+     {
+      "start": 3169,
+      "end": 3200,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "warning_call": [
+   {
+    "sign_plain": "Confusion, hallucinations or night-time agitation come back",
+    "phone": "413-555-0120",
+    "quote": "Confusion, hallucinations or night-time agitation come back",
+    "source": [
+     {
+      "start": 2711,
+      "end": 2770,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "He is much sleepier than usual or difficult to wake in the morning",
+    "phone": "413-555-0120",
+    "quote": "He is much sleepier than usual or difficult to wake in the morning",
+    "source": [
+     {
+      "start": 2773,
+      "end": 2839,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Unable to pass urine for 8 hours or a painful, full bladder",
+    "phone": "413-555-0120",
+    "quote": "Unable to pass urine for 8 hours or a painful, full bladder",
+    "source": [
+     {
+      "start": 2842,
+      "end": 2901,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Temperature over 100.4 F",
+    "phone": "413-555-0120",
+    "quote": "Temperature over 100.4 F",
+    "source": [
+     {
+      "start": 2904,
+      "end": 2928,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "New shakiness, sweating or anxiety during the lorazepam taper",
+    "phone": "413-555-0120",
+    "quote": "New shakiness, sweating or anxiety during the lorazepam taper",
+    "source": [
+     {
+      "start": 2931,
+      "end": 2992,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Dizziness or falls when standing up",
+    "phone": "413-555-0120",
+    "quote": "Dizziness or falls when standing up",
+    "source": [
+     {
+      "start": 2995,
+      "end": 3030,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "dos": [
+   {
+    "plain": "Keep a regular routine: up at the same time, lights on and curtains open in the day, lights off at night.",
+    "quote": "Keep a regular routine: up at the same time, lights on and curtains open in the day, lights off at night.",
+    "source": [
+     {
+      "start": 2125,
+      "end": 2229,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Make sure he wears his glasses and hearing aids.",
+    "quote": "Make sure he wears his glasses and hearing aids.",
+    "source": [
+     {
+      "start": 2231,
+      "end": 2278,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Walk with him twice a day.",
+    "quote": "Walk with him twice a day.",
+    "source": [
+     {
+      "start": 2280,
+      "end": 2305,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Keep a calendar and clock in his room.",
+    "quote": "Keep a calendar and clock in his room.",
+    "source": [
+     {
+      "start": 2307,
+      "end": 2344,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Limit naps to 30 minutes.",
+    "quote": "Limit naps to 30 minutes.",
+    "source": [
+     {
+      "start": 2346,
+      "end": 2370,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "donts": [
+   {
+    "plain": "Avoid alcohol completely while on quetiapine.",
+    "quote": "Avoid alcohol completely while on quetiapine.",
+    "source": [
+     {
+      "start": 2372,
+      "end": 2416,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "unclear": []
+ },
+ "report": {
+  "total": 29,
+  "verified": 29,
+  "fuzzy": 0,
+  "flagged": 0,
+  "dropped": 0,
+  "unverified": []
+ },
+ "model": "gemini-3.5-flash-lite",
+ "ms": 6002,
+ "cached": false
+}

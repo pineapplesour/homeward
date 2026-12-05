@@ -1,0 +1,58 @@
+MyHealth Connect | After Visit Summary (printed from patient portal)
+Lakeshore University Hospital - Gastroenterology / Medicine 6B
+
+Harold J. Kessler | DOB: 1949-11-02 | Home: (262) 555-0138
+Discharged: 12/14/2026 | Length of stay: 4 days
+Diagnosis: Upper GI bleed from gastric ulcer (aspirin/NSAID related),
+acute blood loss anemia. Transfused 2 units 12/11.
+
+What happened during your stay
+Endoscopy (EGD) on 12/11 found a bleeding ulcer in the stomach which was
+treated with clips. Biopsies were sent to check for H. pylori; we will call
+you with the result.
+
+Your Medication List
+| Medication | How to take it | What changed |
+|---|---|---|
+| pantoprazole 40 mg tablet | Take 1 tablet (40 mg) by mouth twice daily, 30 min before breakfast and before dinner, for 8 weeks. Then once daily. | NEW |
+| aspirin 81 mg EC tablet | Do not take. | STOP |
+| ibuprofen 200 mg tablet (Advil) | Do not take. Avoid all NSAIDs (Advil, Motrin, Aleve, naproxen, Goody's powder). | STOP |
+| metoprolol tartrate 25 mg tablet | OLD: 50 mg twice daily / NEW: 25 mg (1 tablet) twice daily. Hold dose if heart rate under 55. | CHANGED |
+| ferrous sulfate 325 mg tablet | Take 1 tablet by mouth once daily at 12 noon with orange juice. Not within 2 hours of pantoprazole. | NEW |
+| acetaminophen 500 mg tablet | Take 1-2 tablets (500-1000 mg) by mouth every 6 hours as needed for pain. Max 3000 mg per day. | NEW |
+| tamsulosin 0.4 mg capsule | Take 1 capsule by mouth daily, 30 minutes after the same meal each day. | CONTINUE |
+| atorvastatin 20 mg tablet | Take 1 tablet by mouth at bedtime. | CONTINUE |
+
+Upcoming Appointments
+| Date | Time | Provider | Department |
+|---|---|---|---|
+| 12/17 | 8:00 AM | Lab only - CBC | Lakeshore Lab, Bldg C |
+| 12/18 | 3:20 PM | Megan Sorensen, MD | Internal Medicine (PCP) |
+| Jan 11 | 7:30 AM | Farid Ahmadi, MD | GI - repeat EGD (procedure). Nothing to eat or drink after midnight. Driver required. |
+
+Instructions from your care team
+Mr. Kessler may resume a regular diet; avoid alcohol for at least 8 weeks
+because it irritates the ulcer. His wife Joan Kessler will drive him to the
+repeat endoscopy on Jan 11. Iron pills make stool dark green or black -
+this is expected, but black TARRY sticky stool with dizziness is not.
+
+ASPIRIN: Dr. Ahmadi and your cardiologist will decide together whether
+aspirin can be restarted. Do not restart it on your own.
+
+When to call (GI clinic 262-555-0122, after hours ask for GI on call)
+| Call the clinic if... |
+|---|
+| Black or tarry stools that are new or increasing |
+| Feeling lightheaded when you stand up |
+| Heart rate over 110 at rest |
+| Belly pain that is getting worse |
+
+Call 911 if...
+| Call 911 if... |
+|---|
+| Vomiting blood or material that looks like coffee grounds |
+| Large amount of red or maroon blood from the rectum |
+| Fainting or passing out |
+| Chest pain or trouble breathing |
+
+Printed 12/14/2026 4:41 PM by kessler_h2 (MyHealth Connect)

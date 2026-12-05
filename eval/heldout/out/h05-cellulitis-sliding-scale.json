@@ -1,0 +1,419 @@
+{
+ "plan": {
+  "summary_plain": "You were in the hospital for a leg infection and high blood sugar. The goal is to finish your antibiotics and manage your insulin levels at home.",
+  "summary_quote": "Mrs. Whitfield was admitted 12/03 with a red, hot, swollen right shin and fever to 102.1. She was treated with IV cefazolin and the redness has shrunk well inside the pen line we drew on the first day.",
+  "medications": [
+   {
+    "name": "cephalexin",
+    "name_as_written": "Cephalexin",
+    "dose": "500 mg",
+    "how_plain": "Take 1 capsule by mouth every 6 hours.",
+    "times_of_day": [
+     "morning",
+     "noon",
+     "evening",
+     "bedtime"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "Antibiotic",
+    "purpose_from_papers": true,
+    "quote": "Cephalexin 500 mg capsule. Take 1 capsule by mouth every 6 hours (6 AM - 12 noon - 6 PM - midnight) through 12/13, then stop.",
+    "source": [
+     {
+      "start": 771,
+      "end": 895,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "insulin glargine",
+    "name_as_written": "Insulin glargine (Lantus SoloStar)",
+    "dose": "24 units",
+    "how_plain": "Inject 24 units under the skin at bedtime.",
+    "times_of_day": [
+     "bedtime"
+    ],
+    "prn": false,
+    "status": "changed",
+    "change_plain": "The dose increased from 20 units to 24 units.",
+    "purpose_plain": "Long-acting insulin",
+    "purpose_from_papers": true,
+    "quote": "NEW: 24 units under the skin at bedtime (about 9 PM)",
+    "source": [
+     {
+      "start": 1022,
+      "end": 1074,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "insulin lispro",
+    "name_as_written": "Insulin lispro (Humalog KwikPen)",
+    "dose": "sliding scale",
+    "how_plain": "Check your blood sugar before each meal and inject the amount based on the sliding scale provided.",
+    "times_of_day": [
+     "morning",
+     "noon",
+     "evening"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "Mealtime insulin",
+    "purpose_from_papers": true,
+    "quote": "Insulin lispro (Humalog KwikPen) 100 units/mL. Check sugar before each meal (breakfast, lunch, supper) and inject under the skin TID with meals using the sliding scale below.",
+    "source": [
+     {
+      "start": 1099,
+      "end": 1272,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "metformin",
+    "name_as_written": "Metformin",
+    "dose": "1000 mg",
+    "how_plain": "Take 1 tablet by mouth twice a day with meals.",
+    "times_of_day": [
+     "morning",
+     "evening"
+    ],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "Diabetes medication",
+    "purpose_from_papers": false,
+    "quote": "Metformin 1000 mg tablet - 1 tablet by mouth BID with meals",
+    "source": [
+     {
+      "start": 1673,
+      "end": 1732,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "lisinopril",
+    "name_as_written": "Lisinopril",
+    "dose": "20 mg",
+    "how_plain": "Take 1 tablet by mouth daily.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "Blood pressure medication",
+    "purpose_from_papers": false,
+    "quote": "Lisinopril 20 mg - 1 tablet by mouth daily",
+    "source": [
+     {
+      "start": 1733,
+      "end": 1775,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "atorvastatin",
+    "name_as_written": "Atorvastatin",
+    "dose": "40 mg",
+    "how_plain": "Take 1 tablet by mouth daily.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "Cholesterol medication",
+    "purpose_from_papers": false,
+    "quote": "Atorvastatin 40 mg - 1 tablet by mouth daily",
+    "source": [
+     {
+      "start": 1776,
+      "end": 1820,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "glipizide",
+    "name_as_written": "Glipizide",
+    "dose": "5 mg",
+    "how_plain": "Do not take this medicine until your follow-up appointment.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "hold",
+    "change_plain": "",
+    "purpose_plain": "Diabetes medication",
+    "purpose_from_papers": false,
+    "quote": "Glipizide 5 mg - Do not take glipizide until your follow-up with Dr. Osei.",
+    "source": [
+     {
+      "start": 1827,
+      "end": 1900,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "followups": [
+   {
+    "with": "Dr. Kwame Osei (PCP)",
+    "date": "2026-12-10",
+    "time": "2:45 PM",
+    "phone": "405-555-0104",
+    "why_plain": "Wound check and sugar log review.",
+    "quote": "Dr. Kwame Osei (PCP) - Thurs 12/10 at 2:45 PM - wound check and sugar log review. Bring your meter.",
+    "source": [
+     {
+      "start": 2485,
+      "end": 2585,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "with": "Dr. Leila Haddad",
+    "date": "2027-01-14",
+    "time": "10:00 AM",
+    "phone": "",
+    "why_plain": "Endocrinology appointment.",
+    "quote": "Endocrinology, Dr. Leila Haddad - January 14, 2027 at 10:00 AM, Mercy Plains Diabetes Center (referral placed).",
+    "source": [
+     {
+      "start": 2589,
+      "end": 2701,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "warning_911": [
+   {
+    "sign_plain": "Blood sugar under 70 if you are confused, cannot swallow, or do not improve after treating twice.",
+    "quote": "Blood sugar under 70 and she is confused, cannot swallow safely, or does not improve after treating twice",
+    "source": [
+     {
+      "start": 3017,
+      "end": 3124,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Passing out or cannot be woken.",
+    "quote": "Passing out or cannot be woken",
+    "source": [
+     {
+      "start": 3127,
+      "end": 3157,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Red streaks moving quickly up the leg with fever and feeling faint.",
+    "quote": "Red streaks moving quickly up the leg with fever and feeling faint",
+    "source": [
+     {
+      "start": 3160,
+      "end": 3226,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Swelling of lips/tongue or trouble breathing after taking antibiotics.",
+    "quote": "Swelling of lips/tongue or trouble breathing after a dose of antibiotic",
+    "source": [
+     {
+      "start": 3229,
+      "end": 3300,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "warning_call": [
+   {
+    "sign_plain": "Redness spreads past the pen line, or leg gets more swollen or painful.",
+    "phone": "405-555-0104",
+    "quote": "Redness spreads past the pen line or the leg gets more swollen or painful",
+    "source": [
+     {
+      "start": 2738,
+      "end": 2811,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Temperature over 101.5 F.",
+    "phone": "405-555-0104",
+    "quote": "Temperature over 101.5 F",
+    "source": [
+     {
+      "start": 2814,
+      "end": 2838,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Pus or drainage from the leg.",
+    "phone": "405-555-0104",
+    "quote": "Pus or drainage from the leg",
+    "source": [
+     {
+      "start": 2841,
+      "end": 2869,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Blood sugar under 70 more than once in a day, or over 300 two checks in a row.",
+    "phone": "405-555-0104",
+    "quote": "Blood sugar under 70 more than once in a day, or over 300 two checks in a row",
+    "source": [
+     {
+      "start": 2872,
+      "end": 2951,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Rash, hives, or bad diarrhea from the antibiotic.",
+    "phone": "405-555-0104",
+    "quote": "Rash, hives or bad diarrhea from the antibiotic",
+    "source": [
+     {
+      "start": 2954,
+      "end": 3001,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "dos": [
+   {
+    "plain": "Keep your right leg raised on pillows above heart level when sitting.",
+    "quote": "Keep the right leg raised on pillows above heart level when sitting.",
+    "source": [
+     {
+      "start": 2269,
+      "end": 2336,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Wash your leg gently with soap and water daily and pat dry.",
+    "quote": "Wash gently with soap and water daily and pat dry.",
+    "source": [
+     {
+      "start": 2338,
+      "end": 2387,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Check both feet every day for cuts or blisters.",
+    "quote": "Check both feet every day for cuts or blisters.",
+    "source": [
+     {
+      "start": 2389,
+      "end": 2435,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Wear clean socks and closed shoes.",
+    "quote": "Wear clean socks and closed shoes.",
+    "source": [
+     {
+      "start": 2437,
+      "end": 2470,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "donts": [
+   {
+    "plain": "Do not use the sliding scale insulin at bedtime.",
+    "quote": "Do NOT use the scale at bedtime.",
+    "source": [
+     {
+      "start": 1274,
+      "end": 1305,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "unclear": []
+ },
+ "report": {
+  "total": 23,
+  "verified": 23,
+  "fuzzy": 0,
+  "flagged": 0,
+  "dropped": 0,
+  "unverified": []
+ },
+ "model": "gemini-3.1-flash-lite",
+ "ms": 11636,
+ "cached": false
+}

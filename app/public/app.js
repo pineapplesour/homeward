@@ -1,4 +1,5 @@
 import { redact } from "./redact.js";
+import { verifyPlan } from "./verify.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -8,6 +9,7 @@ const SAMPLES = [
   { id: "01-heart-failure", tag: "Adult", title: "Heart failure", sub: "New water pill, daily weights, 6 medicines" },
   { id: "02-appendectomy", tag: "Surgery", title: "Appendix removed", sub: "Wound care, pain medicine, lifting limits" },
   { id: "03-pediatric-asthma", tag: "Child", title: "Child's asthma attack", sub: "Inhaler schedule for a parent to follow" },
+  { id: "04-chf-metformin-hold", tag: "Tricky", title: "A medicine on hold", sub: "Old vs new doses, a held drug, dates with no year" },
 ];
 
 const state = {
@@ -198,9 +200,15 @@ $("#lang").addEventListener("change", async (e) => {
     const r = await fetch("api/translate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lang, strings: collectStrings() }) });
     const d = await r.json();
     if (!r.ok) throw new Error(d.error);
-    state.tr = d.strings;
+    // Keep a translated sentence only if it has exactly the same numbers as the English one.
+    const src = collectStrings(), nums = (x) => (String(x).match(/\d+(?:[.,]\d+)?/g) || []).sort().join(" ");
+    let kept = 0, back = 0;
+    state.tr = {};
+    for (const [k, v] of Object.entries(d.strings || {})) {
+      if (src[k] && nums(src[k]) === nums(v)) { state.tr[k] = v; kept++; } else back++;
+    }
     renderPlan();
-    toast("Translated. Medicine names, doses and the quotes from your papers stay as written.");
+    toast(back ? `Translated ${kept} lines. ${back} stayed in English because a number changed in translation.` : "Translated. Every number was checked to be unchanged.");
   } catch (err) {
     toast(err.message || "Translation failed.");
     e.target.value = "en"; state.lang = "en";
@@ -214,7 +222,10 @@ const SLOTS = [
   { k: "evening", label: "Evening", ico: "🌇", time: "18:00" },
   { k: "bedtime", label: "Bedtime", ico: "🌙", time: "21:00" },
 ];
-const STATUS = { new: "New", changed: "Changed", continue: "Keep taking", stop: "Stop" };
+const STATUS = { new: "New", changed: "Changed", continue: "Keep taking", stop: "Stop", hold: "On hold" };
+const checks = (m) => m.checks || [];
+const trimBadge = (m) => (m.dose_trimmed ? '<span class="badge warn" title="The AI added how many tablets to take, but your papers do not say it, so it was removed.">how many: see papers</span>' : "");
+const scheduled = (m) => !m.prn && !["stop", "hold"].includes(m.status) && !checks(m).includes("timing") && !checks(m).includes("time_unspecified") && (m.times_of_day || []).length;
 
 function srcBtn(item, label = "See in my papers") {
   if (!item.source || !item.source.length) return "";
@@ -228,29 +239,34 @@ function renderPlan() {
   const nNew = meds.filter((m) => m.status === "new").length;
   const nChanged = meds.filter((m) => m.status === "changed").length;
   const nStop = meds.filter((m) => m.status === "stop").length;
+  const nHold = meds.filter((m) => m.status === "hold").length;
   $("#sum-who").textContent = state.sampleId ? "Example papers (fictional patient)" : "Your plan";
-  $("#sum-title").textContent = headline(nNew, nChanged, nStop);
+  $("#sum-title").textContent = headline(nNew, nChanged, nStop, nHold);
   $("#sum-text").textContent = T("summary_plain", p.summary_plain);
   $("#kpis").innerHTML = [
-    [meds.filter((m) => m.status !== "stop").length, "medicines to take"],
-    [nStop, "to stop"],
+    [meds.filter((m) => !["stop", "hold"].includes(m.status)).length, "medicines to take"],
+    [nStop + nHold, nHold ? "to stop or hold" : "to stop"],
     [p.followups.length, "appointments"],
     [p.warning_911.length + p.warning_call.length, "warning signs", "red"],
   ].map(([n, l, c]) => `<div class="kpi ${c || ""}"><b>${n}</b><span>${l}</span></div>`).join("");
   const dropped = r.dropped;
   const trust = $("#trust");
-  trust.className = `trust${dropped ? " warn" : ""}`;
+  const flagged = r.flagged || 0;
+  trust.className = `trust${dropped || flagged ? " warn" : ""}`;
   trust.innerHTML = dropped
-    ? `⚠️ ${r.verified} of ${r.total} items matched your papers. ${dropped} could not be checked and are not shown. See why ›`
-    : `✅ All ${r.verified} items matched the exact words in your papers. How this works ›`;
+    ? `⚠️ ${r.verified} of ${r.total} items were found in your papers. ${dropped} could not be checked and are not shown.${flagged ? ` ${flagged} need a check.` : ""} See why ›`
+    : flagged
+      ? `✅ All ${r.verified} items were found in your papers, with matching names, doses, dates and phones. ⚠️ ${flagged} need a check (time or status). See why ›`
+      : `✅ All ${r.verified} items were found in your papers, with matching names, doses, dates, phones, times and status. How this works ›`;
   $("#doc-text").innerHTML = docHTML(state.text);
   $("#doc-note").textContent = state.redactCount ? `${state.redactCount} personal details hidden` : "";
   $$("#tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === state.tab)));
   renderTab();
 }
 
-function headline(nNew, nChanged, nStop) {
+function headline(nNew, nChanged, nStop, nHold) {
   const parts = [];
+  if (nHold) parts.push(`${nHold} on hold`);
   if (nNew) parts.push(`${nNew} new medicine${nNew > 1 ? "s" : ""}`);
   if (nChanged) parts.push(`${nChanged} changed`);
   if (nStop) parts.push(`${nStop} to stop`);
@@ -287,27 +303,34 @@ function unclearHTML() {
 function takenKey() { return `hw:${state.docKey}:${new Date().toISOString().slice(0, 10)}`; }
 function getTaken() { try { return JSON.parse(localStorage.getItem(takenKey()) || "{}"); } catch { return {}; } }
 
+function medRow(m, ico = "💊", extra = "") {
+  return `<div class="row"><span class="ico">${ico}</span><div class="body"><div class="t">${esc(cap(m.name))} ${esc(m.dose)}${trimBadge(m)}${extra}</div><div class="s">${esc(T(`medications.${m.i}.how_plain`, m.how_plain))}</div><div class="q">${srcBtn(m)}</div></div></div>`;
+}
 function tabToday() {
   const meds = state.plan.medications.map((m, i) => ({ ...m, i }));
-  const active = meds.filter((m) => m.status !== "stop");
+  const active = meds.filter((m) => !["stop", "hold"].includes(m.status));
   const taken = getTaken();
   const date = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
-  let html = `<p class="hint">${esc(date)} · Tap the circle when you take a dose. Saved only on this device.</p>`;
+  let html = `<p class="hint">${esc(date)} · Tap the circle when you take a dose. Saved only on this device. Only times written in your papers are placed here.</p>`;
   for (const s of SLOTS) {
-    const list = active.filter((m) => !m.prn && (m.times_of_day || []).includes(s.k));
+    const list = active.filter((m) => scheduled(m) && m.times_of_day.includes(s.k));
     if (!list.length) continue;
     html += `<div class="group"><h3>${s.ico} ${s.label}</h3>${list.map((m) => {
       const id = `${s.k}:${m.i}`;
       const on = !!taken[id];
       return `<div class="row${on ? " taken" : ""}"><button class="check" data-take="${id}" aria-pressed="${on}" aria-label="Mark ${esc(m.name)} as taken" type="button">${on ? "✓" : ""}</button>
-      <div class="body"><div class="t">${esc(cap(m.name))} ${esc(m.dose)}${m.status === "new" || m.status === "changed" ? `<span class="badge ${m.status}">${STATUS[m.status]}</span>` : ""}</div>
+      <div class="body"><div class="t">${esc(cap(m.name))} ${esc(m.dose)}${trimBadge(m)}${m.status === "new" || m.status === "changed" ? `<span class="badge ${m.status}">${STATUS[m.status]}</span>` : ""}${checks(m).includes("status") ? '<span class="badge warn">status unclear</span>' : ""}</div>
       <div class="s">${esc(T(`medications.${m.i}.how_plain`, m.how_plain))}</div><div class="q">${srcBtn(m)}</div></div></div>`;
     }).join("")}</div>`;
   }
+  const unsure = active.filter((m) => !m.prn && checks(m).includes("timing"));
+  if (unsure.length) html += `<div class="group"><h3>⚠️ Check the time with your papers</h3><p class="hint">The AI's times did not match the words in your papers, so these are not placed on the schedule.</p>${unsure.map((m) => medRow(m, "⚠️")).join("")}</div>`;
+  const noTime = active.filter((m) => !m.prn && !scheduled(m) && !checks(m).includes("timing"));
+  if (noTime.length) html += `<div class="group"><h3>🕒 Your papers don't say what time</h3><p class="hint">Ask your nurse or pharmacist which time of day is best.</p>${noTime.map((m) => medRow(m, "🕒")).join("")}</div>`;
   const prn = active.filter((m) => m.prn);
-  if (prn.length) html += `<div class="group"><h3>💊 Only if you need it</h3>${prn.map((m) => `<div class="row"><span class="ico">💊</span><div class="body"><div class="t">${esc(cap(m.name))} ${esc(m.dose)}</div><div class="s">${esc(T(`medications.${m.i}.how_plain`, m.how_plain))}</div><div class="q">${srcBtn(m)}</div></div></div>`).join("")}</div>`;
-  const untimed = active.filter((m) => !m.prn && !(m.times_of_day || []).length);
-  if (untimed.length) html += `<div class="group"><h3>🕒 Time not written in your papers</h3>${untimed.map((m) => `<div class="row"><span class="ico">💊</span><div class="body"><div class="t">${esc(cap(m.name))} ${esc(m.dose)}</div><div class="s">${esc(T(`medications.${m.i}.how_plain`, m.how_plain))}</div><div class="q">${srcBtn(m)}</div></div></div>`).join("")}</div>`;
+  if (prn.length) html += `<div class="group"><h3>💊 Only if you need it</h3>${prn.map((m) => medRow(m)).join("")}</div>`;
+  const hold = meds.filter((m) => m.status === "hold");
+  if (hold.length) html += `<div class="group"><h3>⏸️ On hold: don't take for now</h3>${hold.map((m) => medRow(m, "⏸️", '<span class="badge hold">On hold</span>')).join("")}</div>`;
   const stop = meds.filter((m) => m.status === "stop");
   if (stop.length) html += `<div class="group"><h3>⛔ Do not take any more</h3>${stop.map((m) => `<div class="row"><span class="ico" style="background:var(--red50)">⛔</span><div class="body"><div class="t">${esc(cap(m.name))}<span class="badge stop">Stop</span></div><div class="s">${esc(T(`medications.${m.i}.change_plain`, m.change_plain) || T(`medications.${m.i}.how_plain`, m.how_plain))}</div><div class="q">${srcBtn(m)}</div></div></div>`).join("")}</div>`;
   if (!meds.length) html += `<div class="empty">No medicines were found in these papers.</div>`;
@@ -326,13 +349,13 @@ const cap = (s) => String(s || "").replace(/^./, (c) => c.toUpperCase());
 function tabMeds() {
   const meds = state.plan.medications.map((m, i) => ({ ...m, i }));
   if (!meds.length) return `<div class="empty">No medicines were found in these papers.</div>`;
-  const order = ["new", "changed", "stop", "continue"];
-  const groups = { new: "New medicines", changed: "Changed", stop: "Stop taking", continue: "Keep taking as before" };
+  const order = ["new", "changed", "hold", "stop", "continue"];
+  const groups = { new: "New medicines", changed: "Changed", hold: "On hold: don't take for now", stop: "Stop taking", continue: "Keep taking as before" };
   return order.map((st) => {
     const list = meds.filter((m) => m.status === st);
     if (!list.length) return "";
     return `<div class="group"><h3>${groups[st]}</h3>${list.map((m) => `<div class="row"><span class="ico"${st === "stop" ? ' style="background:var(--red50)"' : ""}>${st === "stop" ? "⛔" : "💊"}</span><div class="body">
-      <div class="t">${esc(cap(m.name))} ${esc(m.dose)}<span class="badge ${m.status}">${STATUS[m.status]}</span>${m.prn ? '<span class="badge prn">As needed</span>' : ""}</div>
+      <div class="t">${esc(cap(m.name))} ${esc(m.dose)}${trimBadge(m)}<span class="badge ${m.status}">${STATUS[m.status]}</span>${m.prn ? '<span class="badge prn">As needed</span>' : ""}${checks(m).includes("status") ? '<span class="badge warn">status unclear</span>' : ""}${checks(m).includes("timing") ? '<span class="badge warn">time unclear</span>' : ""}</div>
       ${m.name_as_written && normalizeName(m.name_as_written) !== normalizeName(m.name) ? `<div class="s">Written as “${esc(m.name_as_written)}”</div>` : ""}
       <div class="s">${esc(T(`medications.${m.i}.how_plain`, m.how_plain))}</div>
       ${m.change_plain ? `<div class="s"><b>What changed:</b> ${esc(T(`medications.${m.i}.change_plain`, m.change_plain))}</div>` : ""}
@@ -514,11 +537,19 @@ $("#sheet").addEventListener("click", (e) => { if (e.target.id === "sheet") $("#
 $("#trust").addEventListener("click", () => {
   const r = state.report, m = state.meta;
   const reasons = r.unverified.map((u) => `<li><b>${esc(labelOf(u))}</b>: ${esc(u.reason)}</li>`).join("");
-  sheet(`<h2>How Homeward checks every item</h2>
-  <p>The AI (${esc(m.model || "")}) must copy the exact sentence each item came from. Then a separate checker, plain code with no AI, looks for that sentence in your papers and checks that the medicine name, dose numbers, dates and phone numbers really appear there.</p>
+  const flaggedList = [...state.plan.medications].filter((x) => checks(x).some((c) => c !== "time_unspecified"))
+    .map((x) => `<li><b>${esc(cap(x.name))}</b>: ${checks(x).filter((c) => c !== "time_unspecified").map((c) => ({ hold: "your papers say to hold it, so it is shown as on hold", status: "the papers don't clearly say new / changed / stop / keep taking", timing: "the times don't match the papers, so it is not on the schedule" }[c])).join("; ")}</li>`).join("");
+  sheet(`<h2>What Homeward checks, and what it doesn't</h2>
+  <p>The AI (${esc(m.model || "")}) must copy the exact sentence each item came from. Then a separate checker, plain code with no AI, makes sure that:</p>
+  <ul><li>the sentence is really in your papers,</li><li>the medicine name and its dose (number and unit) are written for that medicine, not taken from an old dose or a different drug,</li>
+  <li>every number in the plain-language wording is in the papers,</li><li>appointment dates and phone numbers are written there,</li>
+  <li>a medicine's status (new, changed, stop, on hold) and its times of day match the words in the papers.</li></ul>
   <p><b>${r.verified}</b> of <b>${r.total}</b> items passed.${r.fuzzy ? ` ${r.fuzzy} matched with small spacing or scan differences.` : ""} Tap “See in my papers” on any item to see its line.</p>
   ${reasons ? `<p>Not shown, because they could not be checked:</p><ul>${reasons}</ul>` : ""}
+  ${flaggedList ? `<p>Shown with a warning:</p><ul>${flaggedList}</ul>` : ""}
+  <p class="hint">Not checked: whether the plain-language sentence keeps every nuance of the original (that is why the original line is always one tap away), and whether the papers themselves are right.</p>
   ${m.saved ? `<p class="hint">The AI was busy, so this example shows a result saved earlier from the same model and checker.</p>` : ""}
+  ${m.shared ? `<p class="hint">This plan came from a shared link and was checked again on this device against the papers inside the link.</p>` : ""}
   <p class="hint">Homeward is a study aid, not medical advice. If anything here differs from what your care team told you, follow your care team.</p>`);
 });
 function labelOf(u) {
@@ -536,7 +567,7 @@ $("#btn-ics").addEventListener("click", () => {
   const ev = [];
   let uid = 0;
   for (const m of p.medications) {
-    if (m.status === "stop" || m.prn) continue;
+    if (!scheduled(m)) continue;
     for (const k of m.times_of_day || []) {
       const slot = SLOTS.find((s) => s.k === k);
       if (!slot) continue;
@@ -566,15 +597,15 @@ $("#btn-ics").addEventListener("click", () => {
 /* ---------- print (fridge sheet) ---------- */
 $("#btn-print").addEventListener("click", () => {
   const p = state.plan;
-  const meds = p.medications.map((m, i) => ({ ...m, i })).filter((m) => m.status !== "stop");
-  const stop = p.medications.map((m, i) => ({ ...m, i })).filter((m) => m.status === "stop");
-  const tick = (m, k) => (m.times_of_day || []).includes(k) ? "☐" : "";
+  const meds = p.medications.map((m, i) => ({ ...m, i })).filter((m) => !["stop", "hold"].includes(m.status));
+  const stop = p.medications.map((m, i) => ({ ...m, i })).filter((m) => ["stop", "hold"].includes(m.status));
+  const tick = (m, k) => scheduled(m) && m.times_of_day.includes(k) ? "☐" : "";
   $("#print").innerHTML = `<h1>My plan at home</h1><div>${esc(T("summary_plain", p.summary_plain))}</div>
   <div class="red"><b>CALL 911 IF:</b> ${p.warning_911.map((w, i) => esc(T(`warning_911.${i}.sign_plain`, w.sign_plain))).join(" · ") || "see your papers"}</div>
   ${p.warning_call.length ? `<div class="red"><b>CALL ${esc(firstPhone() || "YOUR DOCTOR")} IF:</b> ${p.warning_call.map((w, i) => esc(T(`warning_call.${i}.sign_plain`, w.sign_plain))).join(" · ")}</div>` : ""}
   <h2>Medicines</h2><table><tr><th>Medicine</th><th>How</th><th>Morning</th><th>Midday</th><th>Evening</th><th>Bedtime</th></tr>
-  ${meds.map((m) => `<tr><td><b>${esc(cap(m.name))} ${esc(m.dose)}</b>${m.status !== "continue" ? ` (${STATUS[m.status]})` : ""}</td><td>${esc(T(`medications.${m.i}.how_plain`, m.how_plain))}</td><td>${tick(m, "morning")}</td><td>${tick(m, "noon")}</td><td>${tick(m, "evening")}</td><td>${tick(m, "bedtime")}</td></tr>`).join("")}</table>
-  ${stop.length ? `<p><b>STOP taking:</b> ${stop.map((m) => esc(cap(m.name))).join(", ")}</p>` : ""}
+  ${meds.map((m) => `<tr><td><b>${esc(cap(m.name))} ${esc(m.dose)}${trimBadge(m)}</b>${m.status !== "continue" ? ` (${STATUS[m.status]})` : ""}</td><td>${esc(T(`medications.${m.i}.how_plain`, m.how_plain))}</td><td>${tick(m, "morning")}</td><td>${tick(m, "noon")}</td><td>${tick(m, "evening")}</td><td>${tick(m, "bedtime")}</td></tr>`).join("")}</table>
+  ${stop.length ? `<p><b>DO NOT take now:</b> ${stop.map((m) => `${esc(cap(m.name))} (${m.status === "hold" ? "on hold" : "stopped"})`).join(", ")}</p>` : ""}
   <h2>Appointments</h2><ul>${p.followups.map((f, i) => `<li>${esc(T(`followups.${i}.with`, f.with))}: ${f.date ? esc(fmtDate(f.date)) : "date to be set"} ${esc(f.time || "")} ${esc(f.phone || "")}</li>`).join("")}</ul>
   <h2>Do / Don't</h2><ul>${p.dos.map((d, i) => `<li>${esc(T(`dos.${i}.plain`, d.plain))}</li>`).join("")}${p.donts.map((d, i) => `<li>Don't: ${esc(T(`donts.${i}.plain`, d.plain))}</li>`).join("")}</ul>
   <p style="font-size:11px">Made with Homeward from your discharge papers. Every item was matched to the papers' exact words. Your care team's instructions come first.</p>`;
@@ -593,7 +624,7 @@ $("#btn-read").addEventListener("click", () => {
   toast("Reading this tab aloud. Tap again to stop.");
 });
 
-/* ---------- share (plan only, in the link, nothing stored on a server) ---------- */
+/* ---------- share: the redacted papers and the plan travel inside the link; nothing is stored on a server ---------- */
 $("#btn-share").addEventListener("click", async () => {
   const payload = { t: state.text, p: state.plan, r: state.report, m: state.meta };
   const bytes = new TextEncoder().encode(JSON.stringify(payload));
@@ -603,7 +634,7 @@ $("#btn-share").addEventListener("click", async () => {
   const url = `${location.origin}${location.pathname}#share=${btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")}`;
   try {
     if (navigator.share) await navigator.share({ title: "My Homeward plan", url });
-    else { await navigator.clipboard.writeText(url); toast("Link copied. The plan lives inside the link; nothing is saved on a server."); }
+    else { await navigator.clipboard.writeText(url); toast("Link copied. Your papers (with personal details hidden) and plan live inside the link; nothing is saved on a server."); }
   } catch { /* cancelled */ }
 });
 async function loadShare(hashStr) {
@@ -613,7 +644,13 @@ async function loadShare(hashStr) {
   const ds = new DecompressionStream("gzip");
   const json = await new Response(new Blob([bytes]).stream().pipeThrough(ds)).text();
   const d = JSON.parse(json);
-  Object.assign(state, { text: d.t, plan: d.p, report: d.r, meta: d.m || {}, sampleId: null, tab: "today", tr: null, quiz: null });
+  // A shared link is never trusted: the plan is checked again against the papers inside the link.
+  const strip = (arr) => (Array.isArray(arr) ? arr : []).map(({ source, checks, ...x }) => x);
+  const raw = { ...d.p };
+  for (const k of ["medications", "followups", "warning_911", "warning_call", "dos", "donts"]) raw[k] = strip(d.p[k]);
+  raw.unclear = strip(d.p.unclear).filter((u) => !u.auto);
+  const v = verifyPlan(d.t, raw);
+  Object.assign(state, { text: d.t, plan: v.plan, report: v.report, meta: { ...(d.m || {}), shared: true }, sampleId: null, tab: "today", tr: null, quiz: null });
   state.docKey = await hash(d.t);
   renderPlan();
   show("plan");

@@ -1,7 +1,7 @@
 {
  "plan": {
-  "summary_plain": "You were in the hospital for an inflamed appendix, which was safely removed. Your main goal at home is to rest, care for your cuts, and take your medicines as needed.",
-  "summary_quote": "Your appendix was inflamed and was removed through 3 small cuts (incisions) in your belly.",
+  "summary_plain": "You had surgery to take out your appendix. Your main goal at home is to rest and heal.",
+  "summary_quote": "Procedure: Laparoscopic appendectomy",
   "medications": [
    {
     "name": "acetaminophen",
@@ -14,15 +14,16 @@
     "change_plain": "",
     "purpose_plain": "pain",
     "purpose_from_papers": true,
-    "quote": "Acetaminophen (Tylenol) 1,000 mg (two 500 mg tablets)\n    Take by mouth every 6 hours as needed for pain.",
+    "quote": "* Acetaminophen (Tylenol) 1,000 mg (two 500 mg tablets)",
     "source": [
      {
       "start": 880,
-      "end": 984,
+      "end": 933,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "name": "ibuprofen",
@@ -35,42 +36,44 @@
     "change_plain": "",
     "purpose_plain": "pain",
     "purpose_from_papers": true,
-    "quote": "Ibuprofen (Advil, Motrin) 600 mg\n    Take by mouth every 6 hours as needed for pain. Take with food.",
+    "quote": "* Ibuprofen (Advil, Motrin) 600 mg",
     "source": [
      {
       "start": 1038,
-      "end": 1137,
+      "end": 1070,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "name": "oxycodone",
     "name_as_written": "Oxycodone",
     "dose": "5 mg tablet",
-    "how_plain": "Take 1 tablet by mouth every 6 hours as needed for severe pain. May cause sleepiness and constipation.",
+    "how_plain": "Take 1 tablet by mouth every 6 hours as needed for SEVERE pain that is not helped by acetaminophen and ibuprofen. May cause sleepiness and constipation.",
     "times_of_day": [],
     "prn": true,
     "status": "new",
     "change_plain": "",
     "purpose_plain": "SEVERE pain that is not helped by acetaminophen and ibuprofen",
     "purpose_from_papers": true,
-    "quote": "Oxycodone 5 mg tablet (8 tablets given, no refills)\n    Take 1 tablet by mouth every 6 hours as needed for SEVERE pain",
+    "quote": "* Oxycodone 5 mg tablet (8 tablets given, no refills)",
     "source": [
      {
       "start": 1220,
-      "end": 1338,
+      "end": 1271,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "name": "docusate sodium",
     "name_as_written": "Docusate sodium",
     "dose": "100 mg capsule",
-    "how_plain": "Take 1 capsule by mouth twice daily while you are taking oxycodone, to prevent constipation.",
+    "how_plain": "Take 1 capsule by mouth twice daily (8:00 AM and 8:00 PM) while you are taking oxycodone, to prevent constipation.",
     "times_of_day": [
      "morning",
      "evening"
@@ -80,15 +83,16 @@
     "change_plain": "",
     "purpose_plain": "prevent constipation",
     "purpose_from_papers": true,
-    "quote": "Docusate sodium 100 mg capsule\n    Take 1 capsule by mouth twice daily (8:00 AM and 8:00 PM) while\n    you are taking oxycodone, to prevent constipation.",
+    "quote": "* Docusate sodium 100 mg capsule",
     "source": [
      {
       "start": 1441,
-      "end": 1593,
+      "end": 1471,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "name": "sertraline",
@@ -101,57 +105,60 @@
     "prn": false,
     "status": "continue",
     "change_plain": "",
-    "purpose_plain": "antidepressant",
+    "purpose_plain": "An antidepressant used to treat depression and anxiety.",
     "purpose_from_papers": false,
-    "quote": "Sertraline 50 mg tablet\n    Take 1 tablet by mouth once daily in the morning.",
+    "quote": "* Sertraline 50 mg tablet",
     "source": [
      {
       "start": 1643,
-      "end": 1719,
+      "end": 1666,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "followups": [
    {
-    "with": "General Surgery post-op check - Dr. Marcus Ellery-Vance",
+    "with": "Dr. Marcus Ellery-Vance",
     "date": "2026-12-17",
     "time": "11:00 AM",
     "phone": "(555) 742-3300",
     "why_plain": "General Surgery post-op check",
-    "quote": "General Surgery post-op check - Dr. Marcus Ellery-Vance\n   Date: Thursday, 12/17/2026 at 11:00 AM\n   Riverbend Surgical Associates, Building B. Phone: (555) 742-3300",
+    "quote": "1. General Surgery post-op check - Dr. Marcus Ellery-Vance\n   Date: Thursday, 12/17/2026 at 11:00 AM\n   Riverbend Surgical Associates, Building B. Phone: (555) 742-3300",
     "source": [
      {
-      "start": 1870,
+      "start": 1867,
       "end": 2035,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
-    "with": "Primary Care - Dr. Nadia Kowalczyk-Reyes",
+    "with": "Dr. Nadia Kowalczyk-Reyes",
     "date": null,
     "time": "",
     "phone": "(555) 742-8150",
-    "why_plain": "Please call to schedule a visit within 2 to 3 weeks.",
-    "quote": "Primary Care - Dr. Nadia Kowalczyk-Reyes\n   Please call to schedule a visit within 2 to 3 weeks.\n   Phone: (555) 742-8150",
+    "why_plain": "Primary Care - Please call to schedule a visit within 2 to 3 weeks.",
+    "quote": "2. Primary Care - Dr. Nadia Kowalczyk-Reyes\n   Please call to schedule a visit within 2 to 3 weeks.\n   Phone: (555) 742-8150",
     "source": [
      {
-      "start": 2040,
+      "start": 2037,
       "end": 2161,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "warning_911": [
    {
     "sign_plain": "Severe belly pain with a hard, swollen belly",
-    "quote": "Severe belly pain with a hard, swollen belly",
+    "quote": "* Severe belly pain with a hard, swollen belly",
     "source": [
      {
       "start": 4224,
@@ -159,11 +166,12 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Trouble breathing or chest pain",
-    "quote": "Trouble breathing or chest pain",
+    "quote": "* Trouble breathing or chest pain",
     "source": [
      {
       "start": 4273,
@@ -171,11 +179,12 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Vomiting blood or material that looks like coffee grounds",
-    "quote": "Vomiting blood or material that looks like coffee grounds",
+    "quote": "* Vomiting blood or material that looks like coffee grounds",
     "source": [
      {
       "start": 4309,
@@ -183,11 +192,12 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Fainting or passing out",
-    "quote": "Fainting or passing out",
+    "quote": "* Fainting or passing out",
     "source": [
      {
       "start": 4371,
@@ -195,11 +205,12 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Bleeding from an incision that soaks through a bandage and does not stop with 10 minutes of firm pressure",
-    "quote": "Bleeding from an incision that soaks through a bandage and does\n    not stop with 10 minutes of firm pressure",
+    "quote": "* Bleeding from an incision that soaks through a bandage and does\n    not stop with 10 minutes of firm pressure",
     "source": [
      {
       "start": 4399,
@@ -207,14 +218,15 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "warning_call": [
    {
     "sign_plain": "Fever of 101.0 F (38.3 C) or higher",
     "phone": "(555) 742-3300",
-    "quote": "Fever of 101.0 F (38.3 C) or higher",
+    "quote": "* Fever of 101.0 F (38.3 C) or higher",
     "source": [
      {
       "start": 3730,
@@ -222,12 +234,13 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Redness, warmth, or swelling around an incision that is spreading",
     "phone": "(555) 742-3300",
-    "quote": "Redness, warmth, or swelling around an incision that is spreading",
+    "quote": "* Redness, warmth, or swelling around an incision that is spreading",
     "source": [
      {
       "start": 3770,
@@ -235,12 +248,13 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Pus or bad-smelling drainage from an incision",
     "phone": "(555) 742-3300",
-    "quote": "Pus or bad-smelling drainage from an incision",
+    "quote": "* Pus or bad-smelling drainage from an incision",
     "source": [
      {
       "start": 3840,
@@ -248,12 +262,13 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Nausea or vomiting that keeps you from drinking fluids",
     "phone": "(555) 742-3300",
-    "quote": "Nausea or vomiting that keeps you from drinking fluids",
+    "quote": "* Nausea or vomiting that keeps you from drinking fluids",
     "source": [
      {
       "start": 3890,
@@ -261,12 +276,13 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "Pain that keeps getting worse or is not helped by your medicines",
     "phone": "(555) 742-3300",
-    "quote": "Pain that keeps getting worse or is not helped by your medicines",
+    "quote": "* Pain that keeps getting worse or is not helped by your medicines",
     "source": [
      {
       "start": 3949,
@@ -274,12 +290,13 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "sign_plain": "No bowel movement for 3 days",
     "phone": "(555) 742-3300",
-    "quote": "No bowel movement for 3 days",
+    "quote": "* No bowel movement for 3 days",
     "source": [
      {
       "start": 4018,
@@ -287,37 +304,40 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    }
   ],
   "dos": [
    {
     "plain": "Walk several times a day.",
-    "quote": "Walk several times a day.",
+    "quote": "* Walk several times a day. Walking helps prevent blood clots and\n    pneumonia.",
     "source": [
      {
       "start": 2938,
-      "end": 2962,
+      "end": 3015,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
-    "plain": "You may shower 24 hours after surgery.",
-    "quote": "You may shower 24 hours after surgery.",
+    "plain": "Start with light, bland foods (soup, toast, rice), then go back to your regular diet as you can tolerate it.",
+    "quote": "* Start with light, bland foods (soup, toast, rice), then go back\n    to your regular diet as you can tolerate it.",
     "source": [
      {
-      "start": 2431,
-      "end": 2468,
+      "start": 3381,
+      "end": 3492,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "plain": "Drink plenty of fluids, at least 8 glasses of water a day.",
-    "quote": "Drink plenty of fluids, at least 8 glasses of water a day.",
+    "quote": "* Drink plenty of fluids, at least 8 glasses of water a day.",
     "source": [
      {
       "start": 3498,
@@ -325,25 +345,40 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
+   },
+   {
+    "plain": "You may shower 24 hours after surgery. Let soapy water run over the incisions, then gently pat them dry.",
+    "quote": "* You may shower 24 hours after surgery. Let soapy water run over\n    the incisions, then gently pat them dry. Do not scrub.",
+    "source": [
+     {
+      "start": 2431,
+      "end": 2552,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
    }
   ],
   "donts": [
    {
-    "plain": "Do not pick at or peel the glue.",
-    "quote": "Do not pick at or peel the glue.",
+    "plain": "Do not pick at or peel the skin glue.",
+    "quote": "* Your 3 incisions are closed with skin glue. Do not pick at or\n    peel the glue. It will flake off on its own in 1 to 2 weeks.",
     "source": [
      {
-      "start": 2344,
-      "end": 2379,
+      "start": 2300,
+      "end": 2425,
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "plain": "Do not take a bath, swim, or use a hot tub for 2 weeks.",
-    "quote": "Do not take a bath, swim, or use a hot tub for 2 weeks.",
+    "quote": "* Do not take a bath, swim, or use a hot tub for 2 weeks.",
     "source": [
      {
       "start": 2558,
@@ -351,11 +386,12 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "plain": "Do not lift anything heavier than 10 pounds for 2 weeks.",
-    "quote": "Do not lift anything heavier than 10 pounds for 2 weeks.",
+    "quote": "* Do not lift anything heavier than 10 pounds for 2 weeks.",
     "source": [
      {
       "start": 3021,
@@ -363,11 +399,12 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
    },
    {
     "plain": "Do not drive while taking oxycodone, or until you can slam on the brakes without pain.",
-    "quote": "Do not drive while taking oxycodone, or until you can slam on\n    the brakes without pain.",
+    "quote": "* Do not drive while taking oxycodone, or until you can slam on\n    the brakes without pain.",
     "source": [
      {
       "start": 3082,
@@ -375,19 +412,34 @@
       "exact": true,
       "score": 1
      }
-    ]
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Do not scrub your incisions.",
+    "quote": "* You may shower 24 hours after surgery. Let soapy water run over\n    the incisions, then gently pat them dry. Do not scrub.",
+    "source": [
+     {
+      "start": 2431,
+      "end": 2552,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
    }
   ],
   "unclear": []
  },
  "report": {
-  "total": 25,
-  "verified": 25,
+  "total": 27,
+  "verified": 27,
   "fuzzy": 0,
+  "flagged": 0,
   "dropped": 0,
   "unverified": []
  },
  "model": "gemini-3.5-flash-lite",
- "ms": 5871,
+ "ms": 5776,
  "cached": false
 }

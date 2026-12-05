@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import { redact } from "../../app/public/redact.js";
 const U = process.argv[2] || "https://homeward-care.pages.dev";
-for (const id of ["01-heart-failure", "02-appendectomy", "03-pediatric-asthma"]) {
+for (const id of ["01-heart-failure", "02-appendectomy", "03-pediatric-asthma", "04-chf-metformin-hold"]) {
   const raw = fs.readFileSync(`app/public/samples/${id}.txt`, "utf8");
   const { text, count } = redact(raw);
   const r = await fetch(`${U}/api/extract`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text }) });

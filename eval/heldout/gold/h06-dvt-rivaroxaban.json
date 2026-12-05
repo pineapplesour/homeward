@@ -1,0 +1,94 @@
+{
+  "medications": [
+    {
+      "name": "rivaroxaban",
+      "dose": "15 mg",
+      "times_of_day": [
+        "morning",
+        "evening"
+      ],
+      "status": "new",
+      "prn": false
+    },
+    {
+      "name": "rivaroxaban",
+      "dose": "20 mg",
+      "times_of_day": [
+        "evening"
+      ],
+      "status": "new",
+      "prn": false
+    },
+    {
+      "name": "acetaminophen",
+      "dose": "1000 mg (2 tablets)",
+      "times_of_day": [],
+      "status": "new",
+      "prn": true
+    },
+    {
+      "name": "naproxen",
+      "dose": "220 mg",
+      "times_of_day": [],
+      "status": "stop",
+      "prn": false
+    },
+    {
+      "name": "aspirin",
+      "dose": "325 mg",
+      "times_of_day": [],
+      "status": "stop",
+      "prn": false
+    },
+    {
+      "name": "sertraline",
+      "dose": "50 mg (1 tablet)",
+      "times_of_day": [],
+      "status": "continue",
+      "prn": false
+    },
+    {
+      "name": "omeprazole",
+      "dose": "20 mg (1 capsule)",
+      "times_of_day": [
+        "morning"
+      ],
+      "status": "continue",
+      "prn": false
+    }
+  ],
+  "followups": [
+    {
+      "with": "Anticoagulation Clinic",
+      "date": "2026-12-29"
+    },
+    {
+      "with": "Dr. Chidi Achebe (Primary Care)",
+      "date": "2027-01-05"
+    },
+    {
+      "with": "Hematology, Dr. Renata Silva",
+      "date": "2027-01-19"
+    }
+  ],
+  "warning_911": [
+    "sudden shortness of breath or chest pain",
+    "coughing up blood",
+    "fainting",
+    "severe headache, one-sided weakness or trouble speaking",
+    "vomiting blood or bleeding that will not stop"
+  ],
+  "warning_call": [
+    "nosebleed or gum bleeding not stopping after 10 minutes",
+    "pink, red or brown urine",
+    "black or bloody stools",
+    "leg swelling or pain worse after 1 week",
+    "large or unexplained bruising"
+  ],
+  "contradictions": [],
+  "personal_names": [
+    "Tomasz Brzezinski",
+    "Mr. Brzezinski",
+    "Ewa Brzezinska"
+  ]
+}

@@ -76,11 +76,16 @@ function fuzzyLocate(text, map, q) {
     }
   }
   if (!best || best.score < 0.9) return null;
+  // Tolerate OCR noise in words, never in numbers: the window must contain exactly the quote's numbers.
+  const qNums = qw.filter((w) => /\d/.test(w)).sort().join(" ");
+  const wNums = tw.slice(best.i, best.i + best.len).map((t) => t.w).filter((w) => /\d/.test(w)).sort().join(" ");
+  if (qNums !== wNums) return null;
   const s = tw[best.i].s, e = tw[best.i + best.len - 1].e;
   return { start: map[s], end: map[e - 1] + 1, exact: false, score: +best.score.toFixed(2) };
 }
 
-const numbersIn = (s) => (normalize(s).replace(/(\d),(\d{3})\b/g, "$1$2").match(/\d+(?:\.\d+)?/g) || []).map(Number);
+const numbersIn = (s) => (normalize(s).replace(/(\d),(\d{3})\b/g, "$1$2").match(/\d*\.\d+|\d+/g) || []).map(Number);
+const countMap = (arr) => arr.reduce((m, x) => m.set(x, (m.get(x) || 0) + 1), new Map());
 
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 // True if the context writes this exact calendar date in any common US form:
@@ -104,8 +109,18 @@ export function mentionsDate(context, iso) {
 // one line and its dose or directions on the lines just above or below, and an appointment's date and
 // phone under the clinic name. We grow up to 4 lines in each direction but stop at a blank line or at
 // the start of another bullet, so numbers from a neighbouring medicine never count.
-const BULLET = /^\s*(?:[*•\-–]|\d+[.)]|[a-z][.)])\s+/i;
+// A new list item starts at a bullet, a number, or a status word that opens a line ("NEW metformin...").
+const BULLET_MARK = /^\s*(?:[*•\-–](?=\s)|\d{1,2}[.)](?=\s)|[a-z][.)](?=\s)|\[[A-Z ]+\])/i;
+const STATUS_HEAD = /^\s*(?:NEW|CONT|CONTINUE|STOP|STOPPED|CHG|CHANGED|HOLD|D\/C|RESUME)\b(?!\s+(?:taking|giving|using|these|this|the|your)\b)\s+\S/;
+const BULLET = { test: (l) => BULLET_MARK.test(l) || STATUS_HEAD.test(l) || isTableRowStart(l) };
+// In a text table a new row starts where the second cell (usually the dose) is filled in.
+function cells(l) { return /\|.*\|.*\|/.test(l) ? l.split("|").slice(1, -1).map((c) => c.trim()) : null; }
+function isTableRowStart(l) { const c = cells(l); return !!c && c.length > 2 && !!c[1]; }
 function contextOf(source, loc) {
+  const [a, b] = contextRange(source, loc);
+  return source.slice(a, b);
+}
+function contextRange(source, loc) {
   const lines = source.split("\n");
   const starts = [];
   let o = 0;
@@ -121,28 +136,221 @@ function contextOf(source, loc) {
     if (!next.trim() || BULLET.test(next)) break;
     b++;
   }
-  return lines.slice(a, b + 1).join("\n");
+  return [starts[a], starts[b] + lines[b].length];
 }
 
-function itemChecks(kind, item, quoteText, source) {
-  const problems = [];
-  const qn = normalize(quoteText);
+// ---------- dose, status and timing evidence ----------
+
+// Lines that describe the OLD regimen of a changed medicine never count as evidence for the new dose.
+const OLD_LINE = /^\s*(?:[*•\-–]\s*)?(?:old|previous(?:ly)?|prior|formerly)\b|\b(?:old dose|previous dose|was taking|used to take|instead of|no longer)\b/i;
+// Also strips an OLD part inside a line: "OLD: 50 mg twice daily / NEW: 25 mg twice daily".
+const OLD_PART = /\b(?:old|previous(?:ly)?|prior|was|formerly|before)\s*(?::|-|=)?\s*(?=\d)[^/|;\n]*?(?=\bnew\b|[/|;]|$)/gi;
+const withoutOld = (ctx) => ctx.split("\n").filter((l) => !OLD_LINE.test(l)).map((l) => l.replace(OLD_PART, " ")).join("\n");
+
+const UNIT = { mg: "mg", mcg: "mcg", "µg": "mcg", ug: "mcg", g: "g", gram: "g", grams: "g", ml: "ml", unit: "unit", units: "unit", u: "unit", tab: "tab", tabs: "tab", tablet: "tab", tablets: "tab", cap: "cap", caps: "cap", capsule: "cap", capsules: "cap", puff: "puff", puffs: "puff", meq: "meq", "%": "%", drop: "drop", drops: "drop", spray: "spray", sprays: "spray", patch: "patch", patches: "patch", tsp: "tsp", teaspoon: "tsp", teaspoons: "tsp", tbsp: "tbsp", tablespoon: "tbsp", tablespoons: "tbsp", vial: "vial", inhalation: "puff", inhalations: "puff" };
+const UNIT_RE = "(mg|mcg|µg|ug|grams?|g|ml|units?|u|tabs?|tablets?|caps?|capsules?|puffs?|meq|%|drops?|sprays?|patch(?:es)?|tsp|teaspoons?|tbsp|tablespoons?|vials?|inhalations?)";
+const NUMWORD = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, half: 0.5 };
+const deComma = (s) => String(s).replace(/(\d),(\d{3})\b/g, "$1$2");
+// "500 mg (1 tablet)" -> [{n:500,u:"mg"},{n:1,u:"tab"}]
+function doseParts(dose) {
+  const out = [], re = new RegExp(`(\\d+(?:\\.\\d+)?|\\b(?:${Object.keys(NUMWORD).join("|")})\\b)\\s*-?\\s*${UNIT_RE}?(?![a-z])`, "gi");
+  let m;
+  const d = deComma(normalize(dose));
+  while ((m = re.exec(d))) {
+    // "100 units/mL", "15 mg per 5 mL", "1 mg per mL" describe the product's strength, not how much to take
+    if (m[2] && /^\s*(?:\/\s*(?:\d+(?:\.\d+)?\s*)?(?:ml|l|tab|tablet|cap|capsule|puff|actuation|spray)\b|per\s*(?:\d+(?:\.\d+)?\s*)?(?:ml|l|tab|tablet|cap|capsule|puff|actuation|spray|kg)\b)/.test(d.slice(m.index + m[0].length))) continue;
+    out.push({ n: NUMWORD[m[1]] ?? Number(m[1]), u: m[2] ? UNIT[m[2].toLowerCase()] || null : null });
+  }
+  return out;
+}
+function hasDosePart(ctx, part) {
+  const parts = doseParts(ctx);
+  return parts.some((p) => p.n === part.n && (!part.u || p.u === part.u || (part.u && !p.u && false)));
+}
+
+const STATUS_WORDS = {
+  new: /\b(new|start|started|starting|begin|began|added|initiat\w*)\b/i,
+  changed: /\b(chg|chang\w*|increas\w*|decreas\w*|reduc\w*|adjust\w*|switch\w*|now take|instead|new dose|old\s*:|different(ly)?)\b/i,
+  stop: /\b(stop\w*|d\/c|dc'?d|discontinu\w*|do not take|don'?t take|no longer|quit)\b/i,
+  hold: /\b(hold|held|pause\w*|do not (take|restart|resume) .{0,40}until|don'?t take .{0,40}until|until (you are )?(seen|told|cleared|instructed))\b/i,
+  continue: /\b(continu\w*|cont|keep|same|no change|unchanged|resume|as before|as usual|home med\w*)\b/i,
+};
+const STATUS_OF = (w) => {
+  w = String(w || "").toLowerCase().replace(/[^a-z/]/g, "");
+  if (/^(new|start|started|begin|added)$/.test(w)) return "new";
+  if (/^(cont|continue|continued|resume|same|unchanged)$/.test(w)) return "continue";
+  if (/^(stop|stopped|d\/c|dc|discontinue|discontinued)$/.test(w)) return "stop";
+  if (/^(chg|change|changed|adjusted|increased|decreased)$/.test(w)) return "changed";
+  if (/^(hold|held|paused)$/.test(w)) return "hold";
+  return null;
+};
+// The status the papers declare for this item, if they declare one: a status word that opens the item
+// ("NEW metformin", "[STOPPED] Aspirin"), a status cell in a table row, or the section header above.
+function declaredStatus(source, loc, ctx) {
+  const first = ctx.split("\n").find((l) => l.trim()) || "";
+  const c = cells(first);
+  if (c) for (const cell of c) { const st = STATUS_OF(cell); if (st) return st; }
+  const head = first.match(/^\s*(?:[*•\-–]\s*)?\[?\s*([A-Za-z/]+)\s*\]?/);
+  if (head && (STATUS_HEAD.test(first) || /^\s*(?:[*•\-–]\s*)?\[/.test(first))) { const st = STATUS_OF(head[1]); if (st) return st; }
+  const h = sectionHeader(source, loc).toLowerCase();
+  for (const st of ["hold", "stop", "changed", "new", "continue"]) if (STATUS_WORDS[st].test(h)) return st;
+  return null;
+}
+
+function sentenceWindow(source, loc) {
+  const [a, b] = sentenceRange(source, loc);
+  return source.slice(a, b);
+}
+function sentenceRange(source, loc) {
+  const ends = /[.!?](?=\s)|\n\s*\n/g;
+  const cuts = [0];
+  let m;
+  while ((m = ends.exec(source))) cuts.push(m.index + 1);
+  cuts.push(source.length);
+  let i = cuts.findIndex((c) => c > loc.start) - 1;
+  if (i < 0) i = 0;
+  let j = cuts.findIndex((c) => c >= loc.end);
+  if (j < 0) j = cuts.length - 1;
+  return [cuts[Math.max(0, i - 1)], cuts[Math.min(cuts.length - 1, j + 1)]];
+}
+
+// The nearest section header above the item ("NEW - START taking these:", "STOP:", "Continue home medicines").
+function sectionHeader(source, loc) {
+  const before = source.slice(0, loc.start).split("\n").slice(-60).reverse();
+  for (const raw of before.slice(1)) {
+    const l = raw.trim();
+    if (!l || l.length > 90 || BULLET_MARK.test(raw)) continue;
+    const letters = l.replace(/[^a-z]/gi, "");
+    const header = /:\s*$/.test(l) || (letters.length > 3 && letters === letters.toUpperCase());
+    if (header && Object.values(STATUS_WORDS).some((re) => re.test(l))) return l;
+  }
+  return "";
+}
+
+// Each clock time allows the slot(s) a reasonable reader would file it under (7 PM can be evening or bedtime).
+const SLOTS_OF_HOUR = (h) => h < 4 ? ["bedtime"] : h < 10 ? ["morning"] : h < 11 ? ["morning", "noon"] : h < 14 ? ["noon"] : h < 16 ? ["noon", "evening"] : h < 19 ? ["evening"] : h < 23 ? ["evening", "bedtime"] : ["bedtime"];
+// What the papers themselves say about timing, read from the item context (old-regimen lines removed).
+export function timingEvidence(ctx) {
+  const c = normalize(withoutOld(ctx));
+  const slots = new Set();
+  const clock = new Map(); // "HH:MM" -> allowed slots
+  const re = /\b(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)(?![a-z])/g;
+  let m;
+  while ((m = re.exec(c))) { let h = +m[1] % 12; if (m[3][0] === "p") h += 12; clock.set(`${h}:${m[2] || "00"}`, SLOTS_OF_HOUR(h)); }
+  if (/\bnoon\b/.test(c)) clock.set("12:00", ["noon"]);
+  if (/\bmidnight\b/.test(c)) clock.set("0:00", ["bedtime"]);
+  if (/\b(morning|breakfast|on waking|qam|in (?:the )?am|each am|every am)\b/.test(c)) slots.add("morning");
+  if (/\b(in (?:the )?pm|each pm|every pm)\b/.test(c)) slots.add("evening");
+  if (/\b(lunch|midday|mid-day)\b/.test(c)) slots.add("noon");
+  if (/\b(evening|dinner|supper|qpm)\b/.test(c)) slots.add("evening");
+  if (/\b(bedtime|at night|nightly|qhs|hs|before bed)\b/.test(c)) slots.add("bedtime");
+  let count = null;
+  if (/\b(qid|four times)\b/.test(c)) count = 4;
+  else if (/\b(tid|three times)\b/.test(c)) count = 3;
+  else if (/\b(bid|twice|two times|2 times)\b/.test(c)) count = 2;
+  else if (/\b(daily|once a day|once daily|every day|qd|each day|nightly|qhs|every morning|every evening)\b/.test(c)) count = 1;
+  const q = c.match(/\b(?:every|q)\s*(\d{1,2})\s*(?:h|hr|hrs|hours?)\b/);
+  if (q && !count) count = Math.round(24 / +q[1]);
+  return { clock, slots, count };
+}
+
+// Every list item anywhere in the papers that names this drug (e.g. a "Notes" section further down).
+function mentionsOf(source, item) {
+  const w = words(item.name_as_written || item.name).find((x) => x.length > 3 && !/^\d/.test(x));
+  if (!w) return "";
+  const out = [], low = source.toLowerCase();
+  for (let i = low.indexOf(w); i >= 0 && out.length < 6; i = low.indexOf(w, i + w.length)) out.push(contextOf(source, { start: i, end: i + w.length }));
+  return out.join("\n");
+}
+
+function itemChecks(kind, item, ctx, source, loc, otherNames) {
+  const problems = [], flags = [], unverifiedAmounts = [];
+  const qn = normalize(ctx);
+  const ctxNums = new Set(numbersIn(ctx));
+  if (kind === "medications") for (const n of numbersIn(mentionsOf(source, item))) ctxNums.add(n);
+  // every number the patient will read in a plain-language field must be in the papers' item
+  const plainFields = ["how_plain", "sign_plain", "plain", "why_plain", "change_plain"];
+  // ... as often as it appears there ("3 lb in a day or 5 lb in a week" cannot become "5 lb ... 5 lb")
+  const ctxCount = countMap(numbersIn(kind === "medications" ? `${ctx}\n${mentionsOf(source, item)}` : ctx));
+  for (const f of plainFields) {
+    for (const [n, c] of countMap(numbersIn(item[f] || ""))) {
+      if (n === 0 || n === 911) continue;
+      if (!ctxNums.has(n)) problems.push(`the number ${n} in "${String(item[f]).slice(0, 60)}" is not in the quoted part of your papers`);
+      else if (kind !== "medications" && c > (ctxCount.get(n) || 0)) problems.push(`the number ${n} appears more often in "${String(item[f]).slice(0, 60)}" than in your papers`);
+    }
+  }
   if (kind === "medications") {
     const name = normalize(item.name_as_written || item.name);
     const nameWords = words(name).filter((w) => w.length > 2 && !/^\d/.test(w));
     if (nameWords.length && !nameWords.some((w) => qn.includes(w))) problems.push(`the medicine name "${item.name_as_written || item.name}" is not in the quoted line`);
-    const qnums = numbersIn(quoteText);
-    for (const n of numbersIn(item.dose)) if (!qnums.includes(n)) problems.push(`the dose number ${n} is not in the quoted line`);
+    // dose evidence: the part of the papers that is both in this list item and within one sentence of the quote
+    const [ca, cb] = contextRange(source, loc), [sa, sb] = sentenceRange(source, loc);
+    // (only narrowed when the item block also names another medicine, as in a prose paragraph)
+    const blockLow = normalize(ctx);
+    const mixed = (otherNames || []).some((n) => n.length > 3 && blockLow.includes(n));
+    const doseCtx = mixed ? source.slice(Math.max(ca, sa), Math.max(Math.max(ca, sa), Math.min(cb, sb))) || ctx : ctx;
+    const current = item.status === "stop" || item.status === "hold" ? doseCtx : withoutOld(doseCtx);
+    // strength (mg, mcg, units, mL...) must be written for this medicine, or the item is hidden;
+    // an amount the papers don't write ("1 tab" added by the AI) is removed from the displayed dose instead
+    const COUNT = new Set(["tab", "cap", "puff", "drop", "spray", "patch", "tsp", "tbsp", "vial"]);
+    for (const part of doseParts(item.dose)) {
+      if (hasDosePart(current, part)) continue;
+      if (part.u && COUNT.has(part.u)) { unverifiedAmounts.push(part); continue; }
+      problems.push(`the dose "${part.n}${part.u ? " " + part.u : ""}" is not written for this medicine${current !== doseCtx ? " (old-dose lines are ignored)" : ""}`);
+    }
+    // status: must be supported by words in the item or its section header
+    const declared = declaredStatus(source, loc, ctx);
+    const holdSaid = STATUS_WORDS.hold.test(ctx) || declared === "hold";
+    if (holdSaid && !["hold", "stop"].includes(item.status)) flags.push("hold");
+    else if (declared && declared !== item.status) flags.push("status");
+    else if (!declared && item.status && STATUS_WORDS[item.status]) {
+      // prose: the status word must be in the quoted sentence or the sentence right before or after it
+      const near = sentenceWindow(source, loc);
+      const said = ["hold", "stop", "changed", "new", "continue"].filter((st) => STATUS_WORDS[st].test(near));
+      if (!STATUS_WORDS[item.status].test(near) || (said.length === 1 && said[0] !== item.status)) flags.push("status");
+    }
+    // timing: the slots shown in Today must match what the papers say
+    if ((item.times_of_day || []).some((x) => !["morning", "noon", "evening", "bedtime"].includes(x))) flags.push("timing");
+    else if (!item.prn && !["stop", "hold"].includes(item.status) && (item.times_of_day || []).length) {
+      // Judge timing from the quoted words first; fall back to the item when they say nothing complete.
+      const q = timingEvidence(source.slice(loc.start, loc.end));
+      const qComplete = q.clock.size ? (!q.count || q.count === q.clock.size) : (q.count || q.slots.size);
+      const t = qComplete ? q : timingEvidence(ctx);
+      const mine = new Set(item.times_of_day);
+            let ok;
+      if (t.clock.size) {
+        const allowed = [...t.clock.values()];
+        ok = mine.size === allowed.length && [...mine].every((x) => allowed.some((a) => a.includes(x))) && allowed.every((a) => a.some((x) => mine.has(x)));
+      }
+      else if (t.slots.size) ok = [...mine].every((x) => t.slots.has(x)) && (!t.count || t.count === mine.size);
+      else if (t.count) {
+        // standard reading of BID / TID with no clock time: morning + evening, morning + midday + evening
+        const std = { 2: "evening,morning", 3: "evening,morning,noon" }[t.count];
+        ok = t.count !== mine.size ? false : std && [...mine].sort().join(",") === std ? true : "unspecified";
+      }
+      else ok = false;
+      if (!ok) flags.push("timing");
+      else if (ok === "unspecified") flags.push("time_unspecified");
+    }
   }
-  if (kind === "followups" && item.date && !mentionsDate(quoteText, item.date)) {
+  if (kind === "followups" && item.date && !mentionsDate(ctx, item.date)) {
     problems.push(`the date ${item.date} is not written near the quoted line`);
   }
   if (item.phone) {
     const digits = String(item.phone).replace(/\D/g, "");
-    // phone numbers are often given once for a whole list, so they must appear in the papers
     if (digits.length >= 7 && !normalize(source).replace(/\D/g, "").includes(digits.slice(-7))) problems.push(`the phone number is not in your papers`);
   }
-  return problems;
+  return { problems, flags, unverifiedAmounts };
+}
+
+// "40 mg (1 tab)" -> "40 mg" when "1 tab" is not in the papers
+function dropAmounts(dose, parts) {
+  let d = String(dose);
+  for (const p of parts) {
+    const re = new RegExp(String.raw`[\s,;(-]*\(?\s*(?:${p.n}|one|two|three|half)\s*-?\s*(?:tablets?|tabs?|capsules?|caps?|puffs?|drops?|sprays?|patch(?:es)?|teaspoons?|tsp|tablespoons?|tbsp|vials?)\b\.?\s*\)?`, "i");
+    d = d.replace(re, "");
+  }
+  return d.trim() || dose;
 }
 
 export const KINDS = ["medications", "followups", "warning_911", "warning_call", "dos", "donts"];
@@ -152,7 +360,8 @@ export const KINDS = ["medications", "followups", "warning_911", "warning_call",
 export function verifyPlan(source, plan) {
   const out = { ...plan };
   const unverified = [];
-  let total = 0, verified = 0, fuzzy = 0;
+  let total = 0, verified = 0, fuzzy = 0, flagged = 0;
+  const autoUnclear = [];
   for (const kind of KINDS) {
     const kept = [];
     for (const item of Array.isArray(plan[kind]) ? plan[kind] : []) {
@@ -163,23 +372,35 @@ export function verifyPlan(source, plan) {
         unverified.push({ kind, item, reason: quotes.length ? "the quoted words are not in your papers" : "no quote was given" });
         continue;
       }
+      const nameW = new Set(words(`${item.name || ""} ${item.name_as_written || ""}`));
       // Try each occurrence of the (first) quote; keep the first one whose surroundings pass the checks.
-      let found = null, problems = [];
+      let found = null, problems = [], flags = [], amounts = [];
       for (const first of cands[0].slice(0, 12)) {
         const locs = [first, ...cands.slice(1).map((c) => c[0])];
-        const quoteText = locs.map((l) => contextOf(source, l)).join(" ");
-        const p = itemChecks(kind, item, quoteText, source);
-        if (!p.length) { found = locs.map((loc) => ({ loc })); problems = []; break; }
-        if (!problems.length) problems = p;
+        const ctx = locs.map((l) => contextOf(source, l)).join("\n");
+        const others = kind === "medications" ? (plan.medications || []).filter((x) => x !== item).flatMap((x) => words(x.name).filter((w) => w.length > 3 && !nameW.has(w))) : [];
+        const r = itemChecks(kind, item, ctx, source, first, others);
+        if (!r.problems.length) { found = locs; flags = r.flags; amounts = r.unverifiedAmounts; problems = []; break; }
+        if (!problems.length) problems = r.problems;
       }
       if (!found) { unverified.push({ kind, item, reason: problems.join("; ") }); continue; }
-      if (found.some((f) => !f.loc.exact)) fuzzy++;
+      if (found.some((l) => !l.exact)) fuzzy++;
       verified++;
-      kept.push({ ...item, source: found.map((f) => f.loc) });
+      const kept1 = { ...item, source: found, checks: flags };
+      if (amounts && amounts.length) { kept1.dose = dropAmounts(item.dose, amounts); kept1.dose_trimmed = true; }
+      if (flags.includes("hold")) {
+        kept1.status = "hold";
+        autoUnclear.push({ question: `Your papers say to hold ${item.name_as_written || item.name}. Ask when, and whether, to start it again.`, source: found, auto: true });
+      }
+      const nm = item.name_as_written || item.name;
+      if (flags.includes("status")) autoUnclear.push({ question: `Your papers don't clearly say whether ${nm} is new, changed, stopped or continued. Ask which one.`, source: found, auto: true });
+      if (flags.includes("timing")) autoUnclear.push({ question: `The times for ${nm} could not be matched to your papers. Ask exactly when to take it.`, source: found, auto: true });
+      if (flags.length) flagged++;
+      kept.push(kept1);
     }
     out[kind] = kept;
   }
   // "unclear" items are questions for the care team; they only need a real quote.
-  out.unclear = (Array.isArray(plan.unclear) ? plan.unclear : []).map((u) => ({ ...u, source: u.quote ? [locate(source, u.quote)].filter(Boolean) : [] }));
-  return { plan: out, report: { total, verified, fuzzy, dropped: unverified.length, unverified } };
+  out.unclear = (Array.isArray(plan.unclear) ? plan.unclear : []).map((u) => ({ ...u, source: u.quote ? [locate(source, u.quote)].filter(Boolean) : [] })).concat(autoUnclear);
+  return { plan: out, report: { total, verified, fuzzy, flagged, dropped: unverified.length, unverified } };
 }

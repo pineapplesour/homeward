@@ -1,0 +1,588 @@
+{
+ "plan": {
+  "summary_plain": "You were in the hospital for a left hip fracture and surgery. Your main goal at home is to heal safely and manage your pain.",
+  "summary_quote": "PROCEDURE: Left hip hemiarthroplasty 12/19/2026 (Dr. Luis Castellanos)",
+  "medications": [
+   {
+    "name": "acetaminophen",
+    "name_as_written": "Acetaminophen",
+    "dose": "500 mg, 2 tablets (1000 mg)",
+    "how_plain": "Take 2 tablets by mouth q8h scheduled at 6 AM, 2 PM and 10 PM. Do not take other Tylenol products.",
+    "times_of_day": [
+     "morning",
+     "afternoon",
+     "evening"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "pain relief",
+    "purpose_from_papers": false,
+    "quote": "Acetaminophen 500 mg tablets - NEW - take 2 tablets (1000 mg) by mouth",
+    "source": [
+     {
+      "start": 851,
+      "end": 921,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": [
+     "timing"
+    ]
+   },
+   {
+    "name": "oxycodone",
+    "name_as_written": "Oxycodone",
+    "dose": "5 mg, 1 tablet (5 mg)",
+    "how_plain": "Take 1 tablet by mouth every 4 hours as needed for severe pain. Do not drive.",
+    "times_of_day": [],
+    "prn": true,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "severe pain not controlled by acetaminophen",
+    "purpose_from_papers": true,
+    "quote": "Oxycodone 5 mg tablet - NEW - take 1 tablet (5 mg) by mouth every 4 hours",
+    "source": [
+     {
+      "start": 1003,
+      "end": 1076,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "senna",
+    "name_as_written": "Senna",
+    "dose": "8.6 mg, 2 tablets (17.2 mg)",
+    "how_plain": "Take 2 tablets by mouth QHS while taking oxycodone.",
+    "times_of_day": [
+     "bedtime"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "prevent constipation",
+    "purpose_from_papers": false,
+    "quote": "Senna 8.6 mg tablets - NEW - take 2 tablets (17.2 mg) by mouth QHS while",
+    "source": [
+     {
+      "start": 1220,
+      "end": 1292,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "polyethylene glycol 3350",
+    "name_as_written": "Polyethylene glycol 3350 (MiraLAX)",
+    "dose": "17 grams (1 capful)",
+    "how_plain": "Take 17 grams (1 capful) in 8 oz of water once daily as needed if no bowel movement in 2 days.",
+    "times_of_day": [],
+    "prn": true,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "prevent or treat constipation",
+    "purpose_from_papers": false,
+    "quote": "Polyethylene glycol 3350 (MiraLAX) - NEW - 17 grams (1 capful) in 8 oz of",
+    "source": [
+     {
+      "start": 1317,
+      "end": 1390,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "enoxaparin",
+    "name_as_written": "Enoxaparin",
+    "dose": "40 mg/0.4 mL, 40 mg",
+    "how_plain": "Inject 40 mg under the skin once daily at 9 AM for blood clot prevention.",
+    "times_of_day": [
+     "morning"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "blood clot prevention",
+    "purpose_from_papers": true,
+    "quote": "Enoxaparin 40 mg/0.4 mL syringe - NEW - inject 40 mg under the skin once",
+    "source": [
+     {
+      "start": 1456,
+      "end": 1528,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "cholecalciferol",
+    "name_as_written": "Cholecalciferol (vitamin D3)",
+    "dose": "2000 units, 1 tablet",
+    "how_plain": "Take 1 tablet by mouth daily.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "vitamin supplement",
+    "purpose_from_papers": false,
+    "quote": "Cholecalciferol (vitamin D3) 2000 units - NEW - 1 tablet by mouth daily.",
+    "source": [
+     {
+      "start": 1623,
+      "end": 1694,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "lisinopril",
+    "name_as_written": "Lisinopril",
+    "dose": "10 mg, 1 tablet",
+    "how_plain": "Take 1 tablet by mouth daily.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "blood pressure",
+    "purpose_from_papers": false,
+    "quote": "Lisinopril 10 mg - CONTINUE - 1 tablet by mouth daily.",
+    "source": [
+     {
+      "start": 1699,
+      "end": 1752,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "levothyroxine",
+    "name_as_written": "Levothyroxine",
+    "dose": "50 mcg, 1 tablet",
+    "how_plain": "Take 1 tablet by mouth every morning before breakfast.",
+    "times_of_day": [
+     "morning"
+    ],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "thyroid hormone",
+    "purpose_from_papers": false,
+    "quote": "Levothyroxine 50 mcg - CONTINUE - 1 tablet by mouth every morning before",
+    "source": [
+     {
+      "start": 1757,
+      "end": 1829,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "amlodipine",
+    "name_as_written": "Amlodipine",
+    "dose": "5 mg",
+    "how_plain": "Do not take until the home health nurse checks your blood pressure.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "hold",
+    "change_plain": "",
+    "purpose_plain": "blood pressure",
+    "purpose_from_papers": false,
+    "quote": "Amlodipine 5 mg - HOLD. Do not take until the home health nurse checks",
+    "source": [
+     {
+      "start": 1847,
+      "end": 1917,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "zolpidem",
+    "name_as_written": "Zolpidem",
+    "dose": "5 mg",
+    "how_plain": "Stop taking this medicine.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "stop",
+    "change_plain": "",
+    "purpose_plain": "sleep aid",
+    "purpose_from_papers": false,
+    "quote": "Zolpidem 5 mg - STOP. Sleeping pills greatly raise the risk of another",
+    "source": [
+     {
+      "start": 1998,
+      "end": 2068,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "name": "meloxicam",
+    "name_as_written": "Meloxicam",
+    "dose": "7.5 mg",
+    "how_plain": "Stop taking this medicine.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "stop",
+    "change_plain": "",
+    "purpose_plain": "anti-inflammatory",
+    "purpose_from_papers": false,
+    "quote": "Meloxicam 7.5 mg - STOP. Do not take with enoxaparin.",
+    "source": [
+     {
+      "start": 2082,
+      "end": 2134,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "followups": [
+   {
+    "with": "Dr. Luis Castellanos, Orthopedics",
+    "date": "2027-01-06",
+    "time": "1:40 PM",
+    "phone": "",
+    "why_plain": "staple removal and x-ray",
+    "quote": "Dr. Luis Castellanos, Orthopedics - Jan 6 at 1:40 PM - staple removal",
+    "source": [
+     {
+      "start": 2654,
+      "end": 2723,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "with": "Primary care, Dr. Hannah Bergstrom",
+    "date": "2026-12-30",
+    "time": "11:00 AM",
+    "phone": "",
+    "why_plain": "blood pressure check, decide about amlodipine, bone density / osteoporosis medicine",
+    "quote": "Primary care, Dr. Hannah Bergstrom - 12/30 at 11:00 AM - blood pressure",
+    "source": [
+     {
+      "start": 2778,
+      "end": 2849,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "with": "Home health (Green Mountain Home Care)",
+    "date": "2026-12-24",
+    "time": "",
+    "phone": "",
+    "why_plain": "first visit",
+    "quote": "Home health (Green Mountain Home Care) first visit 12/24 - they will",
+    "source": [
+     {
+      "start": 2926,
+      "end": 2994,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "warning_911": [
+   {
+    "sign_plain": "Chest pain or sudden shortness of breath",
+    "quote": "1. Chest pain or sudden shortness of breath",
+    "source": [
+     {
+      "start": 3334,
+      "end": 3377,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Another fall with a head strike, or she cannot get up",
+    "quote": "2. Another fall with a head strike, or she cannot get up",
+    "source": [
+     {
+      "start": 3378,
+      "end": 3434,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "The left leg suddenly looks shorter or turned out with severe pain (possible dislocation)",
+    "quote": "3. The left leg suddenly looks shorter or turned out with severe pain",
+    "source": [
+     {
+      "start": 3435,
+      "end": 3504,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Very hard to wake up or breathing is slow/shallow after oxycodone",
+    "quote": "4. Very hard to wake up or breathing is slow/shallow after oxycodone",
+    "source": [
+     {
+      "start": 3531,
+      "end": 3599,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "warning_call": [
+   {
+    "sign_plain": "Temperature over 101.5 F",
+    "phone": "802-555-0150",
+    "quote": "1. Temperature over 101.5 F",
+    "source": [
+     {
+      "start": 3074,
+      "end": 3101,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Redness, warmth, or drainage from the incision",
+    "phone": "802-555-0150",
+    "quote": "2. Redness, warmth, or drainage from the incision",
+    "source": [
+     {
+      "start": 3102,
+      "end": 3151,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Pain not controlled with the medicines above",
+    "phone": "802-555-0150",
+    "quote": "3. Pain not controlled with the medicines above",
+    "source": [
+     {
+      "start": 3152,
+      "end": 3199,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "No bowel movement in 3 days",
+    "phone": "802-555-0150",
+    "quote": "4. No bowel movement in 3 days",
+    "source": [
+     {
+      "start": 3200,
+      "end": 3230,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "Calf pain or new swelling in either leg",
+    "phone": "802-555-0150",
+    "quote": "5. Calf pain or new swelling in either leg",
+    "source": [
+     {
+      "start": 3231,
+      "end": 3273,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "sign_plain": "New confusion or more sleepiness than usual",
+    "phone": "802-555-0150",
+    "quote": "6. New confusion or more sleepiness than usual",
+    "source": [
+     {
+      "start": 3274,
+      "end": 3320,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "dos": [
+   {
+    "plain": "Weight bearing as tolerated on the left leg with the walker at all times.",
+    "quote": "1. Weight bearing as tolerated on the left leg with the walker AT ALL TIMES.",
+    "source": [
+     {
+      "start": 421,
+      "end": 496,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Use the raised toilet seat and shower chair.",
+    "quote": "3. Use the raised toilet seat and shower chair.",
+    "source": [
+     {
+      "start": 627,
+      "end": 673,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Keep the dressing clean and dry.",
+    "quote": "1. Keep the dressing clean and dry. Home health RN will change it on 12/26.",
+    "source": [
+     {
+      "start": 2431,
+      "end": 2505,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "You may shower after 12/26 with the waterproof dressing on. Pat dry.",
+    "quote": "2. You may shower after 12/26 with the waterproof dressing on. Pat dry.",
+    "source": [
+     {
+      "start": 2507,
+      "end": 2577,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Drink 6-8 glasses of fluid a day and eat fruit, prunes, and vegetables.",
+    "quote": "4. Drink 6-8 glasses of fluid a day and eat fruit, prunes, and vegetables.",
+    "source": [
+     {
+      "start": 2341,
+      "end": 2414,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "donts": [
+   {
+    "plain": "Do not bend the hip past 90 degrees, do not cross the legs, do not turn the left foot inward.",
+    "quote": "2. Hip precautions for 6 weeks: do not bend the hip past 90 degrees, do not",
+    "source": [
+     {
+      "start": 498,
+      "end": 573,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "No tub baths.",
+    "quote": "3. Use the raised toilet seat and shower chair. No tub baths.",
+    "source": [
+     {
+      "start": 627,
+      "end": 687,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   },
+   {
+    "plain": "Mrs. Hargrove should not be left alone for the first week.",
+    "quote": "4. Mrs. Hargrove should not be left alone for the first week. Her daughter,",
+    "source": [
+     {
+      "start": 689,
+      "end": 764,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "checks": []
+   }
+  ],
+  "unclear": [
+   {
+    "question": "The times for Acetaminophen could not be matched to your papers. Ask exactly when to take it.",
+    "source": [
+     {
+      "start": 851,
+      "end": 921,
+      "exact": true,
+      "score": 1
+     }
+    ],
+    "auto": true
+   }
+  ]
+ },
+ "report": {
+  "total": 32,
+  "verified": 32,
+  "fuzzy": 0,
+  "flagged": 1,
+  "dropped": 0,
+  "unverified": []
+ },
+ "model": "gemini-3.5-flash-lite",
+ "ms": 7318,
+ "cached": false
+}
