@@ -39,6 +39,11 @@ for (const id of notes) {
       else if (st === gt) acc.timeRight = (acc.timeRight || 0) + 1;
       else { acc.timeWrong = (acc.timeWrong || 0) + 1; row.wrongTime = (row.wrongTime || []).concat(`${g.name}: shown ${st} vs ${gt}`); }
       if (gt && !shown.length) row.notPlaced = (row.notPlaced || []).concat(g.name);
+      // the denominator used in the README: medicines whose papers give a time of day (gold times not empty)
+      if (gt) {
+        acc.tg = (acc.tg || 0) + 1;
+        if (!shown.length) acc.tgOff = (acc.tgOff || 0) + 1; else if (st === gt) acc.tgRight = (acc.tgRight || 0) + 1; else acc.tgWrong = (acc.tgWrong || 0) + 1;
+      }
     }
     const gn = nums(g.dose);
     if (gn.length) { acc.doseN++; if (gn.every((n) => nums(m.dose).includes(n))) { acc.dose++; row.dose++; } else row.badDose = (row.badDose || []).concat(`${g.name}:${m.dose} vs ${g.dose}`); }
@@ -126,7 +131,8 @@ const pct = (a, b) => (b ? Math.round((1000 * a) / b) / 10 : null);
 const out = {
   notes: notes.length,
   medications: { gold: acc.gold, recall: pct(acc.found, acc.gold), precision: pct(acc.predMatched, acc.pred), status_accuracy: pct(acc.status, acc.found), dose_accuracy: pct(acc.dose, acc.doseN) },
-  today_schedule: acc.timeN ? { medicines: acc.timeN, shown_at_the_gold_time: acc.timeRight || 0, shown_at_a_wrong_time: acc.timeWrong || 0, not_placed_on_schedule: acc.timeNotPlaced || 0 } : undefined,
+  today_schedule: acc.timeN ? { medicines: acc.timeN, shown_at_the_gold_time: acc.timeRight || 0, shown_at_a_wrong_time: acc.timeWrong || 0, not_placed_on_schedule: acc.timeNotPlaced || 0,
+    with_a_time_in_the_papers: { medicines: acc.tg || 0, shown_at_the_gold_time: acc.tgRight || 0, shown_at_a_wrong_time: acc.tgWrong || 0, kept_off_with_check_the_time: acc.tgOff || 0 } } : undefined,
   followups: { gold: acc.fuGold, recall: pct(acc.fuFound, acc.fuGold), date_recall: pct(acc.fuDate, acc.fuDateN) },
   warnings: { gold_911: acc.w911g, pred_911: acc.w911p, gold_call: acc.wcallg, pred_call: acc.wcallp },
   unclear_questions: acc.unclear,

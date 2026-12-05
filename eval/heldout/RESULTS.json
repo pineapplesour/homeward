@@ -11,7 +11,13 @@
   "medicines": 60,
   "shown_at_the_gold_time": 21,
   "shown_at_a_wrong_time": 1,
-  "not_placed_on_schedule": 38
+  "not_placed_on_schedule": 38,
+  "with_a_time_in_the_papers": {
+   "medicines": 27,
+   "shown_at_the_gold_time": 21,
+   "shown_at_a_wrong_time": 1,
+   "kept_off_with_check_the_time": 5
+  }
  },
  "followups": {
   "gold": 19,

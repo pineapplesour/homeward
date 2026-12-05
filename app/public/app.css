@@ -202,6 +202,12 @@ mark.flash{animation:flash 1.2s ease 2}
   .topnav select{max-width:110px}
   .ghost{white-space:nowrap;padding:8px 10px}
   .brand span{display:none}
+  .kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 6px}
+  .kpi{padding:8px 6px;text-align:center}
+  .kpi b{font-size:20px}
+  .kpi span{font-size:11px;line-height:1.25;display:block}
+  .tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:28px}
+  .tabs.end{-webkit-mask-image:none;mask-image:none}
 }
 @media print{
   body{background:#fff}

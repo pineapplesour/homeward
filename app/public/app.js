@@ -277,11 +277,13 @@ function docHTML(text) {
   return esc(text).replace(/\[hidden\]/g, '<span class="redacted">[hidden]</span>');
 }
 
+$("#tabs").addEventListener("scroll", (e) => e.currentTarget.classList.toggle("end", e.currentTarget.scrollLeft + e.currentTarget.clientWidth >= e.currentTarget.scrollWidth - 4));
 $("#tabs").addEventListener("click", (e) => {
   const b = e.target.closest("[data-tab]");
   if (!b) return;
   state.tab = b.dataset.tab;
   $$("#tabs button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+  const tb = $("#tabs"); tb.scrollTo({ left: Math.max(0, b.offsetLeft - tb.clientWidth / 2 + b.offsetWidth / 2), behavior: "smooth" });
   renderTab();
 });
 
@@ -388,15 +390,15 @@ function tabVisits() {
   if (!f.length) return `<div class="empty">No follow-up appointments were found. Ask your nurse who you should see next and when.</div>`;
   return `<div class="group">${f.map((x) => `<div class="row"><span class="ico">🗓️</span><div class="body">
     <div class="t">${esc(T(`followups.${x.i}.with`, x.with))}</div>
-    <div class="s">${x.date ? esc(fmtDate(x.date)) : "Date not set yet"}${x.time ? ` · ${esc(x.time)}` : ""}</div>
+    <div class="s">${x.date ? esc(fmtDate(x.date, checks(x).includes("date_year"))) : "Date not set yet"}${checks(x).includes("date_year") ? '<span class="badge warn">year not in papers</span>' : ""}${x.time ? ` · ${esc(x.time)}` : ""}</div>
     ${x.why_plain ? `<div class="s">${esc(T(`followups.${x.i}.why_plain`, x.why_plain))}</div>` : ""}
     ${x.phone ? `<div class="s"><a href="tel:${esc(x.phone.replace(/[^\d+]/g, ""))}">${esc(x.phone)}</a></div>` : ""}
     <div class="q">${srcBtn(x)}</div></div></div>`).join("")}</div>`;
 }
-function fmtDate(d) {
+function fmtDate(d, noYear) {
   const m = String(d).match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!m) return d;
-  return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+  return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(undefined, noYear ? { month: "short", day: "numeric" } : { weekday: "short", month: "short", day: "numeric", year: "numeric" });
 }
 
 function tabDoDont() {
@@ -577,7 +579,7 @@ $("#btn-ics").addEventListener("click", () => {
     }
   }
   for (const f of p.followups) {
-    if (!f.date) continue;
+    if (!f.date || checks(f).includes("date_year")) continue;
     const d = f.date.replace(/-/g, "");
     const tm = String(f.time || "").match(/(\d{1,2}):(\d{2})\s*([ap]\.?m\.?)?/i);
     let start = `DTSTART;VALUE=DATE:${d}`;
@@ -606,7 +608,7 @@ $("#btn-print").addEventListener("click", () => {
   <h2>Medicines</h2><table><tr><th>Medicine</th><th>How</th><th>Morning</th><th>Midday</th><th>Evening</th><th>Bedtime</th></tr>
   ${meds.map((m) => `<tr><td><b>${esc(cap(m.name))} ${esc(m.dose)}${trimBadge(m)}</b>${m.status !== "continue" ? ` (${STATUS[m.status]})` : ""}</td><td>${esc(T(`medications.${m.i}.how_plain`, m.how_plain))}</td><td>${tick(m, "morning")}</td><td>${tick(m, "noon")}</td><td>${tick(m, "evening")}</td><td>${tick(m, "bedtime")}</td></tr>`).join("")}</table>
   ${stop.length ? `<p><b>DO NOT take now:</b> ${stop.map((m) => `${esc(cap(m.name))} (${m.status === "hold" ? "on hold" : "stopped"})`).join(", ")}</p>` : ""}
-  <h2>Appointments</h2><ul>${p.followups.map((f, i) => `<li>${esc(T(`followups.${i}.with`, f.with))}: ${f.date ? esc(fmtDate(f.date)) : "date to be set"} ${esc(f.time || "")} ${esc(f.phone || "")}</li>`).join("")}</ul>
+  <h2>Appointments</h2><ul>${p.followups.map((f, i) => `<li>${esc(T(`followups.${i}.with`, f.with))}: ${f.date ? esc(fmtDate(f.date, checks(f).includes("date_year"))) : "date to be set"} ${esc(f.time || "")} ${esc(f.phone || "")}</li>`).join("")}</ul>
   <h2>Do / Don't</h2><ul>${p.dos.map((d, i) => `<li>${esc(T(`dos.${i}.plain`, d.plain))}</li>`).join("")}${p.donts.map((d, i) => `<li>Don't: ${esc(T(`donts.${i}.plain`, d.plain))}</li>`).join("")}</ul>
   <p style="font-size:11px">Made with Homeward from your discharge papers. Every item was matched to the papers' exact words. Your care team's instructions come first.</p>`;
   window.print();

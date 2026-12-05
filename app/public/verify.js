@@ -90,6 +90,12 @@ const countMap = (arr) => arr.reduce((m, x) => m.set(x, (m.get(x) || 0) + 1), ne
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 // True if the context writes this exact calendar date in any common US form:
 // 12/17, 12/17/2026, 12-17-26, 2026-12-17, Dec 17, December 17th, 17 December.
+// The year is in the papers, or the papers are from late last year and this is an early-year date (Dec discharge, Jan visit).
+const yearOk = (source, iso) => yearWritten(source, iso.slice(0, 4)) || (+iso.slice(5, 7) <= 4 && yearWritten(source, String(+iso.slice(0, 4) - 1)));
+export function yearWritten(source, year) {
+  const c = normalize(source);
+  return new RegExp(`(^|[^\\d])${year}([^\\d]|$)`).test(c) || new RegExp(`\\b\\d{1,2}[/.-]\\d{1,2}[/.-]${year.slice(2)}\\b`).test(c);
+}
 export function mentionsDate(context, iso) {
   const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!m) return true;
@@ -116,6 +122,11 @@ const BULLET = { test: (l) => BULLET_MARK.test(l) || STATUS_HEAD.test(l) || isTa
 // In a text table a new row starts where the second cell (usually the dose) is filled in.
 function cells(l) { return /\|.*\|.*\|/.test(l) ? l.split("|").slice(1, -1).map((c) => c.trim()) : null; }
 function isTableRowStart(l) { const c = cells(l); return !!c && c.length > 2 && !!c[1]; }
+// A heading line ("NEW:", "STOP - do not take these anymore:", "HOLD:") ends a list item in both directions.
+const HEADING = (l) => {
+  const t = l.trim(), letters = t.replace(/[^A-Za-z]/g, "");
+  return t.length < 70 && !/\d/.test(t) && /:$/.test(t) && (t.split(/\s+/).length <= 4 || letters.replace(/[^A-Z]/g, "").length > letters.length * 0.6);
+};
 function contextOf(source, loc) {
   const [a, b] = contextRange(source, loc);
   return source.slice(a, b);
@@ -128,12 +139,12 @@ function contextRange(source, loc) {
   const lineAt = (pos) => { let i = 0; while (i + 1 < starts.length && starts[i + 1] <= pos) i++; return i; };
   let a = lineAt(loc.start), b = lineAt(Math.max(loc.start, loc.end - 1));
   for (let n = 0; n < 4 && a > 0 && !BULLET.test(lines[a]); n++) {
-    if (!lines[a - 1].trim()) break;
+    if (!lines[a - 1].trim() || HEADING(lines[a - 1])) break;
     a--;
   }
   for (let n = 0; n < 4 && b + 1 < lines.length; n++) {
     const next = lines[b + 1];
-    if (!next.trim() || BULLET.test(next)) break;
+    if (!next.trim() || BULLET.test(next) || HEADING(next)) break;
     b++;
   }
   return [starts[a], starts[b] + lines[b].length];
@@ -193,6 +204,7 @@ function declaredStatus(source, loc, ctx) {
   const head = first.match(/^\s*(?:[*•\-–]\s*)?\[?\s*([A-Za-z/]+)\s*\]?/);
   if (head && (STATUS_HEAD.test(first) || /^\s*(?:[*•\-–]\s*)?\[/.test(first))) { const st = STATUS_OF(head[1]); if (st) return st; }
   const h = sectionHeader(source, loc).toLowerCase();
+  if (/\b(no change|no changes|unchanged|not changed)\b/.test(h) && STATUS_WORDS.continue.test(h)) return "continue";
   for (const st of ["hold", "stop", "changed", "new", "continue"]) if (STATUS_WORDS[st].test(h)) return st;
   return null;
 }
@@ -336,6 +348,8 @@ function itemChecks(kind, item, ctx, source, loc, otherNames) {
   if (kind === "followups" && item.date && !mentionsDate(ctx, item.date)) {
     problems.push(`the date ${item.date} is not written near the quoted line`);
   }
+  // a date with no year in the papers: the AI had to guess the year, so it is shown without a year and kept out of the calendar
+  if (kind === "followups" && /^\d{4}-/.test(item.date || "") && !yearOk(source, item.date)) flags.push("date_year");
   if (item.phone) {
     const digits = String(item.phone).replace(/\D/g, "");
     if (digits.length >= 7 && !normalize(source).replace(/\D/g, "").includes(digits.slice(-7))) problems.push(`the phone number is not in your papers`);
@@ -395,6 +409,7 @@ export function verifyPlan(source, plan) {
       const nm = item.name_as_written || item.name;
       if (flags.includes("status")) autoUnclear.push({ question: `Your papers don't clearly say whether ${nm} is new, changed, stopped or continued. Ask which one.`, source: found, auto: true });
       if (flags.includes("timing")) autoUnclear.push({ question: `The times for ${nm} could not be matched to your papers. Ask exactly when to take it.`, source: found, auto: true });
+      if (flags.includes("date_year")) autoUnclear.push({ question: `Your papers don't give the year for the ${item.with || "follow-up"} appointment. Ask for the full date.`, source: found, auto: true });
       if (flags.length) flagged++;
       kept.push(kept1);
     }

@@ -42,14 +42,14 @@ The verifier (`app/public/verify.js`, shared by the browser, the API and the eva
 1. the quote really occurs in the papers (after normalizing spaces, quotes and dashes; a 90% word-overlap fallback tolerates OCR noise, but never a different number),
 2. the drug name is in the item, and the **dose strength with its unit** (mg, mcg, units, mL...) is written for this drug. Lines and parts that describe the old regimen (`OLD: 20 mg daily`) are ignored, product strengths (`100 units/mL`, `15 mg per 5 mL`) are not accepted as doses, and in a prose paragraph only the quoted sentence and its neighbours count,
 3. every number in the plain-language wording the patient reads (`how_plain`, `sign_plain`...) is in the item, and for warning signs, as many times as in the papers, so "3 lb in a day or 5 lb in a week" cannot become "5 lb ... 5 lb",
-4. appointment dates are written there in some form (12/17, Dec 17, 2026-12-17...), and phone numbers exist in the papers.
+4. appointment dates are written there in some form (12/17, Dec 17, 2026-12-17...), and phone numbers exist in the papers. If the papers never give the **year** (and are not from late the year before, as with a December discharge and a January visit), the AI had to guess it: the date is shown without a year, kept out of the calendar file, and turned into an "Ask for the full date" question.
 
 **Soft checks** (fail = shown with a warning, not placed on the Today schedule, and turned into an "Ask before you leave" question):
 5. **status**: the status the papers declare for the item (`NEW metformin`, `[STOPPED] Aspirin`, a status column in a table, or the section header such as `CHANGED - Take these differently`) must match the AI's status; in prose, the status word must be in the quoted sentence or next to it. If the papers say **hold** ("do not take until seen by your doctor"), the medicine is shown as *on hold*, whatever the AI said,
 6. **times of day**: the AI's morning / midday / evening / bedtime must match the clock times (8 AM, 9 PM, noon, midnight) or the words (breakfast, QHS, BID, TID...) in the item. A medicine whose papers say "once daily" but no time is listed under "Your papers don't say what time" instead of being given a guessed time,
 7. an **amount** the papers don't write (the AI adding "1 tablet" when the papers say "take 40 mg" of 20 mg tablets) is removed from the displayed dose and marked.
 
-If the same sentence appears several times (e.g. "1 tab PO daily" under three drugs), the occurrence whose surroundings pass is used, so the highlight lands on the right drug. The **Ask** answers follow the same rule: an answer that claims to come from the papers must carry a quote that is found in the papers, or it is downgraded to "I could not find this in your papers, so I won't guess." **Translations** keep a sentence only if it contains exactly the same numbers as the English one; otherwise that line stays in English. A **shared link** is re-verified on the receiving device.
+A list item ends at a blank line, the next bullet, or a heading line such as `HOLD:` or `STOP - do not take these anymore:`, so a neighbouring drug's status or dose never counts. If the same sentence appears several times (e.g. "1 tab PO daily" under three drugs), the occurrence whose surroundings pass is used, so the highlight lands on the right drug. The **Ask** answers follow the same rule: an answer that claims to come from the papers must carry a quote that is found in the papers (the checker confirms the quote, not that the answer's wording matches it), or it is downgraded to "I could not find this in your papers, so I won't guess." **Translations** keep a sentence only if it contains exactly the same numbers as the English one; otherwise that line stays in English. A **shared link** is re-verified on the receiving device.
 
 ## AI used
 
@@ -77,7 +77,7 @@ Reproduce: `node eval/tools/collect.mjs [url] [notesDir] [outDir]` then `node ev
 | Status (new, changed, stop, continue, hold) matches gold | 100% | 91.7% (mismatches are flagged "status unclear" on screen) |
 | Dose matches gold (all gold numbers present) | 100% | 89.5% (misses: amount such as "1 capsule" not given) |
 | Appointments found / dates right | 30 of 32 / 100% | 19 of 19 / 100% |
-| Medicines with a time in the papers that Today shows at the gold time | - | 21 of 27 (1 shown at evening instead of bedtime for 9 PM, 5 kept off the schedule as "check the time") |
+| Medicines with a time in the papers that Today shows at the gold time (`today_schedule.with_a_time_in_the_papers`) | - | 21 of 27 (1 shown at evening instead of bedtime for 9 PM, 5 kept off the schedule as "check the time") |
 | Items that passed the verifier (none wrongly hidden that we found) | 300 of 300 | 195 of 195 |
 
 **Stress test of the verifier** (both sets, 19 papers): realistic errors injected into the model's own correct items. "Caught" means the error never reaches the patient as a fact: the item is hidden, or kept off the schedule with a warning.
@@ -124,6 +124,8 @@ npx wrangler pages dev public        # http://localhost:8788
 Deploy: create a KV namespace, put its id in `app/wrangler.toml`, then
 `npx wrangler pages secret put GEMINI_KEYS --project-name <name>` and `npx wrangler pages deploy public --project-name <name>`.
 
+Unit tests of the verifier (18 cases: old-dose lines, hold, "0.25 mg" vs a numbered list, product strengths, repeated sentences, thresholds, dates and years, phones), from the repo root: `node --test test/verify.test.mjs`.
+
 Evaluation (no dependencies), from the repo root: `node eval/tools/collect.mjs [url]`, `node eval/tools/score.mjs` (add `eval/heldout/notes eval/heldout/gold eval/heldout/out eval/heldout/RESULTS.json` for the held-out set). Browser end-to-end test with screenshots: `cd e2e && npm i && node e2e.mjs [url]`.
 
 ## Layout
@@ -132,6 +134,7 @@ Evaluation (no dependencies), from the repo root: `node eval/tools/collect.mjs [
 app/public/      index.html, app.js (UI), verify.js (verifier), redact.js, samples/
 app/functions/   _lib.js (model chain, cache, rate limit), _prompts.js, api/{extract,grade,ask,translate,health}.js
 eval/            notes/, gold/, out/ (model outputs), tools/, RESULTS.json
+test/            unit tests of the verifier (node:test)
 e2e/             Playwright end-to-end test
 ```
 
