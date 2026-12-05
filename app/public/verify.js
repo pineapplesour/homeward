@@ -160,7 +160,7 @@ function contextRange(source, loc) {
 // Lines that describe the OLD regimen of a changed medicine never count as evidence for the new dose.
 const OLD_LINE = /^\s*(?:[*•\-–]\s*)?(?:old|previous(?:ly)?|prior|formerly)\b|\b(?:old dose|previous dose|was taking|used to take|instead of|no longer)\b/i;
 // Also strips an OLD part inside a line: "OLD: 50 mg twice daily / NEW: 25 mg twice daily".
-const OLD_PART = /\b(?:old|previous(?:ly)?|prior|was|formerly|before)\s*(?::|-|=)?\s*(?=\d)[^/|;\n]*?(?=\bnew\b|[/|;]|$)/gi;
+const OLD_PART = /\b(?:old|previous(?:ly)?|prior|was|formerly|before)\s*(?::|-|=)?\s*(?=\d)[^/|;\n]*?(?=\b(?:new|now|then|(?:reduc|increas|chang|decreas|lower|rais)\w*\s+to)\b|[/|;]|,(?!\d)|$)/gi;
 const withoutOld = (ctx) => ctx.split("\n").filter((l) => !OLD_LINE.test(l)).map((l) => l.replace(OLD_PART, " ")).join("\n");
 
 const UNIT = { mg: "mg", mcg: "mcg", "µg": "mcg", ug: "mcg", g: "g", gram: "g", grams: "g", ml: "ml", unit: "unit", units: "unit", u: "unit", tab: "tab", tabs: "tab", tablet: "tab", tablets: "tab", cap: "cap", caps: "cap", capsule: "cap", capsules: "cap", puff: "puff", puffs: "puff", meq: "meq", "%": "%", drop: "drop", drops: "drop", spray: "spray", sprays: "spray", patch: "patch", patches: "patch", tsp: "tsp", teaspoon: "tsp", teaspoons: "tsp", tbsp: "tbsp", tablespoon: "tbsp", tablespoons: "tbsp", vial: "vial", inhalation: "puff", inhalations: "puff" };

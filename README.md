@@ -128,7 +128,7 @@ npx wrangler pages dev public        # http://localhost:8788
 Deploy: create a KV namespace, put its id in `app/wrangler.toml`, then
 `npx wrangler pages secret put GEMINI_KEYS --project-name <name>` and `npx wrangler pages deploy public --project-name <name>`.
 
-Unit tests of the verifier (25 cases, including `CHANGED: drug` lines with no blank lines between them: old-dose lines, hold and conditional hold, "0.25 mg" vs a numbered list, product strengths, repeated sentences, thresholds, dates and years, phones, shorthand), from the repo root: `node --test test/verify.test.mjs`.
+Unit tests of the verifier (26 cases, including `CHANGED: drug` lines with no blank lines between them: old-dose lines, hold and conditional hold, "0.25 mg" vs a numbered list, product strengths, repeated sentences, thresholds, dates and years, phones, shorthand), from the repo root: `node --test test/verify.test.mjs`.
 
 Evaluation (no dependencies), from the repo root: `node eval/tools/collect.mjs [url]`, `node eval/tools/score.mjs` (add `eval/heldout/notes eval/heldout/gold eval/heldout/out eval/heldout/RESULTS.json` for the held-out set). Browser end-to-end test with screenshots: `cd e2e && npm i && npx playwright install chromium && node e2e.mjs [url]` (or set `CHROMIUM_PATH` to an existing Chromium).
 

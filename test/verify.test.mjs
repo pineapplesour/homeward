@@ -191,3 +191,18 @@ test("an inhaler strength per puff ('90 mcg/puff') counts as the dose", () => {
   const r = run(src, [med({ name: "albuterol", name_as_written: "Albuterol HFA inhaler", dose: "90 mcg, 2 puffs", status: "continue", prn: true, times_of_day: [], quote: "Albuterol HFA inhaler 90 mcg/puff - 2 puffs every 4 hours if short of breath" })]);
   assert.equal(r.report.verified, 1);
 });
+
+test("an old dose followed by 'reduce to' or 'now' keeps the new dose", () => {
+  const m = (name, dose, quote) => med({ name, name_as_written: name, dose, status: "changed", times_of_day: ["morning"], quote });
+  const src1 = "MEDICATION CHANGES\nGlipizide - previously 10 mg BID, reduce to 5 mg BID.";
+  const r1 = run(src1, [m("Glipizide", "5 mg", "Glipizide - previously 10 mg BID, reduce to 5 mg BID.")]);
+  assert.ok(!r1.plan.medications[0]?.checks.includes("dose"), JSON.stringify(r1.plan.medications[0]?.checks));
+  assert.equal(r1.plan.medications.length, 1);
+  const src2 = "MEDICATION CHANGES\nMetformin: was 1000 mg twice daily, now take 500 mg twice daily.";
+  const r2 = run(src2, [m("Metformin", "500 mg", "Metformin: was 1000 mg twice daily, now take 500 mg twice daily.")]);
+  assert.equal(r2.plan.medications.length, 1);
+  assert.ok(!r2.plan.medications[0].checks.includes("dose"));
+  // the old dose is still rejected
+  const r3 = run(src2, [m("Metformin", "1000 mg", "Metformin: was 1000 mg twice daily, now take 500 mg twice daily.")]);
+  assert.ok(!(r3.plan.medications[0] && r3.plan.medications[0].dose === "1000 mg" && r3.plan.medications[0].checks.length === 0));
+});

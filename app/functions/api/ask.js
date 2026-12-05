@@ -34,7 +34,7 @@ export async function onRequestPost({ request, env }) {
       if (bad.length) { numbersChecked = false; answer = "Here is what your papers say about this (the AI's wording had a number that is not in these lines, so it is not shown):"; }
       // a flat "yes" or "no" needs a line that itself allows or forbids something; otherwise only the lines are shown
       const lines = located.map((l) => text.slice(l.start, l.end)).join(" ");
-      if (numbersChecked && /^\s*(yes|no)\b/i.test(answer) && !/\b(no|not|don'?t|never|avoid|only|may|can|okay|ok|allowed|until|unless|do not|should)\b/i.test(lines)) {
+      if (numbersChecked && /^\s*(yes|no)\b/i.test(answer) && !/\b(no|not|don'?t|never|avoid|only|may|can|okay|ok|allowed|until|unless|do not|should|stop|stopped|hold|resume|limit)\b/i.test(lines)) {
         answer = "Your papers have this line, but they don't clearly answer yes or no. Ask your care team:";
       }
     }
