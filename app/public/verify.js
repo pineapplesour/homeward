@@ -118,7 +118,8 @@ export function mentionsDate(context, iso) {
 // the start of another bullet, so numbers from a neighbouring medicine never count.
 // A new list item starts at a bullet, a number, or a status word that opens a line ("NEW metformin...").
 const BULLET_MARK = /^\s*(?:[*•\-–](?=\s)|\d{1,2}[.)](?=\s)|[a-z][.)](?=\s)|\[[A-Z ]+\])/i;
-const STATUS_HEAD = /^\s*(?:NEW|CONT|CONTINUE|STOP|STOPPED|CHG|CHANGED|HOLD|D\/C|RESUME)\b(?!\s+(?:taking|giving|using|these|this|the|your)\b)\s+\S/;
+// "NEW metformin", "CHANGED: Lisinopril - ...", "HOLD - Ibuprofen": a status word that opens a line starts a new list item
+const STATUS_HEAD = /^\s*(?:NEW|CONT|CONTINUE|STOP|STOPPED|CHG|CHANGED|HOLD|HELD|D\/C|RESUME)\b\s*(?:[:\-–]\s*|\s)(?!\s*(?:taking|giving|using|these|this|the|your)\b)(?!\s*\d)\s*\S/;
 const BULLET = { test: (l) => BULLET_MARK.test(l) || STATUS_HEAD.test(l) || isTableRowStart(l) };
 // In a text table a new row starts where the second cell (usually the dose) is filled in.
 function cells(l) { return /\|.*\|.*\|/.test(l) ? l.split("|").slice(1, -1).map((c) => c.trim()) : null; }
@@ -139,13 +140,16 @@ function contextRange(source, loc) {
   for (const l of lines) { starts.push(o); o += l.length + 1; }
   const lineAt = (pos) => { let i = 0; while (i + 1 < starts.length && starts[i + 1] <= pos) i++; return i; };
   let a = lineAt(loc.start), b = lineAt(Math.max(loc.start, loc.end - 1));
-  for (let n = 0; n < 4 && a > 0 && !BULLET.test(lines[a]); n++) {
+  // "OLD: 2 puffs" followed by "NEW: Give 4 puffs" is one item, not two
+  const pair = (prev, line) => /^\s*(?:old|previous|prior|was)\b/i.test(prev) && /^\s*new\b/i.test(line);
+  const starts_ = (i) => BULLET.test(lines[i]) && !(i > 0 && pair(lines[i - 1], lines[i]));
+  for (let n = 0; n < 4 && a > 0 && !starts_(a); n++) {
     if (!lines[a - 1].trim() || HEADING(lines[a - 1])) break;
     a--;
   }
   for (let n = 0; n < 4 && b + 1 < lines.length; n++) {
     const next = lines[b + 1];
-    if (!next.trim() || BULLET.test(next) || HEADING(next)) break;
+    if (!next.trim() || starts_(b + 1) || HEADING(next)) break;
     b++;
   }
   return [starts[a], starts[b] + lines[b].length];
@@ -281,7 +285,7 @@ function mentionsOf(source, item) {
 
 function itemChecks(kind, item, ctx, source, loc, otherNames) {
   const problems = [], flags = [], unverifiedAmounts = [];
-  let declaredOut = null;
+  let declaredOut = null, holdOut = false;
   const qn = normalize(ctx);
   const ctxNums = new Set(numbersIn(ctx));
   if (kind === "medications") for (const n of numbersIn(mentionsOf(source, item))) ctxNums.add(n);
@@ -320,7 +324,9 @@ function itemChecks(kind, item, ctx, source, loc, otherNames) {
     if (declared) declaredOut = declared;
     // a status the papers declare (table column, status word, section header) wins over a "hold" in the text;
     // conditional holds ("hold dose if heart rate under 55") never mean "on hold"
-    const holdSaid = declared ? declared === "hold" : STATUS_WORDS.hold.test(String(ctx).replace(CONDITIONAL_HOLD, " "));
+    const holdText = STATUS_WORDS.hold.test(String(ctx).replace(CONDITIONAL_HOLD, " "));
+    holdOut = holdText;
+    const holdSaid = declared ? declared === "hold" : holdText;
     if (holdSaid && !["hold", "stop"].includes(item.status)) flags.push("hold");
     else if (declared && declared !== item.status) flags.push("status");
     else if (!declared && item.status && STATUS_WORDS[item.status]) {
@@ -362,7 +368,7 @@ function itemChecks(kind, item, ctx, source, loc, otherNames) {
     const digits = String(item.phone).replace(/\D/g, "");
     if (digits.length >= 7 && !normalize(source).replace(/\D/g, "").includes(digits.slice(-7))) problems.push(`the phone number is not in your papers`);
   }
-  return { problems, flags, unverifiedAmounts, declared: declaredOut };
+  return { problems, flags, unverifiedAmounts, declared: declaredOut, holdInItem: holdOut };
 }
 
 // "40 mg (1 tab)" -> "40 mg" when "1 tab" is not in the papers
@@ -412,13 +418,13 @@ export function verifyPlan(source, plan) {
       }
       const nameW = new Set(words(`${item.name || ""} ${item.name_as_written || ""}`));
       // Try each occurrence of the (first) quote; keep the first one whose surroundings pass the checks.
-      let found = null, problems = [], flags = [], amounts = [], declared = null;
+      let found = null, problems = [], flags = [], amounts = [], declared = null, holdInItem = false;
       for (const first of cands[0].slice(0, 12)) {
         const locs = [first, ...cands.slice(1).map((c) => c[0])];
         const ctx = locs.map((l) => contextOf(source, l)).join("\n");
         const others = kind === "medications" ? (plan.medications || []).filter((x) => x !== item).flatMap((x) => words(x.name).filter((w) => w.length > 3 && !nameW.has(w))) : [];
         const r = itemChecks(kind, item, ctx, source, first, others);
-        if (!r.problems.length) { found = locs; flags = r.flags; amounts = r.unverifiedAmounts; declared = r.declared; problems = []; break; }
+        if (!r.problems.length) { found = locs; flags = r.flags; amounts = r.unverifiedAmounts; declared = r.declared; holdInItem = r.holdInItem; problems = []; break; }
         if (!problems.length) problems = r.problems;
       }
       if (!found) { unverified.push({ kind, item, reason: problems.join("; ") }); continue; }
@@ -430,7 +436,8 @@ export function verifyPlan(source, plan) {
       if (amounts && amounts.length) { kept1.dose = dropAmounts(item.dose, amounts); kept1.dose_trimmed = true; }
       // the AI said "hold" but the papers state another status for this item (e.g. "CHANGED" with "hold dose if heart rate under 55"):
       // taking a medicine off the plan is the dangerous direction, so the papers' own status is used
-      if (kind === "medications" && item.status === "hold" && declared && declared !== "hold") {
+      // (only when the item itself has no hold wording, so a real hold is never taken back onto the schedule)
+      if (kind === "medications" && item.status === "hold" && declared && declared !== "hold" && !holdInItem) {
         kept1.status = declared;
         flags = flags.filter((f) => f !== "status");
         kept1.checks = flags.concat("status_from_papers");

@@ -104,7 +104,7 @@ The misses are listed in `eval/RESULTS.json` → `stress_misses`. Typical ones: 
 
 **Redaction** (browser, before sending): 33 of 33 personal names in the held-out papers hidden after the redactor was rewritten using those papers (so not an unseen score; first run 18 of 33), including names inside sentences ("Mr. Okafor should weigh himself", "so Lucia can rest"); doctors' names are kept on purpose. First version: 18 of 33 (see FIRST_RUN.md).
 
-Honest limits: the injected errors come from my own scripts, so the catch rates show what the checker can detect, not real-world error rates; all papers are synthetic, English, and written for this project; the dev set was used to build the checker; warning signs are compared by count, not meaning; no real patients or nurses have used it yet. The verifier proves an item is **in the papers**; it cannot prove the papers are right, or that a plain-language sentence kept every nuance, which is why the original line is always one tap away.
+Honest limits: the verifier is rule-based and was tuned on these 19 papers, so a layout it has not seen can still make it mark a medicine wrongly (an outside review found `CHANGED: drug` lines without blank lines between them; fixed, with a test). The injected errors come from my own scripts, so the catch rates show what the checker can detect, not real-world error rates; all papers are synthetic, English, and written for this project; the dev set was used to build the checker; warning signs are compared by count, not meaning; no real patients or nurses have used it yet. The verifier proves an item is **in the papers**; it cannot prove the papers are right, or that a plain-language sentence kept every nuance, which is why the original line is always one tap away.
 
 ## Responsible use
 
@@ -120,14 +120,14 @@ Honest limits: the injected errors come from my own scripts, so the catch rates 
 ```bash
 git clone https://github.com/pineapplesour/homeward && cd homeward/app
 npm i -g wrangler
-echo 'GEMINI_KEYS="your-gemini-key[,another-key]"' > .dev.vars   # free key: https://aistudio.google.com/
+echo 'GEMINI_KEYS="your-gemini-key"' > .dev.vars   # free key: https://aistudio.google.com/ (one key is enough; a comma-separated list is tried in turn when one is busy)
 npx wrangler pages dev public        # http://localhost:8788
 ```
 
 Deploy: create a KV namespace, put its id in `app/wrangler.toml`, then
 `npx wrangler pages secret put GEMINI_KEYS --project-name <name>` and `npx wrangler pages deploy public --project-name <name>`.
 
-Unit tests of the verifier (22 cases: old-dose lines, hold and conditional hold, "0.25 mg" vs a numbered list, product strengths, repeated sentences, thresholds, dates and years, phones, shorthand), from the repo root: `node --test test/verify.test.mjs`.
+Unit tests of the verifier (24 cases, including `CHANGED: drug` lines with no blank lines between them: old-dose lines, hold and conditional hold, "0.25 mg" vs a numbered list, product strengths, repeated sentences, thresholds, dates and years, phones, shorthand), from the repo root: `node --test test/verify.test.mjs`.
 
 Evaluation (no dependencies), from the repo root: `node eval/tools/collect.mjs [url]`, `node eval/tools/score.mjs` (add `eval/heldout/notes eval/heldout/gold eval/heldout/out eval/heldout/RESULTS.json` for the held-out set). Browser end-to-end test with screenshots: `cd e2e && npm i && node e2e.mjs [url]`.
 

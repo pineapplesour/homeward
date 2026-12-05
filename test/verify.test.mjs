@@ -162,3 +162,26 @@ test("the AI's 'hold' is corrected to the status the papers state", () => {
   assert.ok(m.checks.includes("status_from_papers"));
   assert.ok(!r.plan.unclear.some((u) => /hold metoprolol/i.test(u.question)));
 });
+
+test("'CHANGED: drug' lines with no blank lines between them are separate items", () => {
+  const src = "MEDICATION CHANGES\nCHANGED: Lisinopril - OLD: 20 mg daily. NEW: 10 mg by mouth daily in the morning.\nHOLD: Ibuprofen 400 mg - do not take until you see your doctor.\nNEW: Amlodipine 5 mg by mouth daily in the morning.\nCONTINUE: Atorvastatin 40 mg by mouth at bedtime.";
+  const m = (name, dose, status, times, quote) => med({ name, name_as_written: name, dose, status, times_of_day: times, quote });
+  const meds = [
+    m("Lisinopril", "10 mg", "changed", ["morning"], "CHANGED: Lisinopril - OLD: 20 mg daily. NEW: 10 mg by mouth daily in the morning."),
+    m("Ibuprofen", "400 mg", "hold", [], "HOLD: Ibuprofen 400 mg - do not take until you see your doctor."),
+    m("Amlodipine", "5 mg", "new", ["morning"], "NEW: Amlodipine 5 mg by mouth daily in the morning."),
+    m("Atorvastatin", "40 mg", "continue", ["bedtime"], "CONTINUE: Atorvastatin 40 mg by mouth at bedtime."),
+  ];
+  const r = run(src, meds);
+  assert.deepEqual(r.plan.medications.map((x) => x.status), ["changed", "hold", "new", "continue"]);
+  for (const x of r.plan.medications) assert.ok(!x.checks.includes("status") && !x.checks.includes("hold") && !x.checks.includes("status_from_papers"), x.name + " " + x.checks);
+  // the AI calling a held drug "continue" is still corrected to hold
+  const wrong = run(src, [m("Ibuprofen", "400 mg", "continue", ["morning"], "HOLD: Ibuprofen 400 mg - do not take until you see your doctor.")]);
+  assert.equal(wrong.plan.medications[0].status, "hold");
+});
+
+test("an 'OLD: ...' line followed by 'NEW: Give ...' stays one item with its drug name", () => {
+  const src = "CHANGED - Give this differently than before:\n  * Albuterol inhaler 90 mcg (blue rescue inhaler)\n    OLD: 2 puffs as needed\n    NEW: Give 4 puffs with the spacer every 4 hours while awake";
+  const r = run(src, [med({ name: "albuterol", name_as_written: "Albuterol inhaler", dose: "90 mcg, 4 puffs", status: "changed", times_of_day: [], prn: false, quote: "NEW: Give 4 puffs with the spacer every 4 hours while awake" })]);
+  assert.equal(r.report.verified, 1);
+});
