@@ -1,0 +1,420 @@
+{
+ "plan": {
+  "summary_plain": "You were in the hospital for a COPD flare-up. Your main goal at home is to follow your medication plan and slowly increase your walking.",
+  "summary_quote": "DX: COPD exacerbation (acute), likely viral trigger.",
+  "medications": [
+   {
+    "name": "prednisone",
+    "name_as_written": "prednisone 10 mg tabs",
+    "dose": "40 mg, 30 mg, 20 mg, 10 mg (taper)",
+    "how_plain": "Take all tabs for the day at once in the morning with breakfast.",
+    "times_of_day": [
+     "morning"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "A steroid medication used to reduce inflammation.",
+    "purpose_from_papers": false,
+    "quote": "NEW  prednisone 10 mg tabs -- TAPER, take ALL tabs for the day at",
+    "source": [
+     {
+      "start": 403,
+      "end": 468,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "azithromycin",
+    "name_as_written": "azithromycin",
+    "dose": "250 mg",
+    "how_plain": "Take daily for 3 more days, then you are done.",
+    "times_of_day": [
+     "morning"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "An antibiotic medication used to treat bacterial infections.",
+    "purpose_from_papers": false,
+    "quote": "NEW  azithromycin 250 mg PO daily x 3 more days (12/6, 12/7, 12/8)",
+    "source": [
+     {
+      "start": 837,
+      "end": 903,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "budesonide/formoterol",
+    "name_as_written": "budesonide/formoterol (Symbicort)",
+    "dose": "160/4.5 mcg - 2 puffs",
+    "how_plain": "Take twice a day and rinse your mouth after.",
+    "times_of_day": [
+     "morning",
+     "evening"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "An inhaler used to help with breathing.",
+    "purpose_from_papers": false,
+    "quote": "NEW  budesonide/formoterol (Symbicort) 160/4.5 mcg - 2 puffs BID",
+    "source": [
+     {
+      "start": 920,
+      "end": 984,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "pantoprazole",
+    "name_as_written": "pantoprazole",
+    "dose": "40 mg",
+    "how_plain": "Take daily before breakfast while you are on prednisone. Stop after 12/18.",
+    "times_of_day": [
+     "morning"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "Reduces stomach acid while taking steroids.",
+    "purpose_from_papers": false,
+    "quote": "NEW  pantoprazole 40 mg PO daily before breakfast while on",
+    "source": [
+     {
+      "start": 1020,
+      "end": 1078,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "tiotropium",
+    "name_as_written": "tiotropium (Spiriva Respimat)",
+    "dose": "2.5 mcg - 2 puffs",
+    "how_plain": "Take once daily.",
+    "times_of_day": [
+     "morning"
+    ],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "An inhaler used to help keep airways open.",
+    "purpose_from_papers": false,
+    "quote": "CONT tiotropium (Spiriva Respimat) 2.5 mcg - 2 puffs once daily.",
+    "source": [
+     {
+      "start": 1115,
+      "end": 1178,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "albuterol",
+    "name_as_written": "albuterol HFA",
+    "dose": "90 mcg - 2 puffs",
+    "how_plain": "Take every 4 to 6 hours as needed for shortness of breath or wheezing.",
+    "times_of_day": [],
+    "prn": true,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "A rescue inhaler used for sudden shortness of breath or wheezing.",
+    "purpose_from_papers": false,
+    "quote": "CONT albuterol HFA 90 mcg - 2 puffs q4-6h PRN SOB/wheeze.",
+    "source": [
+     {
+      "start": 1180,
+      "end": 1236,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "fluticasone/salmeterol",
+    "name_as_written": "fluticasone/salmeterol (Advair)",
+    "dose": "250/50 1 puff",
+    "how_plain": "Stop taking this medicine. It was replaced by Symbicort. Do not use both.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "stop",
+    "change_plain": "Replaced by Symbicort.",
+    "purpose_plain": "An inhaler that was replaced by your new prescription.",
+    "purpose_from_papers": true,
+    "quote": "STOP fluticasone/salmeterol (Advair) 250/50 1 puff BID -- REPLACED",
+    "source": [
+     {
+      "start": 1238,
+      "end": 1304,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "followups": [
+   {
+    "with": "PCP Dr. Haverford",
+    "date": "2026-12-09",
+    "time": "11:30 AM",
+    "phone": "555-310-6612",
+    "why_plain": "Blood glucose and blood pressure check while on steroids.",
+    "quote": "- PCP Dr. Haverford ...... Wed 12/09/2026 11:30 AM  ph 555-310-6612",
+    "source": [
+     {
+      "start": 1358,
+      "end": 1425,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "with": "Pulmonology Dr. Ezra Quint",
+    "date": "2026-12-14",
+    "time": "2:00 PM",
+    "phone": "555-310-4471",
+    "why_plain": "Follow-up at Northgate Lung Clinic, Ste 210.",
+    "quote": "- Pulmonology Dr. Ezra Quint ... Mon 12/14/2026 2:00 PM",
+    "source": [
+     {
+      "start": 1462,
+      "end": 1517,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "with": "Pulm rehab intake",
+    "date": "2027-01-05",
+    "time": "9:00 AM",
+    "phone": "555-310-4480",
+    "why_plain": "Pulmonary rehab intake appointment.",
+    "quote": "- Pulm rehab intake ...... Tue 01/05/2027 9:00 AM  ph 555-310-4480",
+    "source": [
+     {
+      "start": 1569,
+      "end": 1635,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "warning_911": [
+   {
+    "sign_plain": "Severe shortness of breath, cannot speak full sentences",
+    "quote": "- severe SOB, can't speak full sentences",
+    "source": [
+     {
+      "start": 2289,
+      "end": 2329,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Lips or fingertips blue or gray",
+    "quote": "- lips/fingertips blue or gray",
+    "source": [
+     {
+      "start": 2330,
+      "end": 2360,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Confusion or very drowsy",
+    "quote": "- confusion or very drowsy",
+    "source": [
+     {
+      "start": 2361,
+      "end": 2387,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Chest pain",
+    "quote": "- chest pain",
+    "source": [
+     {
+      "start": 2388,
+      "end": 2400,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Albuterol not helping at all",
+    "quote": "- albuterol not helping at all",
+    "source": [
+     {
+      "start": 2401,
+      "end": 2431,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "warning_call": [
+   {
+    "sign_plain": "Needing albuterol more than every 4 hours",
+    "phone": "",
+    "quote": "- needing albuterol more than q4h",
+    "source": [
+     {
+      "start": 2072,
+      "end": 2105,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "More shortness of breath than usual with normal activities",
+    "phone": "",
+    "quote": "- more SOB than usual w/ normal activities",
+    "source": [
+     {
+      "start": 2106,
+      "end": 2148,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Mucus turns green, yellow, or brown, or increases a lot",
+    "phone": "",
+    "quote": "- mucus turns green/yellow/brown or increases a lot",
+    "source": [
+     {
+      "start": 2149,
+      "end": 2200,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Fever greater than 100.4 F",
+    "phone": "",
+    "quote": "- fever > 100.4 F",
+    "source": [
+     {
+      "start": 2201,
+      "end": 2218,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Ankle swelling, or blood glucose greater than 250 if you check it",
+    "phone": "",
+    "quote": "- ankle swelling, or BG > 250 if you check it",
+    "source": [
+     {
+      "start": 2219,
+      "end": 2264,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "dos": [
+   {
+    "plain": "Walk daily and increase slowly. Use pursed-lip breathing with exertion.",
+    "quote": "- walk daily, increase slowly; use pursed-lip breathing w/ exertion",
+    "source": [
+     {
+      "start": 1659,
+      "end": 1726,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Pace yourself and rest between tasks like showering and stairs.",
+    "quote": "- pace yourself, rest between tasks (showering, stairs)",
+    "source": [
+     {
+      "start": 1727,
+      "end": 1782,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Limit sweets and salt while on prednisone.",
+    "quote": "- regular diet; steroids can raise blood sugar + appetite, limit",
+    "source": [
+     {
+      "start": 1824,
+      "end": 1888,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Drink fluids to keep mucus thin unless told otherwise.",
+    "quote": "- drink fluids to keep mucus thin unless told otherwise",
+    "source": [
+     {
+      "start": 1923,
+      "end": 1978,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "donts": [
+   {
+    "plain": "Do not smoke, and avoid smoke and strong fumes.",
+    "quote": "- NO smoking, avoid smoke + strong fumes",
+    "source": [
+     {
+      "start": 1783,
+      "end": 1823,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "unclear": []
+ },
+ "report": {
+  "total": 25,
+  "verified": 25,
+  "fuzzy": 0,
+  "dropped": 0,
+  "unverified": []
+ },
+ "model": "gemini-3.5-flash-lite",
+ "ms": 7251,
+ "cached": false
+}

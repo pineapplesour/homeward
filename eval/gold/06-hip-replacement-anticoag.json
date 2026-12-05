@@ -1,0 +1,32 @@
+{
+  "medications": [
+    {"name": "enoxaparin", "dose": "40 mg", "frequency": "once daily, last dose 12/16/2026 then stop", "times": ["20:00"], "status": "new", "prn": false},
+    {"name": "aspirin", "dose": "81 mg", "frequency": "twice daily, start 12/17/2026 for 4 weeks through 01/13/2027", "times": ["08:00", "20:00"], "status": "new", "prn": false},
+    {"name": "acetaminophen", "dose": "1000 mg", "frequency": "every 8 hours", "times": ["06:00", "14:00", "22:00"], "status": "new", "prn": false},
+    {"name": "oxycodone", "dose": "5 mg", "frequency": "every 4 hours as needed", "times": [], "status": "new", "prn": true},
+    {"name": "senna", "dose": "17.2 mg", "frequency": "once daily at bedtime", "times": [], "status": "new", "prn": false},
+    {"name": "amlodipine", "dose": "5 mg", "frequency": "once daily", "times": ["08:00"], "status": "continue", "prn": false},
+    {"name": "levothyroxine", "dose": "50 mcg", "frequency": "once daily", "times": ["06:00"], "status": "continue", "prn": false},
+    {"name": "meloxicam", "dose": "15 mg", "frequency": "once daily", "times": [], "status": "stop", "prn": false}
+  ],
+  "followups": [
+    {"with": "home health physical therapy", "date": "2026-12-06"},
+    {"with": "orthopedic surgery", "date": "2026-12-17"},
+    {"with": "primary care", "date": "2027-01-06"}
+  ],
+  "warning_911": [
+    "sudden shortness of breath or chest pain",
+    "coughing up blood",
+    "hip pops and cannot move or stand on leg, or leg looks shorter or turned",
+    "black or bloody stools or vomiting blood",
+    "fainting"
+  ],
+  "warning_call": [
+    "temperature over 101 F",
+    "increasing redness, warmth, or drainage from incision",
+    "new calf pain or swelling in either leg",
+    "unusual bruising, nosebleeds, or bleeding gums",
+    "pain not controlled by medicines"
+  ],
+  "activity_diet_count": 8
+}

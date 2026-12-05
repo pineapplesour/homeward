@@ -1,0 +1,35 @@
+{
+  "medications": [
+    {"name": "aspirin", "dose": "81 mg", "frequency": "once daily for 21 days, last dose 12/24/2026, then stop", "times": ["08:00"], "status": "new", "prn": false},
+    {"name": "clopidogrel", "dose": "75 mg", "frequency": "once daily, long term", "times": ["08:00"], "status": "new", "prn": false},
+    {"name": "atorvastatin", "dose": "80 mg", "frequency": "once daily at bedtime", "times": ["21:00"], "status": "new", "prn": false},
+    {"name": "lisinopril", "dose": "20 mg", "frequency": "once daily", "times": ["08:00"], "status": "changed", "prn": false},
+    {"name": "metformin", "dose": "1000 mg", "frequency": "twice daily with breakfast and supper", "times": [], "status": "continue", "prn": false},
+    {"name": "simvastatin", "dose": "20 mg", "frequency": "nightly", "times": [], "status": "stop", "prn": false},
+    {"name": "fish oil", "dose": "1000 mg", "frequency": "once daily", "times": [], "status": "stop", "prn": false}
+  ],
+  "followups": [
+    {"with": "primary care", "date": "2026-12-11"},
+    {"with": "occupational/speech therapy", "date": "2026-12-14"},
+    {"with": "neurology", "date": "2026-12-22"},
+    {"with": "lab (fasting lipid panel and liver tests)", "date": "2027-01-26"}
+  ],
+  "warning_911": [
+    "sudden loss of balance or dizziness",
+    "sudden vision loss or double vision",
+    "face drooping on one side",
+    "arm or leg weakness or numbness, especially one side",
+    "slurred speech or trouble finding words",
+    "worst headache of your life",
+    "vomiting blood",
+    "seizure"
+  ],
+  "warning_call": [
+    "home blood pressure over 160/100 on 2 readings, or under 100/60 with dizziness",
+    "new muscle aches or weakness",
+    "easy bruising, nosebleeds, or bleeding gums",
+    "black stools",
+    "feeling very down or depressed"
+  ],
+  "activity_diet_count": 5
+}

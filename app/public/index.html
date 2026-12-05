@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Homeward - discharge papers, made into a plan you can follow</title>
+<meta name="description" content="Homeward turns hospital discharge papers into a checked plan: medicine schedule, warning signs, appointments and a teach-back quiz. Every item is tied to the exact words in your papers.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" data-go="home" aria-label="Homeward home"><img src="icon.svg" alt="" width="28" height="28"><span>Homeward</span></a>
+  <nav class="topnav" id="topnav" hidden>
+    <select id="lang" aria-label="Language">
+      <option value="en">English</option><option value="es">Español</option><option value="zh">中文</option>
+      <option value="vi">Tiếng Việt</option><option value="tl">Tagalog</option><option value="ko">한국어</option>
+      <option value="ar">العربية</option><option value="ht">Kreyòl ayisyen</option><option value="ru">Русский</option>
+      <option value="pt">Português</option><option value="fr">Français</option>
+    </select>
+    <button class="ghost" id="btn-new" type="button">New papers</button>
+  </nav>
+</header>
+
+<main id="app">
+  <!-- HOME -->
+  <section class="screen" id="s-home">
+    <div class="hero">
+      <p class="eyebrow">For patients and the people caring for them</p>
+      <h1>Your discharge papers,<br>made into a plan you can follow.</h1>
+      <p class="lead">Paste or photograph the papers from the hospital. Homeward builds your medicine schedule, warning signs and appointments, then checks you understood. Every line is tied to the exact words in your papers, so nothing is made up.</p>
+    </div>
+
+    <div class="cards">
+      <button class="card action" data-go="input" data-mode="photo" type="button">
+        <span class="ico" aria-hidden="true">📷</span><span><b>Take a photo</b><small>Read on your phone. The photo never leaves it.</small></span>
+      </button>
+      <button class="card action" data-go="input" data-mode="paste" type="button">
+        <span class="ico" aria-hidden="true">📋</span><span><b>Paste the text</b><small>From a patient portal or a PDF</small></span>
+      </button>
+    </div>
+
+    <h2 class="sec">Or try an example</h2>
+    <p class="hint">Fictional patients, written for this demo.</p>
+    <div class="samples" id="samples"></div>
+
+    <div class="how">
+      <div><b>1</b><p>AI reads the papers and pulls out each medicine, warning sign and appointment, with the sentence it came from.</p></div>
+      <div><b>2</b><p>A checker throws away anything whose sentence is not really in your papers, or whose dose or date does not match.</p></div>
+      <div><b>3</b><p>You explain it back in your own words. Homeward tells you what you missed and what to ask before you leave.</p></div>
+    </div>
+    <p class="fine">Homeward is a study aid, not medical advice. Your care team's instructions always come first. In an emergency call 911.</p>
+  </section>
+
+  <!-- INPUT -->
+  <section class="screen" id="s-input" hidden>
+    <button class="back" data-go="home" type="button">‹ Back</button>
+    <h1 class="title">Add your discharge papers</h1>
+    <div class="seg" role="tablist">
+      <button role="tab" data-mode="photo" type="button">Photo</button>
+      <button role="tab" data-mode="paste" type="button">Paste text</button>
+    </div>
+    <div id="photo-box" class="box">
+      <label class="drop" for="file">
+        <span class="ico big" aria-hidden="true">📄</span>
+        <b>Choose photos of each page</b>
+        <small>Text is read on this device with Tesseract OCR. You check it before anything is sent.</small>
+        <input id="file" type="file" accept="image/*" capture="environment" multiple>
+      </label>
+      <p id="ocr-status" class="hint" aria-live="polite"></p>
+    </div>
+    <div id="paste-box" class="box">
+      <textarea id="paper" rows="14" placeholder="Paste the full text of your discharge instructions here." spellcheck="false"></textarea>
+      <p class="hint" id="chars"></p>
+    </div>
+    <label class="toggle"><input type="checkbox" id="redact" checked><span>Hide my name, birth date, record number and address before sending</span></label>
+    <div class="cta-row"><button class="cta" id="btn-build" type="button" disabled>Build my plan</button></div>
+  </section>
+
+  <!-- WORKING -->
+  <section class="screen" id="s-work" hidden>
+    <div class="working">
+      <div class="spinner" aria-hidden="true"></div>
+      <h1 class="title" id="work-title">Reading your papers</h1>
+      <ol class="steps" id="steps">
+        <li data-k="hide">Hiding personal details</li>
+        <li data-k="read">Finding medicines, warning signs and appointments</li>
+        <li data-k="check">Checking every item against your papers</li>
+      </ol>
+      <p class="hint" id="work-hint">This usually takes 5 to 20 seconds.</p>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section class="screen" id="s-plan" hidden>
+    <div class="plan-grid">
+      <div class="plan-main">
+        <div class="summary">
+          <p class="eyebrow" id="sum-who"></p>
+          <h1 class="title" id="sum-title"></h1>
+          <p id="sum-text" class="lead"></p>
+          <div class="kpis" id="kpis"></div>
+          <button class="trust" id="trust" type="button"></button>
+        </div>
+        <div class="tabs" role="tablist" id="tabs">
+          <button role="tab" data-tab="today" type="button">Today</button>
+          <button role="tab" data-tab="meds" type="button">Medicines</button>
+          <button role="tab" data-tab="warn" type="button">Warning signs</button>
+          <button role="tab" data-tab="visits" type="button">Appointments</button>
+          <button role="tab" data-tab="dodont" type="button">Do &amp; don't</button>
+          <button role="tab" data-tab="check" type="button">Check yourself</button>
+          <button role="tab" data-tab="ask" type="button">Ask</button>
+        </div>
+        <div id="panel" class="panel" role="tabpanel"></div>
+        <div class="tools">
+          <button class="pill" id="btn-ics" type="button">📅 Add to calendar</button>
+          <button class="pill" id="btn-print" type="button">🖨️ Fridge sheet</button>
+          <button class="pill" id="btn-read" type="button">🔊 Read aloud</button>
+          <button class="pill" id="btn-share" type="button">🔗 Send to family</button>
+          <button class="pill only-mobile" id="btn-doc" type="button">📄 My papers</button>
+        </div>
+      </div>
+      <aside class="doc" id="doc" aria-label="Your papers">
+        <div class="doc-head"><b>Your papers</b><span class="hint" id="doc-note"></span><button class="ghost only-mobile" id="doc-close" type="button">Close</button></div>
+        <pre id="doc-text"></pre>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div id="sheet" class="sheet" hidden><div class="sheet-card" role="dialog" aria-modal="true"><div id="sheet-body"></div><button class="cta secondary" id="sheet-close" type="button">Close</button></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="print" class="print-only"></div>
+
+<script src="app.js" type="module"></script>
+</body>
+</html>

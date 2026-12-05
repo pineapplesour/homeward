@@ -1,0 +1,27 @@
+{
+  "medications": [
+    {"name": "prednisolone", "dose": "18 mg (6 mL)", "frequency": "once daily for 3 more days (12/05-12/07), then stop", "times": ["08:00"], "status": "new", "prn": false},
+    {"name": "fluticasone", "dose": "44 mcg, 2 puffs", "frequency": "twice daily", "times": ["08:00", "20:00"], "status": "new", "prn": false},
+    {"name": "albuterol", "dose": "90 mcg, 4 puffs", "frequency": "every 4 hours while awake for 2 days (through 12/06), then every 4 hours as needed", "times": [], "status": "changed", "prn": false},
+    {"name": "cetirizine", "dose": "5 mg (5 mL)", "frequency": "once daily at bedtime", "times": [], "status": "continue", "prn": false}
+  ],
+  "followups": [
+    {"with": "pediatrician", "date": "2026-12-09"},
+    {"with": "pediatric pulmonology", "date": "2027-01-13"}
+  ],
+  "warning_911": [
+    "struggling to breathe or skin pulling in between ribs or at neck",
+    "blue or gray lips or fingernails",
+    "too short of breath to talk, cry, or eat",
+    "very sleepy, confused, or hard to wake",
+    "not better 15 minutes after 4-puff albuterol dose"
+  ],
+  "warning_call": [
+    "needs albuterol more often than every 4 hours",
+    "fever 102 F (38.9 C) or higher",
+    "vomits within 30 minutes of prednisolone dose",
+    "cough or wheeze not better after 2 days",
+    "not drinking well or fewer than 3 wet diapers or bathroom trips a day"
+  ],
+  "activity_diet_count": 5
+}

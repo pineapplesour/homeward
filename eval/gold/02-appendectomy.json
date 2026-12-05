@@ -1,0 +1,29 @@
+{
+  "medications": [
+    {"name": "acetaminophen", "dose": "1000 mg", "frequency": "every 6 hours as needed", "times": [], "status": "new", "prn": true},
+    {"name": "ibuprofen", "dose": "600 mg", "frequency": "every 6 hours as needed", "times": [], "status": "new", "prn": true},
+    {"name": "oxycodone", "dose": "5 mg", "frequency": "every 6 hours as needed", "times": [], "status": "new", "prn": true},
+    {"name": "docusate sodium", "dose": "100 mg", "frequency": "twice daily", "times": ["08:00", "20:00"], "status": "new", "prn": false},
+    {"name": "sertraline", "dose": "50 mg", "frequency": "once daily in the morning", "times": [], "status": "continue", "prn": false}
+  ],
+  "followups": [
+    {"with": "general surgery", "date": "2026-12-17"},
+    {"with": "primary care", "date": null}
+  ],
+  "warning_911": [
+    "severe belly pain with hard swollen belly",
+    "trouble breathing or chest pain",
+    "vomiting blood or coffee-ground material",
+    "fainting or passing out",
+    "incision bleeding that soaks a bandage and does not stop with 10 minutes of pressure"
+  ],
+  "warning_call": [
+    "fever 101.0 F (38.3 C) or higher",
+    "spreading redness, warmth, or swelling around an incision",
+    "pus or bad-smelling drainage from an incision",
+    "nausea or vomiting preventing drinking fluids",
+    "pain getting worse or not helped by medicines",
+    "no bowel movement for 3 days"
+  ],
+  "activity_diet_count": 6
+}

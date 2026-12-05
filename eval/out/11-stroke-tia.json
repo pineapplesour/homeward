@@ -1,0 +1,508 @@
+{
+ "plan": {
+  "summary_plain": "You were in the hospital for a small stroke. The main goal at home is to take your medicines every day to lower your risk of another stroke.",
+  "summary_quote": "You had a small stroke. Your symptoms (R hand weakness + trouble finding words) are gone. Your risk of another stroke is highest in the next few weeks, so taking your meds every day is very important.",
+  "medications": [
+   {
+    "name": "aspirin",
+    "name_as_written": "aspirin",
+    "dose": "81 mg",
+    "how_plain": "Take by mouth daily in the morning at 8 AM for 21 days. Stop taking it after 12/24/2026.",
+    "times_of_day": [
+     "morning"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "Short-term dual antiplatelet",
+    "purpose_from_papers": true,
+    "quote": "NEW   aspirin 81 mg PO daily (AM, 8 AM) x 21 days -- LAST DOSE 12/24/2026,",
+    "source": [
+     {
+      "start": 793,
+      "end": 867,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "clopidogrel",
+    "name_as_written": "clopidogrel (Plavix)",
+    "dose": "75 mg",
+    "how_plain": "Take by mouth daily at 8 AM. Keep taking after 12/24.",
+    "times_of_day": [
+     "morning"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "blood thinner",
+    "purpose_from_papers": false,
+    "quote": "NEW   clopidogrel (Plavix) 75 mg PO daily, 8 AM. Keep taking AFTER 12/24",
+    "source": [
+     {
+      "start": 942,
+      "end": 1014,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "atorvastatin",
+    "name_as_written": "atorvastatin",
+    "dose": "80 mg",
+    "how_plain": "Take by mouth daily at bedtime (9 PM).",
+    "times_of_day": [
+     "bedtime"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "statin medication",
+    "purpose_from_papers": false,
+    "quote": "NEW   atorvastatin 80 mg PO daily at bedtime (9 PM).",
+    "source": [
+     {
+      "start": 1073,
+      "end": 1124,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "lisinopril",
+    "name_as_written": "lisinopril",
+    "dose": "20 mg",
+    "how_plain": "Take by mouth daily at 8 AM.",
+    "times_of_day": [
+     "morning"
+    ],
+    "prn": false,
+    "status": "changed",
+    "change_plain": "Dose changed from 10 mg to 20 mg",
+    "purpose_plain": "blood pressure goal < 130/80",
+    "purpose_from_papers": true,
+    "quote": "CHG   lisinopril 10 mg --> 20 mg PO daily, 8 AM (BP goal < 130/80).",
+    "source": [
+     {
+      "start": 1126,
+      "end": 1192,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "metformin",
+    "name_as_written": "metformin",
+    "dose": "1000 mg",
+    "how_plain": "Take by mouth twice a day with breakfast and supper.",
+    "times_of_day": [
+     "morning",
+     "evening"
+    ],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "diabetes medication",
+    "purpose_from_papers": false,
+    "quote": "CONT  metformin 1000 mg PO BID w/ breakfast + supper.",
+    "source": [
+     {
+      "start": 1194,
+      "end": 1246,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "simvastatin",
+    "name_as_written": "simvastatin",
+    "dose": "20 mg",
+    "how_plain": "Stop taking this medicine. Do not take both simvastatin and atorvastatin.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "stop",
+    "change_plain": "Replaced by atorvastatin",
+    "purpose_plain": "statin medication",
+    "purpose_from_papers": false,
+    "quote": "STOP  simvastatin 20 mg nightly -- replaced by atorvastatin. Do NOT take",
+    "source": [
+     {
+      "start": 1248,
+      "end": 1320,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "fish oil",
+    "name_as_written": "fish oil",
+    "dose": "1000 mg",
+    "how_plain": "Stop taking this medicine.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "stop",
+    "change_plain": "Extra bleeding risk with 2 antiplatelets",
+    "purpose_plain": "supplement",
+    "purpose_from_papers": false,
+    "quote": "STOP  fish oil 1000 mg daily -- extra bleeding risk w/ 2 antiplatelets,",
+    "source": [
+     {
+      "start": 1333,
+      "end": 1404,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "followups": [
+   {
+    "with": "PCP Dr. Tanaka-Brandt",
+    "date": "2026-12-11",
+    "time": "9:00 AM",
+    "phone": "555-712-3340",
+    "why_plain": "BP check and med review",
+    "quote": "* PCP Dr. Tanaka-Brandt ..... Fri 12/11/2026 9:00 AM ... 555-712-3340",
+    "source": [
+     {
+      "start": 1531,
+      "end": 1598,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "with": "Stroke/Neurology clinic, Dr. Valdés-Okafor",
+    "date": "2026-12-22",
+    "time": "2:30 PM",
+    "phone": "555-712-8800",
+    "why_plain": "Stroke and neurology follow-up and driving clearance",
+    "quote": "* Stroke/Neurology clinic, Dr. Valdés-Okafor ..... Tue 12/22/2026 2:30 PM",
+    "source": [
+     {
+      "start": 1626,
+      "end": 1697,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "with": "Outpatient OT/speech eval",
+    "date": "2026-12-14",
+    "time": "10:00 AM",
+    "phone": "555-712-8845",
+    "why_plain": "OT and speech evaluation",
+    "quote": "* Outpatient OT/speech eval ..... Mon 12/14/2026 10:00 AM ... 555-712-8845",
+    "source": [
+     {
+      "start": 1719,
+      "end": 1791,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "with": "Fasting lab (lipid panel + liver tests)",
+    "date": "2027-01-26",
+    "time": "7:30 AM",
+    "phone": "555-712-3390",
+    "why_plain": "Fasting lab including lipid panel and liver tests",
+    "quote": "* Fasting lab (lipid panel + liver tests) ..... Tue 01/26/2027 7:30 AM",
+    "source": [
+     {
+      "start": 1794,
+      "end": 1862,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "warning_911": [
+   {
+    "sign_plain": "Sudden loss of Balance or dizziness",
+    "quote": "- B: sudden loss of Balance or dizziness",
+    "source": [
+     {
+      "start": 2631,
+      "end": 2671,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Sudden vision loss or double vision (Eyes)",
+    "quote": "- E: sudden vision loss or double vision (Eyes)",
+    "source": [
+     {
+      "start": 2672,
+      "end": 2719,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Face drooping on one side",
+    "quote": "- F: Face drooping on one side",
+    "source": [
+     {
+      "start": 2720,
+      "end": 2750,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Arm or leg weakness or numbness, esp one side",
+    "quote": "- A: Arm or leg weakness or numbness, esp one side",
+    "source": [
+     {
+      "start": 2751,
+      "end": 2801,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Speech slurred or trouble finding words",
+    "quote": "- S: Speech slurred or trouble finding words",
+    "source": [
+     {
+      "start": 2802,
+      "end": 2846,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Time - note when symptoms started, call 911 now",
+    "quote": "- T: Time - note when sx started, call 911 now",
+    "source": [
+     {
+      "start": 2847,
+      "end": 2893,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Worst headache of your life, vomiting blood, or seizure",
+    "quote": "Also call 911 for: worst headache of your life, vomiting blood, or",
+    "source": [
+     {
+      "start": 2894,
+      "end": 2960,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "warning_call": [
+   {
+    "sign_plain": "Home BP > 160/100 on 2 readings, or < 100/60 w/ dizziness",
+    "phone": "",
+    "quote": "- Home BP > 160/100 on 2 readings, or < 100/60 w/ dizziness",
+    "source": [
+     {
+      "start": 2301,
+      "end": 2360,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Muscle aches/weakness that are new (possible statin side effect)",
+    "phone": "",
+    "quote": "- Muscle aches/weakness that are new (possible statin side effect)",
+    "source": [
+     {
+      "start": 2361,
+      "end": 2427,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Easy bruising, nosebleeds, or bleeding gums",
+    "phone": "",
+    "quote": "- Easy bruising, nosebleeds, or bleeding gums",
+    "source": [
+     {
+      "start": 2428,
+      "end": 2473,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Black stools",
+    "phone": "",
+    "quote": "- Black stools",
+    "source": [
+     {
+      "start": 2474,
+      "end": 2488,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Feeling very down or depressed",
+    "phone": "",
+    "quote": "- Feeling very down or depressed",
+    "source": [
+     {
+      "start": 2489,
+      "end": 2521,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "dos": [
+   {
+    "plain": "Walk daily with a goal of 30 minutes 5 days a week.",
+    "quote": "- Walk daily, goal 30 min 5 days/wk.",
+    "source": [
+     {
+      "start": 1959,
+      "end": 1994,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Check your blood pressure at home every morning, write it down, and bring your log to your appointments.",
+    "quote": "- Check BP at home every AM, write it down, bring log to appts.",
+    "source": [
+     {
+      "start": 2049,
+      "end": 2111,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Follow a low-salt and Mediterranean-style diet, and limit saturated fat and sweets.",
+    "quote": "- Low-salt (< 2 g sodium), Mediterranean-style diet; limit",
+    "source": [
+     {
+      "start": 2113,
+      "end": 2171,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Take acetaminophen for pain if needed.",
+    "quote": "Acetaminophen OK for pain.",
+    "source": [
+     {
+      "start": 1481,
+      "end": 1506,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Drink nothing after midnight before your fasting lab on 01/26/2027, but water is okay.",
+    "quote": "-- nothing to eat after midnight, water OK.",
+    "source": [
+     {
+      "start": 1882,
+      "end": 1924,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "donts": [
+   {
+    "plain": "Do not drive until you are cleared at your neurology visit on 12/22.",
+    "quote": "- No driving until cleared at neurology visit 12/22.",
+    "source": [
+     {
+      "start": 1996,
+      "end": 2047,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Do not take ibuprofen or naproxen.",
+    "quote": "Do not take ibuprofen/naproxen.",
+    "source": [
+     {
+      "start": 1449,
+      "end": 1479,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Do not smoke.",
+    "quote": "- No smoking.",
+    "source": [
+     {
+      "start": 2198,
+      "end": 2210,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Limit alcohol to a maximum of 1 drink per day.",
+    "quote": "Limit alcohol to max 1 drink/day.",
+    "source": [
+     {
+      "start": 2212,
+      "end": 2244,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "unclear": []
+ },
+ "report": {
+  "total": 32,
+  "verified": 32,
+  "fuzzy": 0,
+  "dropped": 0,
+  "unverified": []
+ },
+ "model": "gemini-3.5-flash-lite",
+ "ms": 6356,
+ "cached": false
+}

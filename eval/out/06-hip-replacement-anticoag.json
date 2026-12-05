@@ -1,0 +1,493 @@
+{
+ "plan": {
+  "summary_plain": "You were in the hospital for a right total hip replacement. Your goal at home is to recover safely while following hip precautions and managing your medications.",
+  "summary_quote": "Procedure              | Right total hip arthroplasty (posterior)",
+  "medications": [
+   {
+    "name": "enoxaparin",
+    "name_as_written": "Enoxaparin",
+    "dose": "40 mg",
+    "how_plain": "Inject into the skin of your belly once daily at 8:00 PM.",
+    "times_of_day": [
+     "evening"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "Blood thinner",
+    "purpose_from_papers": false,
+    "quote": "Enoxaparin          | 40 mg   | Once daily   | 8:00 PM   | NEW      | Injection under skin of belly.",
+    "source": [
+     {
+      "start": 1216,
+      "end": 1315,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "aspirin",
+    "name_as_written": "Aspirin",
+    "dose": "81 mg",
+    "how_plain": "Take twice daily starting 12/17/2026.",
+    "times_of_day": [
+     "morning",
+     "evening"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "Start this after your last dose of enoxaparin.",
+    "purpose_plain": "Blood thinner",
+    "purpose_from_papers": false,
+    "quote": "Aspirin (enteric    | 81 mg   | Twice daily  | 8:00 AM,  | NEW      | START 12/17/2026",
+    "source": [
+     {
+      "start": 1540,
+      "end": 1626,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "acetaminophen",
+    "name_as_written": "Acetaminophen",
+    "dose": "1000 mg",
+    "how_plain": "Take every 8 hours, even if your pain is mild.",
+    "times_of_day": [
+     "morning",
+     "noon",
+     "evening"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "Pain relief",
+    "purpose_from_papers": false,
+    "quote": "Acetaminophen       | 1000 mg | Every 8 hrs  | 6:00 AM,  | NEW      | Scheduled, take even if pain is",
+    "source": [
+     {
+      "start": 1972,
+      "end": 2073,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "oxycodone",
+    "name_as_written": "Oxycodone",
+    "dose": "5 mg",
+    "how_plain": "Take 1-2 tablets every 4 hours only if needed for moderate to severe pain.",
+    "times_of_day": [],
+    "prn": true,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "Moderate to severe pain",
+    "purpose_from_papers": true,
+    "quote": "Oxycodone           | 5 mg    | Every 4 hrs  | --        | NEW      | Only if needed for moderate to",
+    "source": [
+     {
+      "start": 2404,
+      "end": 2504,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "senna",
+    "name_as_written": "Senna",
+    "dose": "17.2 mg",
+    "how_plain": "Take 2 tablets at bedtime. Skip this dose if your stools are loose.",
+    "times_of_day": [
+     "bedtime"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "Constipation prevention",
+    "purpose_from_papers": false,
+    "quote": "Senna               | 17.2 mg | Once daily   | Bedtime   | NEW      | 2 tabs (8.6 mg each). Skip if",
+    "source": [
+     {
+      "start": 2728,
+      "end": 2827,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "amlodipine",
+    "name_as_written": "Amlodipine",
+    "dose": "5 mg",
+    "how_plain": "Take once daily in the morning.",
+    "times_of_day": [
+     "morning"
+    ],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "No change.",
+    "purpose_plain": "Blood pressure",
+    "purpose_from_papers": true,
+    "quote": "Amlodipine          | 5 mg    | Once daily   | 8:00 AM   | CONTINUE | Blood pressure. No change.",
+    "source": [
+     {
+      "start": 3052,
+      "end": 3147,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "levothyroxine",
+    "name_as_written": "Levothyroxine",
+    "dose": "50 mcg",
+    "how_plain": "Take once daily in the morning on an empty stomach, 30 minutes before food.",
+    "times_of_day": [
+     "morning"
+    ],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "Thyroid hormone",
+    "purpose_from_papers": false,
+    "quote": "Levothyroxine       | 50 mcg  | Once daily   | 6:00 AM   | CONTINUE | Empty stomach, 30 min before food.",
+    "source": [
+     {
+      "start": 3268,
+      "end": 3371,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "meloxicam",
+    "name_as_written": "Meloxicam",
+    "dose": "15 mg",
+    "how_plain": "Do not take this medication.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "stop",
+    "change_plain": "Stop taking while on blood thinners.",
+    "purpose_plain": "Anti-inflammatory",
+    "purpose_from_papers": false,
+    "quote": "Meloxicam           | 15 mg   | Once daily   | --        | STOP     | Do NOT take while on blood",
+    "source": [
+     {
+      "start": 3484,
+      "end": 3580,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "followups": [
+   {
+    "with": "Home health physical therapy",
+    "date": "2026-12-06",
+    "time": "AM",
+    "phone": "555-827-0400",
+    "why_plain": "First physical therapy visit.",
+    "quote": "Home health physical therapy  | 12/06/2026 (1st  | 555-827-0400",
+    "source": [
+     {
+      "start": 4160,
+      "end": 4223,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "with": "Orthopedic surgery",
+    "date": "2026-12-17",
+    "time": "9:20 AM",
+    "phone": "555-827-1150",
+    "why_plain": "Wound check and staple removal.",
+    "quote": "Orthopedic surgery - wound    | 12/17/2026       | 555-827-1150",
+    "source": [
+     {
+      "start": 4302,
+      "end": 4365,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "with": "Primary care - Dr. R. Ainsley",
+    "date": "2027-01-06",
+    "time": "1:40 PM",
+    "phone": "555-827-6633",
+    "why_plain": "Follow-up appointment.",
+    "quote": "Primary care - Dr. R. Ainsley | 01/06/2027       | 555-827-6633",
+    "source": [
+     {
+      "start": 4444,
+      "end": 4507,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "warning_911": [
+   {
+    "sign_plain": "Sudden shortness of breath or chest pain.",
+    "quote": "Sudden shortness of breath or chest pain",
+    "source": [
+     {
+      "start": 5708,
+      "end": 5748,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Coughing up blood.",
+    "quote": "Coughing up blood",
+    "source": [
+     {
+      "start": 5751,
+      "end": 5768,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Your hip pops and you cannot move or stand on the leg, or the leg looks shorter or turned.",
+    "quote": "Your hip \"pops\" and you cannot move or stand on the leg, or the leg looks shorter or turned",
+    "source": [
+     {
+      "start": 5771,
+      "end": 5864,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Black or bloody stools or vomiting blood.",
+    "quote": "Black or bloody stools or vomiting blood",
+    "source": [
+     {
+      "start": 5867,
+      "end": 5907,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Fainting.",
+    "quote": "Fainting",
+    "source": [
+     {
+      "start": 5910,
+      "end": 5918,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "warning_call": [
+   {
+    "sign_plain": "Temperature over 101 F.",
+    "phone": "555-827-1150",
+    "quote": "Temperature over 101 F",
+    "source": [
+     {
+      "start": 5463,
+      "end": 5485,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Increasing redness, warmth, or drainage from the incision.",
+    "phone": "555-827-1150",
+    "quote": "Increasing redness, warmth, or drainage from the incision",
+    "source": [
+     {
+      "start": 5488,
+      "end": 5545,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "New calf pain or swelling in either leg.",
+    "phone": "555-827-1150",
+    "quote": "New calf pain or swelling in either leg",
+    "source": [
+     {
+      "start": 5548,
+      "end": 5587,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Unusual bruising, nosebleeds, or bleeding gums.",
+    "phone": "555-827-1150",
+    "quote": "Unusual bruising, nosebleeds, or bleeding gums",
+    "source": [
+     {
+      "start": 5590,
+      "end": 5636,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Pain not controlled by your medicines.",
+    "phone": "555-827-1150",
+    "quote": "Pain not controlled by your medicines",
+    "source": [
+     {
+      "start": 5639,
+      "end": 5676,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "dos": [
+   {
+    "plain": "Keep the silver dressing on and dry until your 12/17 visit.",
+    "quote": "Keep the silver dressing on and dry until your 12/17 visit.",
+    "source": [
+     {
+      "start": 4669,
+      "end": 4727,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Use your walker at all times when walking.",
+    "quote": "Use your walker at all times when walking until PT says otherwise.",
+    "source": [
+     {
+      "start": 5121,
+      "end": 5186,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Do your PT exercises 2 times a day.",
+    "quote": "Do your PT exercises 2 times a day.",
+    "source": [
+     {
+      "start": 5221,
+      "end": 5255,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Eat protein at each meal and drink 6-8 glasses of water daily.",
+    "quote": "Eat protein at each meal to help healing. Drink 6-8 glasses of water daily",
+    "source": [
+     {
+      "start": 5305,
+      "end": 5381,
+      "exact": false,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "donts": [
+   {
+    "plain": "Do not bend your hip past 90 degrees.",
+    "quote": "Do not bend your hip past 90 degrees (no low chairs or toilets; use the raised toilet seat).",
+    "source": [
+     {
+      "start": 4940,
+      "end": 5033,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Do not cross your legs or ankles.",
+    "quote": "Do not cross your legs or ankles.",
+    "source": [
+     {
+      "start": 5037,
+      "end": 5069,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Do not turn your operated leg or toes inward.",
+    "quote": "Do not turn your operated leg or toes inward.",
+    "source": [
+     {
+      "start": 5073,
+      "end": 5117,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "No baths, pools, or hot tubs until cleared by your surgeon.",
+    "quote": "No baths, pools, or hot tubs until cleared by your surgeon.",
+    "source": [
+     {
+      "start": 4834,
+      "end": 4894,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "No driving for 4 weeks.",
+    "quote": "No driving for 4 weeks.",
+    "source": [
+     {
+      "start": 5259,
+      "end": 5281,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "unclear": []
+ },
+ "report": {
+  "total": 30,
+  "verified": 30,
+  "fuzzy": 1,
+  "dropped": 0,
+  "unverified": []
+ },
+ "model": "gemini-3.1-flash-lite",
+ "ms": 13421,
+ "cached": false
+}

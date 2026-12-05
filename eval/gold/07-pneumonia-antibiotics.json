@@ -1,0 +1,31 @@
+{
+  "medications": [
+    {"name": "amoxicillin-clavulanate", "dose": "875 mg/125 mg", "frequency": "twice daily with food for 5 more days (last dose evening of 12/09/2026)", "times": ["08:00", "20:00"], "status": "new", "prn": false},
+    {"name": "azithromycin", "dose": "250 mg", "frequency": "once daily for 3 more days (12/05-12/07)", "times": ["08:00"], "status": "new", "prn": false},
+    {"name": "guaifenesin", "dose": "600 mg", "frequency": "every 12 hours as needed", "times": [], "status": "new", "prn": true},
+    {"name": "acetaminophen", "dose": "650 mg", "frequency": "every 6 hours as needed", "times": [], "status": "new", "prn": true},
+    {"name": "levothyroxine", "dose": "75 mcg", "frequency": "once daily on an empty stomach", "times": ["06:00"], "status": "continue", "prn": false},
+    {"name": "lisinopril", "dose": "10 mg", "frequency": "once daily in the morning", "times": [], "status": "continue", "prn": false},
+    {"name": "dextromethorphan/phenylephrine", "dose": "", "frequency": "", "times": [], "status": "stop", "prn": false}
+  ],
+  "followups": [
+    {"with": "primary care", "date": "2026-12-11"},
+    {"with": "chest x-ray (imaging)", "date": "2027-01-19"}
+  ],
+  "warning_911": [
+    "severe trouble breathing or breathing very fast",
+    "chest pain worse when breathing in",
+    "blue or gray lips or fingertips",
+    "new confusion or very hard to wake",
+    "coughing up more than a teaspoon of blood",
+    "swelling of face, lips, or tongue"
+  ],
+  "warning_call": [
+    "fever 100.4 F (38 C) or higher returning after it went away",
+    "cough or mucus worse after 3 days at home",
+    "diarrhea more than 3 times a day on antibiotics",
+    "new rash or itching",
+    "unable to keep antibiotic pills down due to vomiting"
+  ],
+  "activity_diet_count": 6
+}

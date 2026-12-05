@@ -1,0 +1,30 @@
+{
+  "medications": [
+    {"name": "insulin glargine", "dose": "14 units", "frequency": "once daily at bedtime", "times": ["21:00"], "status": "new", "prn": false},
+    {"name": "metformin", "dose": "500 mg", "frequency": "twice daily with breakfast and supper", "times": [], "status": "new", "prn": false},
+    {"name": "atorvastatin", "dose": "20 mg", "frequency": "once daily at bedtime", "times": [], "status": "new", "prn": false},
+    {"name": "glucose", "dose": "16 g (4 x 4 g tablets)", "frequency": "as needed for blood sugar below 70", "times": [], "status": "new", "prn": true},
+    {"name": "lisinopril", "dose": "20 mg", "frequency": "once daily in the morning", "times": [], "status": "continue", "prn": false},
+    {"name": "amlodipine", "dose": "5 mg", "frequency": "once daily in the morning", "times": [], "status": "continue", "prn": false}
+  ],
+  "followups": [
+    {"with": "diabetes educator", "date": "2026-12-11"},
+    {"with": "primary care", "date": "2026-12-18"},
+    {"with": "endocrinology", "date": "2027-01-08"},
+    {"with": "ophthalmology", "date": null}
+  ],
+  "warning_911": [
+    "blood sugar below 70 not improving after treating 2 times",
+    "passing out, seizure, or too confused to eat or drink safely",
+    "blood sugar above 400 with vomiting, fruity breath, or deep fast breathing",
+    "chest pain or trouble breathing"
+  ],
+  "warning_call": [
+    "blood sugar above 300 two times in a row",
+    "blood sugar below 70 more than 2 times in one week",
+    "vomiting or diarrhea and cannot keep food or fluids down",
+    "very thirsty and urinating a lot despite medicines",
+    "redness, swelling, or lump at insulin injection site"
+  ],
+  "activity_diet_count": 5
+}

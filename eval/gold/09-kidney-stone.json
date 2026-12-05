@@ -1,0 +1,29 @@
+{
+  "medications": [
+    {"name": "tamsulosin", "dose": "0.4 mg", "frequency": "once daily, 30 minutes after supper", "times": ["19:00"], "status": "new", "prn": false},
+    {"name": "ibuprofen", "dose": "600 mg", "frequency": "every 6 hours as needed", "times": [], "status": "new", "prn": true},
+    {"name": "oxycodone-acetaminophen", "dose": "5/325 mg", "frequency": "every 6 hours as needed for severe pain", "times": [], "status": "new", "prn": true},
+    {"name": "acetaminophen", "dose": "650 mg", "frequency": "every 6 hours as needed (not within 6 hours of oxycodone-acetaminophen; max 3000 mg/day total)", "times": [], "status": "new", "prn": true},
+    {"name": "ondansetron", "dose": "4 mg", "frequency": "every 8 hours as needed", "times": [], "status": "new", "prn": true},
+    {"name": "omeprazole", "dose": "20 mg", "frequency": "once daily before breakfast", "times": [], "status": "continue", "prn": false}
+  ],
+  "followups": [
+    {"with": "urology", "date": "2026-12-16"},
+    {"with": "primary care", "date": null}
+  ],
+  "warning_911": [
+    "fever 100.4 F (38 C) or higher or shaking chills",
+    "unable to urinate at all",
+    "severe pain with vomiting that does not stop",
+    "heavy bleeding in urine with clots",
+    "confusion or feeling faint with racing heart"
+  ],
+  "warning_call": [
+    "pain not controlled by medicines",
+    "nausea or vomiting and cannot keep fluids or pills down",
+    "stone passes",
+    "pain not improved after 2 weeks",
+    "dizziness or faint feeling when standing from tamsulosin"
+  ],
+  "activity_diet_count": 5
+}

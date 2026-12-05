@@ -1,0 +1,31 @@
+{
+  "medications": [
+    {"name": "spironolactone", "dose": "25 mg", "frequency": "once daily", "times": ["08:00"], "status": "new", "prn": false},
+    {"name": "furosemide", "dose": "40 mg", "frequency": "twice daily", "times": ["08:00", "14:00"], "status": "changed", "prn": false},
+    {"name": "metoprolol succinate", "dose": "50 mg", "frequency": "once daily", "times": ["08:00"], "status": "continue", "prn": false},
+    {"name": "lisinopril", "dose": "10 mg", "frequency": "once daily", "times": ["08:00"], "status": "continue", "prn": false},
+    {"name": "atorvastatin", "dose": "40 mg", "frequency": "once daily at bedtime", "times": ["21:00"], "status": "continue", "prn": false},
+    {"name": "potassium chloride", "dose": "20 mEq", "frequency": "once daily", "times": [], "status": "stop", "prn": false},
+    {"name": "ibuprofen", "dose": "400 mg", "frequency": "as needed", "times": [], "status": "stop", "prn": true}
+  ],
+  "followups": [
+    {"with": "lab", "date": "2026-12-08"},
+    {"with": "cardiology", "date": "2026-12-10"},
+    {"with": "primary care", "date": "2026-12-15"}
+  ],
+  "warning_911": [
+    "chest pain or pressure lasting more than 5 minutes",
+    "severe shortness of breath or trouble breathing at rest",
+    "coughing up pink frothy mucus",
+    "fainting or passing out",
+    "very fast or pounding heartbeat with dizziness"
+  ],
+  "warning_call": [
+    "weight gain more than 2 lb in a day or 5 lb in a week",
+    "more swelling in feet, ankles, legs, or belly",
+    "shortness of breath worsening with activity",
+    "needing more pillows or waking at night short of breath",
+    "dizzy or lightheaded when standing"
+  ],
+  "activity_diet_count": 6
+}

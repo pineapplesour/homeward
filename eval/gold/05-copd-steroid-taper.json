@@ -1,0 +1,31 @@
+{
+  "medications": [
+    {"name": "prednisone", "dose": "40 mg tapering to 10 mg", "frequency": "once daily in the morning: 40 mg days 1-3 (12/6-12/8), 30 mg days 4-6 (12/9-12/11), 20 mg days 7-9 (12/12-12/14), 10 mg days 10-12 (12/15-12/17), stop 12/18", "times": ["08:00"], "status": "new", "prn": false},
+    {"name": "azithromycin", "dose": "250 mg", "frequency": "once daily for 3 more days (12/6-12/8)", "times": [], "status": "new", "prn": false},
+    {"name": "budesonide/formoterol", "dose": "160/4.5 mcg, 2 puffs", "frequency": "twice daily", "times": [], "status": "new", "prn": false},
+    {"name": "pantoprazole", "dose": "40 mg", "frequency": "once daily before breakfast while on prednisone", "times": [], "status": "new", "prn": false},
+    {"name": "tiotropium", "dose": "2.5 mcg, 2 puffs", "frequency": "once daily", "times": [], "status": "continue", "prn": false},
+    {"name": "albuterol", "dose": "90 mcg, 2 puffs", "frequency": "every 4-6 hours as needed", "times": [], "status": "continue", "prn": true},
+    {"name": "fluticasone/salmeterol", "dose": "250/50 mcg, 1 puff", "frequency": "twice daily", "times": [], "status": "stop", "prn": false}
+  ],
+  "followups": [
+    {"with": "primary care", "date": "2026-12-09"},
+    {"with": "pulmonology", "date": "2026-12-14"},
+    {"with": "pulmonary rehabilitation", "date": "2027-01-05"}
+  ],
+  "warning_911": [
+    "severe shortness of breath, can't speak full sentences",
+    "blue or gray lips or fingertips",
+    "confusion or very drowsy",
+    "chest pain",
+    "albuterol not helping at all"
+  ],
+  "warning_call": [
+    "needing albuterol more often than every 4 hours",
+    "more shortness of breath than usual with normal activities",
+    "mucus turns green/yellow/brown or increases a lot",
+    "fever above 100.4 F",
+    "ankle swelling or blood sugar above 250"
+  ],
+  "activity_diet_count": 5
+}

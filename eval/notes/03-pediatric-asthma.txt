@@ -1,0 +1,106 @@
+MAPLEWOOD CHILDREN'S HOSPITAL
+Pediatric Inpatient Unit
+AFTER VISIT SUMMARY - DISCHARGE INSTRUCTIONS FOR PARENTS/CAREGIVERS
+
+Patient: Oliver B. Testcase (FICTIONAL)
+Date of Birth: 05/09/2021 (Age: 5 years)
+Weight: 18 kg (39.7 lb)  <-- medicine doses below are based on this weight
+MRN: 0055530003
+Admission Date: 12/02/2026
+Discharge Date: 12/04/2026
+Attending Physician: Dr. Priya Underhill-Sato, MD (Pediatrics)
+Pediatrician: Dr. Samuel Greenbriar, MD
+Caregiver receiving instructions: Laura Testcase (mother)
+
+------------------------------------------------------------
+WHY YOUR CHILD WAS IN THE HOSPITAL
+------------------------------------------------------------
+Diagnosis: Asthma exacerbation (asthma attack), triggered by a cold
+virus.
+
+Oliver's airways became swollen and tight, which made it hard for him
+to breathe. He was treated with albuterol breathing treatments and a
+steroid medicine. He is now breathing comfortably on room air.
+
+------------------------------------------------------------
+YOUR CHILD'S MEDICATIONS
+------------------------------------------------------------
+NEW - START giving these:
+  * Prednisolone oral liquid (15 mg per 5 mL)
+    Dose: 18 mg = 6 mL (1 mg per kg)
+    Give 6 mL by mouth once daily at 8:00 AM, with food.
+    Give for 3 more days: 12/05, 12/06, and 12/07. Then STOP.
+    (Oliver already got today's dose in the hospital.)
+
+  * Fluticasone inhaler 44 mcg (orange "controller" inhaler)
+    Give 2 puffs with the spacer and mask twice daily, at 8:00 AM
+    and 8:00 PM, EVERY DAY, even when Oliver feels well.
+    This prevents future attacks. Rinse his mouth with water after
+    each dose.
+
+CHANGED - Give this differently than before:
+  * Albuterol inhaler 90 mcg (blue "rescue" inhaler)
+    OLD: 2 puffs as needed
+    NEW: Give 4 puffs with the spacer and mask every 4 hours while
+    awake for the next 2 days (through 12/06). After that, give
+    4 puffs every 4 hours only as needed for cough, wheeze, or
+    trouble breathing.
+
+CONTINUE - Keep giving this the same way:
+  * Cetirizine oral liquid (1 mg per mL)
+    Give 5 mL (5 mg) by mouth once daily at bedtime for allergies.
+
+------------------------------------------------------------
+FOLLOW-UP APPOINTMENTS
+------------------------------------------------------------
+1. Pediatrician - Dr. Samuel Greenbriar
+   Date: Wednesday, 12/09/2026 at 3:30 PM
+   Greenbriar Pediatrics. Phone: (555) 618-2040
+
+2. Pediatric Asthma Clinic (Pulmonology) - Dr. Hana Lindqvist
+   Date: Wednesday, 01/13/2027 at 9:00 AM
+   Maplewood Children's Specialty Center, 2nd floor.
+   Phone: (555) 618-7700
+
+Please bring all of Oliver's inhalers and his spacer to both visits.
+
+------------------------------------------------------------
+ACTIVITY
+------------------------------------------------------------
+  * Oliver may go back to preschool on Monday, 12/07/2026, if he is
+    not needing albuterol more often than every 4 hours.
+  * Let him rest and play quietly. He can return to running and
+    active play when his breathing is back to normal.
+  * Keep him away from cigarette smoke, vape smoke, and wood smoke.
+    No one should smoke in the home or the car.
+
+------------------------------------------------------------
+DIET
+------------------------------------------------------------
+  * Oliver may eat his usual diet.
+  * Offer plenty of fluids (water, milk, diluted juice) to keep him
+    well hydrated.
+
+------------------------------------------------------------
+CALL YOUR PEDIATRICIAN (555-618-2040) IF YOUR CHILD:
+------------------------------------------------------------
+  * Needs albuterol more often than every 4 hours
+  * Has a fever of 102 F (38.9 C) or higher
+  * Vomits within 30 minutes of a prednisolone dose
+  * Has a cough or wheeze that is not getting better after 2 days
+  * Is not drinking well or has fewer than 3 wet diapers or bathroom
+    trips in a day
+
+------------------------------------------------------------
+CALL 911 OR GO TO THE EMERGENCY ROOM IF YOUR CHILD:
+------------------------------------------------------------
+  * Is struggling to breathe, or the skin is pulling in between the
+    ribs or at the neck with each breath
+  * Has blue or gray lips or fingernails
+  * Is too short of breath to talk, cry, or eat
+  * Is very sleepy, confused, or hard to wake up
+  * Is not better 15 minutes after a 4-puff albuterol dose
+
+I have received and understand these instructions.
+Parent/Caregiver signature: ______________________
+Nurse: M. Abernathy-Cole, RN     Date: 12/04/2026

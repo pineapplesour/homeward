@@ -1,0 +1,143 @@
+{
+ "notes": 11,
+ "medications": {
+  "gold": 69,
+  "recall": 100,
+  "precision": 100,
+  "status_accuracy": 100,
+  "dose_accuracy": 100
+ },
+ "followups": {
+  "gold": 32,
+  "recall": 96.9,
+  "date_recall": 100
+ },
+ "warnings": {
+  "gold_911": 59,
+  "pred_911": 58,
+  "gold_call": 57,
+  "pred_call": 57
+ },
+ "unclear_questions": 0,
+ "stress_test": {
+  "dose number changed": {
+   "n": 68,
+   "caught": 68,
+   "catch_rate": 100
+  },
+  "quote replaced by the AI's own plain wording (dropped, or still pointing at the right lines)": {
+   "n": 69,
+   "caught": 69,
+   "catch_rate": 100
+  },
+  "... of which kept because the plain wording is >=90% the papers' words": {
+   "n": 20,
+   "caught": 20,
+   "catch_rate": 100
+  },
+  "wrong drug name on a real line": {
+   "n": 69,
+   "caught": 69,
+   "catch_rate": 100
+  },
+  "appointment date shifted": {
+   "n": 29,
+   "caught": 29,
+   "catch_rate": 100
+  },
+  "phone number changed": {
+   "n": 32,
+   "caught": 32,
+   "catch_rate": 100
+  },
+  "invented medicine": {
+   "n": 11,
+   "caught": 11,
+   "catch_rate": 100
+  },
+  "invented warning sign": {
+   "n": 11,
+   "caught": 11,
+   "catch_rate": 100
+  }
+ },
+ "per_note": [
+  {
+   "id": "01-heart-failure",
+   "gold": 7,
+   "found": 7,
+   "status": 7,
+   "dose": 7
+  },
+  {
+   "id": "02-appendectomy",
+   "gold": 5,
+   "found": 5,
+   "status": 5,
+   "dose": 5
+  },
+  {
+   "id": "03-pediatric-asthma",
+   "gold": 4,
+   "found": 4,
+   "status": 4,
+   "dose": 4
+  },
+  {
+   "id": "04-new-diabetes-insulin",
+   "gold": 6,
+   "found": 6,
+   "status": 6,
+   "dose": 6
+  },
+  {
+   "id": "05-copd-steroid-taper",
+   "gold": 7,
+   "found": 7,
+   "status": 7,
+   "dose": 7
+  },
+  {
+   "id": "06-hip-replacement-anticoag",
+   "gold": 8,
+   "found": 8,
+   "status": 8,
+   "dose": 8
+  },
+  {
+   "id": "07-pneumonia-antibiotics",
+   "gold": 7,
+   "found": 7,
+   "status": 7,
+   "dose": 6
+  },
+  {
+   "id": "08-afib-apixaban",
+   "gold": 5,
+   "found": 5,
+   "status": 5,
+   "dose": 5
+  },
+  {
+   "id": "09-kidney-stone",
+   "gold": 6,
+   "found": 6,
+   "status": 6,
+   "dose": 6
+  },
+  {
+   "id": "10-cesarean-postpartum",
+   "gold": 7,
+   "found": 7,
+   "status": 7,
+   "dose": 7
+  },
+  {
+   "id": "11-stroke-tia",
+   "gold": 7,
+   "found": 7,
+   "status": 7,
+   "dose": 7
+  }
+ ]
+}

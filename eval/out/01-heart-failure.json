@@ -1,0 +1,456 @@
+{
+ "plan": {
+  "summary_plain": "You were in the hospital for heart failure because extra fluid built up in your body. The main goal at home is to keep your fluid down and follow your new routine.",
+  "summary_quote": "Extra fluid built up in your lungs and legs, which made you short of breath. We removed the extra fluid with IV water pills (diuretics).",
+  "medications": [
+   {
+    "name": "spironolactone",
+    "name_as_written": "Spironolactone 25 mg tablet",
+    "dose": "25 mg",
+    "how_plain": "Take 1 tablet by mouth once daily at 8:00 AM.",
+    "times_of_day": [
+     "morning"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "Helps remove fluid and protects your heart.",
+    "purpose_from_papers": true,
+    "quote": "Spironolactone 25 mg tablet",
+    "source": [
+     {
+      "start": 1113,
+      "end": 1140,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "furosemide",
+    "name_as_written": "Furosemide (Lasix) 40 mg tablet",
+    "dose": "40 mg",
+    "how_plain": "Take 40 mg by mouth twice daily at 8:00 AM and 2:00 PM.",
+    "times_of_day": [
+     "morning",
+     "noon"
+    ],
+    "prn": false,
+    "status": "changed",
+    "change_plain": "Take 40 mg by mouth twice daily at 8:00 AM and 2:00 PM.",
+    "purpose_plain": "",
+    "purpose_from_papers": false,
+    "quote": "Furosemide (Lasix) 40 mg tablet",
+    "source": [
+     {
+      "start": 1290,
+      "end": 1321,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "metoprolol succinate",
+    "name_as_written": "Metoprolol succinate ER 50 mg tablet",
+    "dose": "50 mg",
+    "how_plain": "Take 1 tablet by mouth once daily at 8:00 AM.",
+    "times_of_day": [
+     "morning"
+    ],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "",
+    "purpose_from_papers": false,
+    "quote": "Metoprolol succinate ER 50 mg tablet",
+    "source": [
+     {
+      "start": 1554,
+      "end": 1590,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "lisinopril",
+    "name_as_written": "Lisinopril 10 mg tablet",
+    "dose": "10 mg",
+    "how_plain": "Take 1 tablet by mouth once daily at 8:00 AM.",
+    "times_of_day": [
+     "morning"
+    ],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "",
+    "purpose_from_papers": false,
+    "quote": "Lisinopril 10 mg tablet",
+    "source": [
+     {
+      "start": 1645,
+      "end": 1668,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "atorvastatin",
+    "name_as_written": "Atorvastatin 40 mg tablet",
+    "dose": "40 mg",
+    "how_plain": "Take 1 tablet by mouth once daily at bedtime (9:00 PM).",
+    "times_of_day": [
+     "bedtime"
+    ],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "",
+    "purpose_from_papers": false,
+    "quote": "Atorvastatin 40 mg tablet",
+    "source": [
+     {
+      "start": 1723,
+      "end": 1748,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "potassium chloride",
+    "name_as_written": "Potassium chloride 20 mEq tablet (once daily)",
+    "dose": "20 mEq",
+    "how_plain": "Stop.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "stop",
+    "change_plain": "Stop. Your new medicine, spironolactone, keeps your potassium up.",
+    "purpose_plain": "",
+    "purpose_from_papers": false,
+    "quote": "Potassium chloride 20 mEq tablet (once daily)",
+    "source": [
+     {
+      "start": 1848,
+      "end": 1893,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "ibuprofen",
+    "name_as_written": "Ibuprofen (Advil, Motrin) 400 mg as needed",
+    "dose": "400 mg",
+    "how_plain": "Stop.",
+    "times_of_day": [],
+    "prn": true,
+    "status": "stop",
+    "change_plain": "Stop. Ibuprofen and similar pain relievers (naproxen, Aleve) make your body hold on to fluid. Use acetaminophen (Tylenol) for pain instead.",
+    "purpose_plain": "",
+    "purpose_from_papers": false,
+    "quote": "Ibuprofen (Advil, Motrin) 400 mg as needed",
+    "source": [
+     {
+      "start": 1968,
+      "end": 2010,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "followups": [
+   {
+    "with": "Blood test (lab draw) to check potassium and kidney function",
+    "date": "2026-12-08",
+    "time": "9:00 AM",
+    "phone": "(555) 201-4410",
+    "why_plain": "Blood test (lab draw) to check potassium and kidney function",
+    "quote": "Blood test (lab draw) to check potassium and kidney function\n   Date: Tuesday, 12/08/2026 at 9:00 AM\n   Lakeside Outpatient Lab, 1st floor. Phone: (555) 201-4410",
+    "source": [
+     {
+      "start": 2312,
+      "end": 2473,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "with": "Dr. Renata Fieldstone",
+    "date": "2026-12-10",
+    "time": "10:30 AM",
+    "phone": "(555) 201-4500",
+    "why_plain": "Cardiology appointment",
+    "quote": "Cardiology - Dr. Renata Fieldstone\n   Date: Thursday, 12/10/2026 at 10:30 AM\n   Lakeside Heart Clinic, Suite 300. Phone: (555) 201-4500",
+    "source": [
+     {
+      "start": 2478,
+      "end": 2613,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "with": "Dr. Alan Brookmere",
+    "date": "2026-12-15",
+    "time": "2:15 PM",
+    "phone": "(555) 389-7720",
+    "why_plain": "Primary Care appointment",
+    "quote": "Primary Care - Dr. Alan Brookmere\n   Date: Tuesday, 12/15/2026 at 2:15 PM\n   Brookmere Family Medicine. Phone: (555) 389-7720",
+    "source": [
+     {
+      "start": 2618,
+      "end": 2743,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "warning_911": [
+   {
+    "sign_plain": "Chest pain or pressure that lasts more than 5 minutes",
+    "quote": "Chest pain or pressure that lasts more than 5 minutes",
+    "source": [
+     {
+      "start": 4488,
+      "end": 4541,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Severe shortness of breath, or trouble breathing while resting",
+    "quote": "Severe shortness of breath, or trouble breathing while resting",
+    "source": [
+     {
+      "start": 4546,
+      "end": 4608,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Coughing up pink, frothy mucus",
+    "quote": "Coughing up pink, frothy mucus",
+    "source": [
+     {
+      "start": 4613,
+      "end": 4643,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Fainting or passing out",
+    "quote": "Fainting or passing out",
+    "source": [
+     {
+      "start": 4648,
+      "end": 4671,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "A very fast or pounding heartbeat with dizziness",
+    "quote": "A very fast or pounding heartbeat with dizziness",
+    "source": [
+     {
+      "start": 4676,
+      "end": 4724,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "warning_call": [
+   {
+    "sign_plain": "Weight gain of more than 2 pounds in one day or 5 pounds in one week",
+    "phone": "555-201-4500",
+    "quote": "Weight gain of more than 2 pounds in one day or 5 pounds in one\n    week",
+    "source": [
+     {
+      "start": 3995,
+      "end": 4067,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "More swelling in your feet, ankles, legs, or belly",
+    "phone": "555-201-4500",
+    "quote": "More swelling in your feet, ankles, legs, or belly",
+    "source": [
+     {
+      "start": 4072,
+      "end": 4122,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Shortness of breath that is getting worse with activity",
+    "phone": "555-201-4500",
+    "quote": "Shortness of breath that is getting worse with activity",
+    "source": [
+     {
+      "start": 4127,
+      "end": 4182,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Needing more pillows to sleep, or waking up at night short of breath",
+    "phone": "555-201-4500",
+    "quote": "Needing more pillows to sleep, or waking up at night short of\n    breath",
+    "source": [
+     {
+      "start": 4187,
+      "end": 4259,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Feeling dizzy or lightheaded when you stand up",
+    "phone": "555-201-4500",
+    "quote": "Feeling dizzy or lightheaded when you stand up",
+    "source": [
+     {
+      "start": 4264,
+      "end": 4310,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "dos": [
+   {
+    "plain": "Weigh yourself every morning after you urinate and before breakfast, wearing the same amount of clothing.",
+    "quote": "Weigh yourself every morning after you urinate and before breakfast,\nwearing the same amount of clothing. Write the number in your log.",
+    "source": [
+     {
+      "start": 2955,
+      "end": 3089,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Walk for 10 to 15 minutes, 3 times a day.",
+    "quote": "Walk for 10 to 15 minutes, 3 times a day. Add a few minutes each\n    week as you feel able.",
+    "source": [
+     {
+      "start": 3227,
+      "end": 3317,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Rest with your legs raised when you sit.",
+    "quote": "Rest with your legs raised when you sit.",
+    "source": [
+     {
+      "start": 3383,
+      "end": 3422,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Eat less than 2,000 mg of sodium (salt) per day.",
+    "quote": "Eat less than 2,000 mg of sodium (salt) per day. Do not add salt\n    at the table. Avoid canned soups, deli meats, and fast food.",
+    "source": [
+     {
+      "start": 3556,
+      "end": 3684,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Limit all fluids to 2 liters (about 8 cups) per day.",
+    "quote": "Limit all fluids to 2 liters (about 8 cups) per day. This\n    includes water, coffee, soup, and ice cream.",
+    "source": [
+     {
+      "start": 3690,
+      "end": 3795,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "donts": [
+   {
+    "plain": "Do not lift anything heavier than 10 pounds for 1 week.",
+    "quote": "Do not lift anything heavier than 10 pounds for 1 week.",
+    "source": [
+     {
+      "start": 3323,
+      "end": 3377,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Do not add salt at the table. Avoid canned soups, deli meats, and fast food.",
+    "quote": "Do not add salt\n    at the table. Avoid canned soups, deli meats, and fast food.",
+    "source": [
+     {
+      "start": 3605,
+      "end": 3684,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Do not drink alcohol.",
+    "quote": "Do not drink alcohol.",
+    "source": [
+     {
+      "start": 3801,
+      "end": 3821,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "unclear": []
+ },
+ "report": {
+  "total": 28,
+  "verified": 28,
+  "fuzzy": 0,
+  "dropped": 0,
+  "unverified": []
+ },
+ "model": "gemini-3.5-flash-lite",
+ "ms": 8008,
+ "cached": false
+}

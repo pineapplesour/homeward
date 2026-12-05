@@ -1,0 +1,414 @@
+{
+ "plan": {
+  "summary_plain": "You were in the hospital for pneumonia. The main goal at home is to finish your treatment and rest.",
+  "summary_quote": "Mr. Imaginario, you were admitted with fever, cough, and low oxygen levels and were found to have pneumonia (an infection in your right lung).",
+  "medications": [
+   {
+    "name": "amoxicillin-clavulanate",
+    "name_as_written": "amoxicillin-clavulanate (Augmentin)",
+    "dose": "875 mg/125 mg",
+    "how_plain": "Take by mouth twice daily, at 8 AM and 8 PM with food, for 5 more days.",
+    "times_of_day": [
+     "morning",
+     "evening"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "",
+    "purpose_from_papers": false,
+    "quote": "Take amoxicillin-clavulanate (Augmentin) 875 mg/125 mg by mouth twice daily, at 8 AM and 8 PM with food, for 5 more days, with the last dose on the evening of 12/09/2026.",
+    "source": [
+     {
+      "start": 1101,
+      "end": 1270,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "azithromycin",
+    "name_as_written": "azithromycin",
+    "dose": "250 mg",
+    "how_plain": "Take by mouth once daily at 8 AM for 3 more days (12/05, 12/06 and 12/07).",
+    "times_of_day": [
+     "morning"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "",
+    "purpose_from_papers": false,
+    "quote": "Also take azithromycin 250 mg by mouth once daily at 8 AM for 3 more days (12/05, 12/06 and 12/07).",
+    "source": [
+     {
+      "start": 1272,
+      "end": 1370,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "guaifenesin",
+    "name_as_written": "guaifenesin (Mucinex)",
+    "dose": "600 mg",
+    "how_plain": "Take by mouth every 12 hours as needed to loosen mucus.",
+    "times_of_day": [],
+    "prn": true,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "to loosen mucus",
+    "purpose_from_papers": true,
+    "quote": "You may also use two NEW over-the-counter medicines as needed: guaifenesin (Mucinex) 600 mg by mouth every 12 hours as needed to loosen mucus",
+    "source": [
+     {
+      "start": 1372,
+      "end": 1513,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "acetaminophen",
+    "name_as_written": "acetaminophen (Tylenol)",
+    "dose": "650 mg",
+    "how_plain": "Take by mouth every 6 hours as needed for fever or body aches, not to exceed 3,000 mg per day.",
+    "times_of_day": [],
+    "prn": true,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "for fever or body aches",
+    "purpose_from_papers": true,
+    "quote": "and acetaminophen (Tylenol) 650 mg by mouth every 6 hours as needed for fever or body aches, not to exceed 3,000 mg per day.",
+    "source": [
+     {
+      "start": 1515,
+      "end": 1638,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "levothyroxine",
+    "name_as_written": "levothyroxine",
+    "dose": "75 mcg",
+    "how_plain": "Take by mouth once daily at 6 AM on an empty stomach as before.",
+    "times_of_day": [
+     "morning"
+    ],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "",
+    "purpose_from_papers": false,
+    "quote": "Please CONTINUE your levothyroxine 75 mcg by mouth once daily at 6 AM on an empty stomach as before",
+    "source": [
+     {
+      "start": 1640,
+      "end": 1739,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "lisinopril",
+    "name_as_written": "lisinopril",
+    "dose": "10 mg",
+    "how_plain": "Take by mouth once daily in the morning.",
+    "times_of_day": [
+     "morning"
+    ],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "",
+    "purpose_plain": "",
+    "purpose_from_papers": false,
+    "quote": "and CONTINUE your lisinopril 10 mg by mouth once daily in the morning.",
+    "source": [
+     {
+      "start": 1741,
+      "end": 1810,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "dextromethorphan and phenylephrine",
+    "name_as_written": "dextromethorphan and phenylephrine (DayQuil)",
+    "dose": "",
+    "how_plain": "Stop taking this medicine.",
+    "times_of_day": [],
+    "prn": false,
+    "status": "stop",
+    "change_plain": "Stop taking this medicine because the phenylephrine can raise your blood pressure.",
+    "purpose_plain": "",
+    "purpose_from_papers": false,
+    "quote": "STOP the over-the-counter cough and cold medicine that contains dextromethorphan and phenylephrine (DayQuil) that you were taking before admission, because the phenylephrine can raise your blood pressure.",
+    "source": [
+     {
+      "start": 1812,
+      "end": 2015,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "followups": [
+   {
+    "with": "Dr. Tobias Renwick",
+    "date": "2026-12-11",
+    "time": "9:40 AM",
+    "phone": "555-904-2218",
+    "why_plain": "to make sure you are improving",
+    "quote": "please see your primary care doctor, Dr. Tobias Renwick, on Friday 12/11/2026 at 9:40 AM at Renwick Internal Medicine, telephone 555-904-2218, to make sure you are improving.",
+    "source": [
+     {
+      "start": 2062,
+      "end": 2235,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "with": "Willow Creek Imaging",
+    "date": "2027-01-19",
+    "time": "10:00 AM",
+    "phone": "555-904-5500",
+    "why_plain": "repeat chest X-ray in about 6 weeks to make sure the pneumonia has cleared",
+    "quote": "You also need a repeat chest X-ray in about 6 weeks to make sure the pneumonia has cleared; this is scheduled at Willow Creek Imaging on Tuesday 01/19/2027 at 10:00 AM, telephone 555-904-5500, and no appointment with a doctor is needed that day.",
+    "source": [
+     {
+      "start": 2237,
+      "end": 2481,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "warning_911": [
+   {
+    "sign_plain": "severe trouble breathing or are breathing very fast",
+    "quote": "Call 911 or go to the nearest emergency room right away if you have severe trouble breathing or are breathing very fast",
+    "source": [
+     {
+      "start": 3415,
+      "end": 3534,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "chest pain that is worse when you breathe in",
+    "quote": "chest pain that is worse when you breathe in",
+    "source": [
+     {
+      "start": 3536,
+      "end": 3580,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "lips or fingertips that look blue or gray",
+    "quote": "lips or fingertips that look blue or gray",
+    "source": [
+     {
+      "start": 3582,
+      "end": 3623,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "new confusion or are very hard to wake up",
+    "quote": "new confusion or are very hard to wake up",
+    "source": [
+     {
+      "start": 3625,
+      "end": 3666,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "coughing up more than a teaspoon of blood",
+    "quote": "coughing up more than a teaspoon of blood",
+    "source": [
+     {
+      "start": 3668,
+      "end": 3709,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "swelling of your face, lips, or tongue",
+    "quote": "swelling of your face, lips, or tongue",
+    "source": [
+     {
+      "start": 3714,
+      "end": 3752,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "warning_call": [
+   {
+    "sign_plain": "a fever of 100.4 F (38 C) or higher that comes back after it had gone away",
+    "phone": "555-904-2218",
+    "quote": "Please call your primary care doctor at 555-904-2218 if you have a fever of 100.4 F (38 C) or higher that comes back after it had gone away",
+    "source": [
+     {
+      "start": 3014,
+      "end": 3153,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "your cough or mucus gets worse instead of better after 3 days at home",
+    "phone": "555-904-2218",
+    "quote": "if your cough or mucus gets worse instead of better after 3 days at home",
+    "source": [
+     {
+      "start": 3155,
+      "end": 3227,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "you develop diarrhea more than 3 times a day while on the antibiotics",
+    "phone": "555-904-2218",
+    "quote": "if you develop diarrhea more than 3 times a day while on the antibiotics",
+    "source": [
+     {
+      "start": 3229,
+      "end": 3301,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "you have a new rash or itching",
+    "phone": "555-904-2218",
+    "quote": "if you have a new rash or itching",
+    "source": [
+     {
+      "start": 3303,
+      "end": 3336,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "you are unable to keep your antibiotic pills down because of vomiting",
+    "phone": "555-904-2218",
+    "quote": "or if you are unable to keep your antibiotic pills down because of vomiting.",
+    "source": [
+     {
+      "start": 3338,
+      "end": 3413,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "dos": [
+   {
+    "plain": "Rest as much as you need and increase your activity slowly each day.",
+    "quote": "rest as much as you need and increase your activity slowly each day.",
+    "source": [
+     {
+      "start": 2507,
+      "end": 2574,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Use your incentive spirometer (breathing exerciser) 10 times every hour while you are awake for the next week.",
+    "quote": "Use your incentive spirometer (breathing exerciser) 10 times every hour while you are awake for the next week.",
+    "source": [
+     {
+      "start": 2686,
+      "end": 2795,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Drink at least 8 glasses of fluid a day to keep your mucus thin.",
+    "quote": "Drink at least 8 glasses of fluid a day to keep your mucus thin.",
+    "source": [
+     {
+      "start": 2797,
+      "end": 2860,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Eat small, frequent meals if your appetite is low.",
+    "quote": "Eat small, frequent meals if your appetite is low.",
+    "source": [
+     {
+      "start": 2862,
+      "end": 2911,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "donts": [
+   {
+    "plain": "Do not smoke and avoid secondhand smoke.",
+    "quote": "Do not smoke and avoid secondhand smoke",
+    "source": [
+     {
+      "start": 2913,
+      "end": 2952,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "unclear": []
+ },
+ "report": {
+  "total": 25,
+  "verified": 25,
+  "fuzzy": 0,
+  "dropped": 0,
+  "unverified": []
+ },
+ "model": "gemini-3.5-flash-lite",
+ "ms": 7982,
+ "cached": false
+}

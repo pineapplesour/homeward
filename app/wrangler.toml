@@ -1,0 +1,10 @@
+name = "homeward-care"
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"
+
+[ai]
+binding = "AI"
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "fc899f69e798443eae9521367b44bf27"

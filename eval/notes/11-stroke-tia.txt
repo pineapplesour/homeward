@@ -1,0 +1,73 @@
+ASHBURY VALLEY HOSPITAL - STROKE UNIT
+DISCHARGE SUMMARY - PATIENT INSTRUCTIONS (AVS)
+
+Pt: Montgomery L. Unrealson (FICTIONAL)   DOB 01/27/1960   MRN 0055610011
+Adm 12/02/2026   D/C 12/04/2026
+Attending: Dr. Henrietta Valdés-Okafor MD (Vascular Neurology)
+PCP: Dr. Russell Tanaka-Brandt MD
+
+Dx: (1) Minor ischemic stroke, L frontal (NIHSS 2 on adm, 0 at d/c)
+    vs TIA w/ small infarct on MRI; (2) HTN; (3) HLD; (4) T2DM
+Work-up: MRI brain small acute infarct; CTA head/neck no
+significant carotid stenosis; echo nl, no clot; tele - no AFib seen.
+A1c 7.4%, LDL 148.
+
+You had a small stroke. Your symptoms (R hand weakness + trouble
+finding words) are gone. Your risk of another stroke is highest in
+the next few weeks, so taking your meds every day is very important.
+
+MEDICATIONS
+-----------
+NEW   aspirin 81 mg PO daily (AM, 8 AM) x 21 days -- LAST DOSE 12/24/2026,
+      then STOP aspirin. (Short-term "dual antiplatelet" w/ clopidogrel.)
+NEW   clopidogrel (Plavix) 75 mg PO daily, 8 AM. Keep taking AFTER 12/24
+      -- long term, do not stop unless neurology says so.
+NEW   atorvastatin 80 mg PO daily at bedtime (9 PM).
+CHG   lisinopril 10 mg --> 20 mg PO daily, 8 AM (BP goal < 130/80).
+CONT  metformin 1000 mg PO BID w/ breakfast + supper.
+STOP  simvastatin 20 mg nightly -- replaced by atorvastatin. Do NOT take
+      both.
+STOP  fish oil 1000 mg daily -- extra bleeding risk w/ 2 antiplatelets,
+      can discuss restarting w/ PCP later.
+
+Do not take ibuprofen/naproxen. Acetaminophen OK for pain.
+
+FOLLOW-UP
+---------
+* PCP Dr. Tanaka-Brandt ..... Fri 12/11/2026 9:00 AM ... 555-712-3340
+  (BP check, med review)
+* Stroke/Neurology clinic, Dr. Valdés-Okafor ..... Tue 12/22/2026 2:30 PM
+  ... 555-712-8800
+* Outpatient OT/speech eval ..... Mon 12/14/2026 10:00 AM ... 555-712-8845
+* Fasting lab (lipid panel + liver tests) ..... Tue 01/26/2027 7:30 AM
+  ... 555-712-3390 -- nothing to eat after midnight, water OK.
+
+ACTIVITY / DIET
+---------------
+- Walk daily, goal 30 min 5 days/wk.
+- No driving until cleared at neurology visit 12/22.
+- Check BP at home every AM, write it down, bring log to appts.
+- Low-salt (< 2 g sodium), Mediterranean-style diet; limit
+  saturated fat + sweets.
+- No smoking. Limit alcohol to max 1 drink/day.
+
+CALL PCP / NEURO CLINIC IF
+--------------------------
+- Home BP > 160/100 on 2 readings, or < 100/60 w/ dizziness
+- Muscle aches/weakness that are new (possible statin side effect)
+- Easy bruising, nosebleeds, or bleeding gums
+- Black stools
+- Feeling very down or depressed
+
+CALL 911 RIGHT AWAY - BE FAST (do NOT drive yourself)
+-----------------------------------------------------
+- B: sudden loss of Balance or dizziness
+- E: sudden vision loss or double vision (Eyes)
+- F: Face drooping on one side
+- A: Arm or leg weakness or numbness, esp one side
+- S: Speech slurred or trouble finding words
+- T: Time - note when sx started, call 911 now
+Also call 911 for: worst headache of your life, vomiting blood, or
+seizure.
+
+Teach-back done w/ pt + spouse. RN: O. Lindqvist-Mbeki RN 12/04/26 15:10

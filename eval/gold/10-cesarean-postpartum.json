@@ -1,0 +1,34 @@
+{
+  "medications": [
+    {"name": "ibuprofen", "dose": "600 mg", "frequency": "every 6 hours as needed", "times": [], "status": "new", "prn": true},
+    {"name": "acetaminophen", "dose": "1000 mg", "frequency": "every 8 hours as needed", "times": [], "status": "new", "prn": true},
+    {"name": "oxycodone", "dose": "5 mg", "frequency": "every 4 hours as needed for severe pain", "times": [], "status": "new", "prn": true},
+    {"name": "docusate sodium", "dose": "100 mg", "frequency": "twice daily (morning and evening)", "times": [], "status": "new", "prn": false},
+    {"name": "ferrous sulfate", "dose": "325 mg", "frequency": "once daily", "times": [], "status": "new", "prn": false},
+    {"name": "prenatal vitamin", "dose": "1 tablet", "frequency": "once daily", "times": [], "status": "continue", "prn": false},
+    {"name": "labetalol", "dose": "200 mg", "frequency": "twice daily", "times": [], "status": "stop", "prn": false}
+  ],
+  "followups": [
+    {"with": "obstetrics (blood pressure and incision check)", "date": "2026-12-07"},
+    {"with": "lactation consultant", "date": "2026-12-09"},
+    {"with": "pediatrician (baby)", "date": "2026-12-05"},
+    {"with": "obstetrics (postpartum visit)", "date": "2027-01-12"}
+  ],
+  "warning_911": [
+    "heavy bleeding soaking a pad in 1 hour or clots bigger than an egg",
+    "blood pressure 160/110 or higher, severe headache, vision changes, or pain under right ribs",
+    "chest pain or trouble breathing",
+    "seizure",
+    "pain, swelling, and redness in one leg",
+    "thoughts of harming yourself or your baby"
+  ],
+  "warning_call": [
+    "fever 100.4 F (38 C) or higher",
+    "redness, swelling, or drainage from incision, or incision opens",
+    "foul-smelling vaginal discharge",
+    "red, hard, painful area on breast with fever",
+    "pain or burning with urination",
+    "sad, hopeless, or anxious most of the day for more than 2 weeks, or unable to care for self or baby"
+  ],
+  "activity_diet_count": 7
+}

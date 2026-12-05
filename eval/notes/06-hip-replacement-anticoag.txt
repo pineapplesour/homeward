@@ -1,0 +1,97 @@
+CEDAR HOLLOW ORTHOPEDIC & JOINT INSTITUTE
+DISCHARGE INSTRUCTIONS - AFTER VISIT SUMMARY
+
++------------------------+-------------------------------------------+
+| Patient                | Winifred M. Notarealperson (FICTIONAL)    |
+| DOB                    | 02/17/1949                                |
+| MRN                    | 0055560006                                |
+| Surgery date           | 12/03/2026                                |
+| Discharge date         | 12/05/2026                                |
+| Discharged to          | Home with home health PT                  |
+| Attending surgeon      | Dr. Graham Pemberton-Oyelaran, MD         |
+| Procedure              | Right total hip arthroplasty (posterior)  |
+| Diagnosis              | Severe osteoarthritis, right hip          |
++------------------------+-------------------------------------------+
+
+MEDICATION SCHEDULE
++---------------------+---------+--------------+-----------+----------+-----------------------------------+
+| Medication          | Dose    | How often    | Times     | Status   | Notes                             |
++---------------------+---------+--------------+-----------+----------+-----------------------------------+
+| Enoxaparin          | 40 mg   | Once daily   | 8:00 PM   | NEW      | Injection under skin of belly.    |
+| (Lovenox) syringe   |         |              |           |          | Last dose 12/16/2026, then STOP.  |
++---------------------+---------+--------------+-----------+----------+-----------------------------------+
+| Aspirin (enteric    | 81 mg   | Twice daily  | 8:00 AM,  | NEW      | START 12/17/2026 (the morning     |
+| coated)             |         |              | 8:00 PM   |          | after last enoxaparin). Take for  |
+|                     |         |              |           |          | 4 weeks, through 01/13/2027.      |
++---------------------+---------+--------------+-----------+----------+-----------------------------------+
+| Acetaminophen       | 1000 mg | Every 8 hrs  | 6:00 AM,  | NEW      | Scheduled, take even if pain is   |
+| (Tylenol)           |         |              | 2:00 PM,  |          | mild. Max 3,000 mg/day.           |
+|                     |         |              | 10:00 PM  |          |                                   |
++---------------------+---------+--------------+-----------+----------+-----------------------------------+
+| Oxycodone           | 5 mg    | Every 4 hrs  | --        | NEW      | Only if needed for moderate to    |
+|                     |         | as needed    |           |          | severe pain. 1-2 tabs (5-10 mg).  |
++---------------------+---------+--------------+-----------+----------+-----------------------------------+
+| Senna               | 17.2 mg | Once daily   | Bedtime   | NEW      | 2 tabs (8.6 mg each). Skip if     |
+|                     |         |              |           |          | stools are loose.                 |
++---------------------+---------+--------------+-----------+----------+-----------------------------------+
+| Amlodipine          | 5 mg    | Once daily   | 8:00 AM   | CONTINUE | Blood pressure. No change.        |
++---------------------+---------+--------------+-----------+----------+-----------------------------------+
+| Levothyroxine       | 50 mcg  | Once daily   | 6:00 AM   | CONTINUE | Empty stomach, 30 min before food.|
++---------------------+---------+--------------+-----------+----------+-----------------------------------+
+| Meloxicam           | 15 mg   | Once daily   | --        | STOP     | Do NOT take while on blood        |
+|                     |         |              |           |          | thinners. Ask surgeon at visit.   |
++---------------------+---------+--------------+-----------+----------+-----------------------------------+
+
+Blood thinner note: You take ONLY ONE blood thinner at a time.
+Enoxaparin 12/05 to 12/16 --> then aspirin 12/17 to 01/13/2027.
+
+FOLLOW-UP
++-------------------------------+------------------+-----------------+
+| With                          | Date / Time      | Phone           |
++-------------------------------+------------------+-----------------+
+| Home health physical therapy  | 12/06/2026 (1st  | 555-827-0400    |
+| (Cedar Hollow Home Care)      | visit, AM)       |                 |
+| Orthopedic surgery - wound    | 12/17/2026       | 555-827-1150    |
+| check, staple removal         | 9:20 AM          |                 |
+| Primary care - Dr. R. Ainsley | 01/06/2027       | 555-827-6633    |
+|                               | 1:40 PM          |                 |
++-------------------------------+------------------+-----------------+
+
+WOUND CARE
+- Keep the silver dressing on and dry until your 12/17 visit. Do not
+  remove it unless it is more than half soaked.
+- You may shower with the waterproof dressing on. No baths, pools,
+  or hot tubs until cleared by your surgeon.
+
+ACTIVITY (HIP PRECAUTIONS - for 6 weeks)
+- Do not bend your hip past 90 degrees (no low chairs or toilets;
+  use the raised toilet seat).
+- Do not cross your legs or ankles.
+- Do not turn your operated leg or toes inward.
+- Use your walker at all times when walking until PT says otherwise.
+  Weight bearing as tolerated.
+- Do your PT exercises 2 times a day.
+- No driving for 4 weeks.
+
+DIET
+- Regular diet. Eat protein at each meal to help healing.
+- Drink 6-8 glasses of water daily and eat fiber to prevent
+  constipation.
+
+CALL YOUR SURGEON (555-827-1150) IF:
+- Temperature over 101 F
+- Increasing redness, warmth, or drainage from the incision
+- New calf pain or swelling in either leg
+- Unusual bruising, nosebleeds, or bleeding gums
+- Pain not controlled by your medicines
+
+CALL 911 / GO TO THE ER IF:
+- Sudden shortness of breath or chest pain
+- Coughing up blood
+- Your hip "pops" and you cannot move or stand on the leg, or the
+  leg looks shorter or turned
+- Black or bloody stools or vomiting blood
+- Fainting
+
+Reviewed with patient and daughter. Teach-back of enoxaparin
+injection completed.  RN: D. Fairweather-Ng   12/05/2026

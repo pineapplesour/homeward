@@ -1,0 +1,29 @@
+{
+  "medications": [
+    {"name": "apixaban", "dose": "5 mg", "frequency": "twice daily", "times": ["08:00", "20:00"], "status": "new", "prn": false},
+    {"name": "metoprolol succinate", "dose": "50 mg", "frequency": "once daily", "times": ["08:00"], "status": "changed", "prn": false},
+    {"name": "aspirin", "dose": "81 mg", "frequency": "once daily", "times": [], "status": "stop", "prn": false},
+    {"name": "losartan", "dose": "50 mg", "frequency": "once daily", "times": ["08:00"], "status": "continue", "prn": false},
+    {"name": "rosuvastatin", "dose": "10 mg", "frequency": "once daily", "times": ["21:00"], "status": "continue", "prn": false}
+  ],
+  "followups": [
+    {"with": "cardiology", "date": "2026-12-14"},
+    {"with": "primary care", "date": "2026-12-21"},
+    {"with": "heart monitor results (cardiology)", "date": "2027-01-04"}
+  ],
+  "warning_911": [
+    "stroke signs: face drooping, arm or leg weakness, slurred speech, sudden vision loss",
+    "chest pain or pressure",
+    "fainting or passing out",
+    "vomiting blood or black, tarry, or bloody stools",
+    "fall with hit to the head"
+  ],
+  "warning_call": [
+    "racing or fluttering heart over 30 minutes, or resting pulse over 110 or under 50",
+    "more tired, dizzy, or lightheaded than usual",
+    "nosebleeds or bleeding gums hard to stop",
+    "pink, red, or brown urine",
+    "easy bruising or large bruises without injury"
+  ],
+  "activity_diet_count": 6
+}

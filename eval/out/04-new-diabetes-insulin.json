@@ -1,0 +1,472 @@
+{
+ "plan": {
+  "summary_plain": "You were in the hospital for new diabetes with high blood sugar. Your main goal at home is to check your blood sugar, take your medicines, and follow your diet and activity plan.",
+  "summary_quote": "You were found to have diabetes (high blood sugar). You will now take insulin at home plus a diabetes pill.",
+  "medications": [
+   {
+    "name": "insulin glargine",
+    "name_as_written": "Insulin glargine (Lantus SoloStar pen) 100 units/mL",
+    "dose": "14 units",
+    "how_plain": "Inject under the skin once daily at bedtime.",
+    "times_of_day": [
+     "bedtime"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "A long-acting insulin to help control your blood sugar.",
+    "purpose_from_papers": false,
+    "quote": "Inject 14 units subcut (under the skin) once daily at bedtime, 9:00 PM.",
+    "source": [
+     {
+      "start": 912,
+      "end": 987,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "metformin",
+    "name_as_written": "Metformin 500 mg tab",
+    "dose": "500 mg (1 tablet)",
+    "how_plain": "Take by mouth twice a day with breakfast and supper. Take with food to prevent an upset stomach.",
+    "times_of_day": [
+     "morning",
+     "evening"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "A diabetes pill to help lower your blood sugar.",
+    "purpose_from_papers": false,
+    "quote": "1 tab PO BID with breakfast and supper. Take WITH food to prevent upset stomach.",
+    "source": [
+     {
+      "start": 1091,
+      "end": 1175,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "atorvastatin",
+    "name_as_written": "Atorvastatin 20 mg tab",
+    "dose": "20 mg (1 tablet)",
+    "how_plain": "Take by mouth daily at bedtime.",
+    "times_of_day": [
+     "bedtime"
+    ],
+    "prn": false,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "Lowers cholesterol.",
+    "purpose_from_papers": false,
+    "quote": "1 tab PO daily at bedtime.",
+    "source": [
+     {
+      "start": 1211,
+      "end": 1236,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "glucose",
+    "name_as_written": "Glucose tablets 4 g",
+    "dose": "16 g (4 tablets)",
+    "how_plain": "Chew 4 tablets as needed for blood sugar under 70.",
+    "times_of_day": [],
+    "prn": true,
+    "status": "new",
+    "change_plain": "",
+    "purpose_plain": "Used to treat low blood sugar.",
+    "purpose_from_papers": false,
+    "quote": "Chew 4 tabs (16 g) PRN for BG < 70.",
+    "source": [
+     {
+      "start": 1269,
+      "end": 1303,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "name": "lisinopril",
+    "name_as_written": "Lisinopril 20 mg tab",
+    "dose": "20 mg (1 tablet)",
+    "how_plain": "Take by mouth daily in the morning. No change.",
+    "times_of_day": [
+     "morning"
+    ],
+    "prn": false,
+    "status": "continue",
+    "change_plain": "No change.",
+    "purpose_plain": "Blood pressure medication.",
+    "purpose_from_papers": false,
+    "quote": "1 tab PO daily in AM. No change.",
+    "source": [
+     {
+      "start": 1386,
+      "end": 1417,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "followups": [
+   {
+    "with": "Diabetes educator (DSMES class)",
+    "date": "2026-12-11",
+    "time": "1:00 PM",
+    "phone": "(555) 466-1180",
+    "why_plain": "St. Adeline Diabetes Center",
+    "quote": "Diabetes educator (DSMES class) - Fri 12/11/2026 1:00 PM\n  St. Adeline Diabetes Center   (555) 466-1180",
+    "source": [
+     {
+      "start": 2906,
+      "end": 3009,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "with": "PCP Dr. Whitcombe",
+    "date": "2026-12-18",
+    "time": "10:15 AM",
+    "phone": "(555) 466-3925",
+    "why_plain": "Bring blood sugar log for insulin dose adjustment.",
+    "quote": "PCP Dr. Whitcombe - Fri 12/18/2026 10:15 AM\n  (555) 466-3925   -- bring BG log for insulin dose adjustment",
+    "source": [
+     {
+      "start": 3012,
+      "end": 3118,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "with": "Endocrinology - Dr. Ingrid Vasquez-Holm",
+    "date": "2027-01-08",
+    "time": "8:45 AM",
+    "phone": "(555) 466-2270",
+    "why_plain": "Endocrinology follow-up",
+    "quote": "Endocrinology - Dr. Ingrid Vasquez-Holm - Fri 01/08/2027 8:45 AM\n  (555) 466-2270",
+    "source": [
+     {
+      "start": 3121,
+      "end": 3202,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "with": "Eye doctor (diabetic eye exam)",
+    "date": null,
+    "time": "",
+    "phone": "(555) 466-9001",
+    "why_plain": "Call to schedule within 3 months at Clearview Eye Associates.",
+    "quote": "Eye doctor (diabetic eye exam) - call to schedule within 3 months\n  Clearview Eye Associates (555) 466-9001",
+    "source": [
+     {
+      "start": 3205,
+      "end": 3312,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "warning_911": [
+   {
+    "sign_plain": "Blood sugar under 70 and does not come up after treating 2 times.",
+    "quote": "BG < 70 and does not come up after treating 2 times",
+    "source": [
+     {
+      "start": 3886,
+      "end": 3937,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Passing out, seizure, or too confused to eat or drink safely.",
+    "quote": "Passing out, seizure, or too confused to eat or drink safely",
+    "source": [
+     {
+      "start": 3940,
+      "end": 4000,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Blood sugar over 400 with vomiting, fruity breath, or deep fast breathing.",
+    "quote": "BG > 400 with vomiting, fruity breath, or deep fast breathing",
+    "source": [
+     {
+      "start": 4003,
+      "end": 4064,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Chest pain or trouble breathing.",
+    "quote": "Chest pain or trouble breathing",
+    "source": [
+     {
+      "start": 4067,
+      "end": 4098,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "warning_call": [
+   {
+    "sign_plain": "Blood sugar over 300 two times in a row.",
+    "phone": "555-466-3925",
+    "quote": "BG > 300 two times in a row",
+    "source": [
+     {
+      "start": 3484,
+      "end": 3511,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Blood sugar under 70 more than 2 times in one week.",
+    "phone": "555-466-3925",
+    "quote": "BG < 70 more than 2 times in one week",
+    "source": [
+     {
+      "start": 3514,
+      "end": 3551,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Vomiting or diarrhea and cannot keep food or fluids down.",
+    "phone": "555-466-3925",
+    "quote": "Vomiting or diarrhea and cannot keep food or fluids down",
+    "source": [
+     {
+      "start": 3554,
+      "end": 3610,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Very thirsty and urinating a lot even with your medicines.",
+    "phone": "555-466-3925",
+    "quote": "Very thirsty and urinating a lot even with your medicines",
+    "source": [
+     {
+      "start": 3613,
+      "end": 3670,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "sign_plain": "Redness, swelling, or a lump where you inject insulin.",
+    "phone": "555-466-3925",
+    "quote": "Redness, swelling, or a lump where you inject insulin",
+    "source": [
+     {
+      "start": 3673,
+      "end": 3726,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "dos": [
+   {
+    "plain": "Check your blood sugar 4 times a day: before breakfast, before lunch, before supper, and at bedtime.",
+    "quote": "Check BG 4x/day: before breakfast, before lunch, before supper,\nand at bedtime.",
+    "source": [
+     {
+      "start": 1738,
+      "end": 1816,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Write every number in your log book and bring it to all appointments.",
+    "quote": "Write every number in your log book and bring it\nto all appts.",
+    "source": [
+     {
+      "start": 1818,
+      "end": 1879,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "If your blood sugar is under 70, eat or drink 15 grams of fast sugar (4 glucose tablets or 4 oz juice), recheck in 15 minutes, repeat until over 70, then eat a snack.",
+    "quote": "If BG < 70: eat/drink 15 g fast sugar (4 glucose tabs or 4 oz\njuice). Recheck in 15 min. Repeat until BG > 70, then eat a snack.",
+    "source": [
+     {
+      "start": 2121,
+      "end": 2248,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Follow a consistent-carbohydrate diet with 45-60 grams of carbs per meal, 3 meals a day.",
+    "quote": "Follow a consistent-carbohydrate diet: 45-60 g carbs per meal,\n  3 meals/day.",
+    "source": [
+     {
+      "start": 2401,
+      "end": 2477,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Fill half your plate with non-starchy vegetables.",
+    "quote": "Fill half your plate with non-starchy vegetables.",
+    "source": [
+     {
+      "start": 2564,
+      "end": 2612,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Walk 30 minutes a day at least 5 days a week.",
+    "quote": "Walk 30 min/day at least 5 days/week.",
+    "source": [
+     {
+      "start": 2616,
+      "end": 2652,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Check your blood sugar before exercise; if under 100, eat a small snack first.",
+    "quote": "Check BG before exercise;\n  if < 100, eat a small snack first.",
+    "source": [
+     {
+      "start": 2654,
+      "end": 2715,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Carry glucose tablets with you at all times.",
+    "quote": "Carry glucose tabs with you at all times.",
+    "source": [
+     {
+      "start": 2719,
+      "end": 2759,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "donts": [
+   {
+    "plain": "Do not skip your insulin even if you did not eat much.",
+    "quote": "Do NOT skip even if you\ndid not eat much.",
+    "source": [
+     {
+      "start": 1012,
+      "end": 1057,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "Do not skip meals.",
+    "quote": "Do not skip meals.",
+    "source": [
+     {
+      "start": 2479,
+      "end": 2496,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   },
+   {
+    "plain": "No regular soda, sweet tea, or juice (except to treat a low).",
+    "quote": "No regular soda, sweet tea, or juice (except to treat a low).",
+    "source": [
+     {
+      "start": 2500,
+      "end": 2560,
+      "exact": true,
+      "score": 1
+     }
+    ]
+   }
+  ],
+  "unclear": []
+ },
+ "report": {
+  "total": 30,
+  "verified": 29,
+  "fuzzy": 0,
+  "dropped": 1,
+  "unverified": [
+   {
+    "kind": "medications",
+    "item": {
+     "name": "amlodipine",
+     "name_as_written": "Amlodipine 5 mg tab",
+     "dose": "5 mg (1 tablet)",
+     "how_plain": "Take by mouth daily in the morning. No change.",
+     "times_of_day": [
+      "morning"
+     ],
+     "prn": false,
+     "status": "continue",
+     "change_plain": "No change.",
+     "purpose_plain": "Blood pressure medication.",
+     "purpose_from_papers": false,
+     "quote": "1 tab PO daily in AM. No change."
+    },
+    "reason": "the dose number 5 is not in the quoted line"
+   }
+  ]
+ },
+ "model": "gemini-3.5-flash-lite",
+ "ms": 7965,
+ "cached": false
+}
