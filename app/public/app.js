@@ -254,11 +254,16 @@ function renderPlan() {
   const flagged = r.flagged || 0;
   trust.className = `trust${dropped || flagged ? " warn" : ""}`;
   trust.innerHTML = dropped
-    ? `⚠️ ${r.verified} of ${r.total} items were found in your papers. ${dropped} could not be checked and are not shown.${flagged ? ` ${flagged} need a check.` : ""} See why ›`
+    ? `⚠️ ${r.verified} of ${r.total} items were matched to a line in your papers. ${dropped} could not be checked and are not shown.${flagged ? ` ${flagged} need a check.` : ""} See why ›`
     : flagged
-      ? `✅ All ${r.verified} items were found in your papers, word for word. Names, doses, dates and phones were checked against those lines. ⚠️ ${flagged} need a check (time or status). See why ›`
-      : `✅ All ${r.verified} items were found in your papers, word for word. Names, doses, dates, phones, times and status were checked against those lines. How this works ›`;
-  trust.insertAdjacentHTML("beforeend", `<small class="trust-note">Homeward can still miss something. Your papers and your care team come first.</small>`);
+      ? `✅ All ${r.verified} items were matched to a line in your papers. Names, doses, dates and phones were checked against those lines. ⚠️ ${flagged} need a check (time or status). See why ›`
+      : `✅ All ${r.verified} items were matched to a line in your papers. Names, doses, dates, phones, times and status were checked against those lines. How this works ›`;
+  trust.insertAdjacentHTML("beforeend", `<small class="trust-note">The plain-language wording is not checked, and Homeward can still miss something. Your papers and your care team come first.</small>`);
+  // medicines the checker could not confirm are not dropped silently: they are named here
+  const lostMeds = r.unverified.filter((u) => u.kind === "medications").map((u) => u.item.name_as_written || u.item.name).filter(Boolean);
+  const lost = $("#lost");
+  if (lost) lost.innerHTML = lostMeds.length ? `<b>⚠️ Homeward could not check ${lostMeds.length === 1 ? "1 medicine" : `${lostMeds.length} medicines`}: ${lostMeds.map(esc).join(", ")}.</b> ${lostMeds.length === 1 ? "It is" : "They are"} not on this plan. Read ${lostMeds.length === 1 ? "it" : "them"} in your papers and ask your nurse before you leave.` : "";
+  if (lost) lost.hidden = !lostMeds.length;
   $("#doc-text").innerHTML = docHTML(state.text);
   $("#doc-note").textContent = state.redactCount ? `${state.redactCount} personal details hidden` : "";
   $$("#tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === state.tab)));

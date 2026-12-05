@@ -8,7 +8,7 @@ export async function onRequestPost({ request, env }) {
   const text = String(body.text || "").trim();
   if (text.length < 80) return json({ error: "That is too short to be discharge papers. Paste the whole page." }, 400);
   if (text.length > 30000) return json({ error: "That is longer than 30,000 characters. Split it into parts." }, 413);
-  const key = `x6:${await sha256(text)}`;
+  const key = `x7:${await sha256(text)}`;
   try {
     const raw = await cached(env, key, async () => {
       if (!(await rateLimit(env, request, "extract", 40))) throw Object.assign(new Error("Too many requests from this network. Try again in an hour."), { status: 429 });

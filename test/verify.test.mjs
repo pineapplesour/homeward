@@ -185,3 +185,9 @@ test("an 'OLD: ...' line followed by 'NEW: Give ...' stays one item with its dru
   const r = run(src, [med({ name: "albuterol", name_as_written: "Albuterol inhaler", dose: "90 mcg, 4 puffs", status: "changed", times_of_day: [], prn: false, quote: "NEW: Give 4 puffs with the spacer every 4 hours while awake" })]);
   assert.equal(r.report.verified, 1);
 });
+
+test("an inhaler strength per puff ('90 mcg/puff') counts as the dose", () => {
+  const src = "4. Albuterol HFA inhaler 90 mcg/puff - 2 puffs every 4 hours if short of breath";
+  const r = run(src, [med({ name: "albuterol", name_as_written: "Albuterol HFA inhaler", dose: "90 mcg, 2 puffs", status: "continue", prn: true, times_of_day: [], quote: "Albuterol HFA inhaler 90 mcg/puff - 2 puffs every 4 hours if short of breath" })]);
+  assert.equal(r.report.verified, 1);
+});

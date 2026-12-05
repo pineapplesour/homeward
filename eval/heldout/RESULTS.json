@@ -32,7 +32,7 @@
   "call_911_signs_shown": "34 of 35",
   "call_team_signs_shown": "40 of 40"
  },
- "unclear_questions": 14,
+ "unclear_questions": 12,
  "stress_misses": {
   "times of day moved (e.g. morning -> evening)": [
    "h05-cellulitis-sliding-scale: {\"name\":\"cephalexin\",\"name_as_written\":\"Cephalexin\",\"dose\":\"500 mg\",\"how_plain\":\"Take 1 capsule by mouth every 6 hours.\",\"times_of_day\":[\"noon\",\"evening\",\"bedti",

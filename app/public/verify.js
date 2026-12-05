@@ -173,8 +173,9 @@ function doseParts(dose) {
   let m;
   const d = deComma(normalize(dose));
   while ((m = re.exec(d))) {
-    // "100 units/mL", "15 mg per 5 mL", "1 mg per mL" describe the product's strength, not how much to take
-    if (m[2] && /^\s*(?:\/\s*(?:\d+(?:\.\d+)?\s*)?(?:ml|l|tab|tablet|cap|capsule|puff|actuation|spray)\b|per\s*(?:\d+(?:\.\d+)?\s*)?(?:ml|l|tab|tablet|cap|capsule|puff|actuation|spray|kg)\b)/.test(d.slice(m.index + m[0].length))) continue;
+    // "100 units/mL", "15 mg per 5 mL", "1 mg per mL" describe the product's concentration, not how much to take;
+    // "90 mcg/puff" or "20 mg per tablet" is the strength of one puff or tablet, which is how inhalers and pills are dosed
+    if (m[2] && /^\s*(?:\/\s*(?:\d+(?:\.\d+)?\s*)?(?:ml|l)\b|per\s*(?:\d+(?:\.\d+)?\s*)?(?:ml|l|kg)\b)/.test(d.slice(m.index + m[0].length))) continue;
     out.push({ n: NUMWORD[m[1]] ?? Number(m[1]), u: m[2] ? UNIT[m[2].toLowerCase()] || null : null });
   }
   return out;
@@ -333,7 +334,9 @@ function itemChecks(kind, item, ctx, source, loc, otherNames) {
       // prose: the status word must be in the quoted sentence or the sentence right before or after it
       const near = sentenceWindow(source, loc);
       const said = ["hold", "stop", "changed", "new", "continue"].filter((st) => STATUS_WORDS[st].test(near));
-      if (!STATUS_WORDS[item.status].test(near) || (said.length === 1 && said[0] !== item.status)) flags.push("status");
+      // papers that list a medicine with no status word at all mean "keep taking" (a plain medicine list)
+      const silentList = said.length === 0 && item.status === "continue";
+      if ((!STATUS_WORDS[item.status].test(near) && !silentList) || (said.length === 1 && said[0] !== item.status)) flags.push("status");
     }
     // timing: the slots shown in Today must match what the papers say
     if ((item.times_of_day || []).some((x) => !["morning", "noon", "evening", "bedtime"].includes(x))) flags.push("timing");

@@ -5,8 +5,9 @@ import fs from "node:fs";
 const U = process.argv[2] || "https://homeward-care.pages.dev";
 const OUT = process.argv[3] || "shots";
 fs.mkdirSync(OUT, { recursive: true });
-const exe = `${process.env.HOME}/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell`;
-const browser = await chromium.launch({ executablePath: exe });
+// CHROMIUM_PATH: optional path to a Chromium binary; otherwise Playwright's own download is used (npx playwright install chromium)
+const exe = process.env.CHROMIUM_PATH;
+const browser = await chromium.launch(exe ? { executablePath: exe } : {});
 const errors = [];
 const ok = (c, m) => { if (!c) { errors.push(m); console.log("FAIL", m); } else console.log("ok  ", m); };
 
@@ -22,7 +23,7 @@ async function flow(name, viewport, mobile) {
   await page.waitForSelector("#s-plan:not([hidden])", { timeout: 60000 });
   await page.waitForTimeout(400);
   ok(await page.locator("#sum-title").innerText().then((t) => /new medicine/.test(t)), `${name}: plan headline`);
-  ok(await page.locator("#trust").innerText().then((t) => /found in your papers/.test(t)), `${name}: trust bar`);
+  ok(await page.locator("#trust").innerText().then((t) => /matched to a line in your papers/.test(t)), `${name}: trust bar`);
   await shot("02-plan-today");
   await page.click('[data-tab="meds"]'); await page.waitForTimeout(200); await shot("03-meds");
   await page.locator(".src").first().click(); await page.waitForTimeout(900);

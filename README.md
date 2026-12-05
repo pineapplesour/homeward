@@ -12,7 +12,7 @@ Homeward reads the discharge instructions a patient gets when they leave the hos
 - **Appointments** with dates, phones and a calendar file (`.ics`) with reminders
 - **Do and don't** (activity, diet, wound care)
 - **Check yourself**: a teach-back quiz. The patient explains the plan in their own words (typed or spoken), and the AI checks the answer against the papers and lists what to ask the nurse before leaving
-- **Ask**: questions answered only from the papers, with the exact line shown, or "your papers don't say"
+- **Ask**: answers that must come with a line from the papers (shown under the answer), or "your papers don't say"
 - a printable fridge sheet, read-aloud, larger text, a family share link, and translation into 10 languages; medical shorthand left in the plain wording (QHS, BID, PO, PRN, PCP...) is spelled out by code, word for word, so no number changes
 
 Every item has a **"See in my papers"** link that highlights the exact sentence it came from.
@@ -109,7 +109,8 @@ Honest limits: the verifier is rule-based and was tuned on these 19 papers, so a
 ## Responsible use
 
 - Not medical advice and not a medical device; the care team's instructions always come first (stated on the home page, the plan, the fridge sheet).
-- Personal identifiers are hidden **in the browser before sending** (on by default); photos are read on the device; the server stores no papers, only a 24-hour hashed cache of the model output.
+- Personal identifiers are hidden **in the browser before sending** (on by default); photos are read on the device; the server stores no papers, only a 24-hour hashed cache of the model output (if redaction is turned off, that output may contain names).
+- A medicine the checker cannot confirm is named on the plan ("Homeward could not check ..."), not dropped silently.
 - Purpose text that is *not* in the papers is labelled "general info".
 - Emergency questions in Ask return "call 911 now".
 - Hold, unclear status or unclear times become "Ask before you leave" questions instead of guesses.
@@ -127,9 +128,9 @@ npx wrangler pages dev public        # http://localhost:8788
 Deploy: create a KV namespace, put its id in `app/wrangler.toml`, then
 `npx wrangler pages secret put GEMINI_KEYS --project-name <name>` and `npx wrangler pages deploy public --project-name <name>`.
 
-Unit tests of the verifier (24 cases, including `CHANGED: drug` lines with no blank lines between them: old-dose lines, hold and conditional hold, "0.25 mg" vs a numbered list, product strengths, repeated sentences, thresholds, dates and years, phones, shorthand), from the repo root: `node --test test/verify.test.mjs`.
+Unit tests of the verifier (25 cases, including `CHANGED: drug` lines with no blank lines between them: old-dose lines, hold and conditional hold, "0.25 mg" vs a numbered list, product strengths, repeated sentences, thresholds, dates and years, phones, shorthand), from the repo root: `node --test test/verify.test.mjs`.
 
-Evaluation (no dependencies), from the repo root: `node eval/tools/collect.mjs [url]`, `node eval/tools/score.mjs` (add `eval/heldout/notes eval/heldout/gold eval/heldout/out eval/heldout/RESULTS.json` for the held-out set). Browser end-to-end test with screenshots: `cd e2e && npm i && node e2e.mjs [url]`.
+Evaluation (no dependencies), from the repo root: `node eval/tools/collect.mjs [url]`, `node eval/tools/score.mjs` (add `eval/heldout/notes eval/heldout/gold eval/heldout/out eval/heldout/RESULTS.json` for the held-out set). Browser end-to-end test with screenshots: `cd e2e && npm i && npx playwright install chromium && node e2e.mjs [url]` (or set `CHROMIUM_PATH` to an existing Chromium).
 
 ## Layout
 

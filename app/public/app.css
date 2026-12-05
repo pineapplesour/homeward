@@ -207,8 +207,9 @@ mark.flash{animation:flash 1.2s ease 2}
   .kpi{padding:8px 6px;text-align:center}
   .kpi b{font-size:20px}
   .kpi span{font-size:11px;line-height:1.25;display:block}
-  .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;overflow:visible}
-  .tabs button{padding:8px 4px;font-size:14px;text-align:center}
+  .tabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}
+  .tabs.end{-webkit-mask-image:none;mask-image:none}
+  .tabs button{padding:8px 11px;font-size:15px}
   .tabs .lg{display:none}
   .tabs .sm{display:inline}
   .topnav select{max-width:96px}
@@ -232,3 +233,4 @@ html.big main{zoom:1.18}
 #btn-big[aria-pressed=true]{background:var(--g900);color:#fff}
 .s.rule{color:#b25000;font-weight:600}
 .answer .quote{margin-top:6px;padding-left:10px;border-left:3px solid var(--g200,#e5e8eb);color:var(--g700,#4e5968);font-size:14px}
+.lost{margin-top:8px;padding:12px 14px;border-radius:12px;background:#fff4e5;color:#8a4b00;font-size:14px;line-height:1.5}
