@@ -4,19 +4,19 @@
   "gold": 60,
   "recall": 100,
   "precision": 100,
-  "status_accuracy": 91.7,
+  "status_accuracy": 93.3,
   "dose_accuracy": 89.5
  },
  "today_schedule": {
   "medicines": 60,
-  "shown_at_the_gold_time": 21,
+  "shown_at_the_gold_time": 22,
   "shown_at_a_wrong_time": 1,
-  "not_placed_on_schedule": 38,
+  "not_placed_on_schedule": 37,
   "with_a_time_in_the_papers": {
    "medicines": 27,
-   "shown_at_the_gold_time": 21,
+   "shown_at_the_gold_time": 22,
    "shown_at_a_wrong_time": 1,
-   "kept_off_with_check_the_time": 5
+   "kept_off_with_check_the_time": 4
   }
  },
  "followups": {
@@ -32,7 +32,7 @@
   "call_911_signs_shown": "34 of 35",
   "call_team_signs_shown": "40 of 40"
  },
- "unclear_questions": 15,
+ "unclear_questions": 14,
  "stress_misses": {
   "times of day moved (e.g. morning -> evening)": [
    "h05-cellulitis-sliding-scale: {\"name\":\"cephalexin\",\"name_as_written\":\"Cephalexin\",\"dose\":\"500 mg\",\"how_plain\":\"Take 1 capsule by mouth every 6 hours.\",\"times_of_day\":[\"noon\",\"evening\",\"bedti",
@@ -148,14 +148,8 @@
    "id": "h03-gi-bleed-ppi",
    "gold": 8,
    "found": 8,
-   "status": 7,
-   "dose": 8,
-   "badStatus": [
-    "metoprolol tartrate:hold->changed"
-   ],
-   "notPlaced": [
-    "metoprolol tartrate"
-   ]
+   "status": 8,
+   "dose": 8
   },
   {
    "id": "h04-pediatric-croup",

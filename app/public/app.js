@@ -256,8 +256,8 @@ function renderPlan() {
   trust.innerHTML = dropped
     ? `⚠️ ${r.verified} of ${r.total} items were found in your papers. ${dropped} could not be checked and are not shown.${flagged ? ` ${flagged} need a check.` : ""} See why ›`
     : flagged
-      ? `✅ All ${r.verified} items were found in your papers, with matching names, doses, dates and phones. ⚠️ ${flagged} need a check (time or status). See why ›`
-      : `✅ All ${r.verified} items were found in your papers, with matching names, doses, dates, phones, times and status. How this works ›`;
+      ? `✅ All ${r.verified} items were found in your papers, word for word. Names, doses, dates and phones were checked against those lines. ⚠️ ${flagged} need a check (time or status). See why ›`
+      : `✅ All ${r.verified} items were found in your papers, word for word. Names, doses, dates, phones, times and status were checked against those lines. How this works ›`;
   trust.insertAdjacentHTML("beforeend", `<small class="trust-note">Homeward can still miss something. Your papers and your care team come first.</small>`);
   $("#doc-text").innerHTML = docHTML(state.text);
   $("#doc-note").textContent = state.redactCount ? `${state.redactCount} personal details hidden` : "";
@@ -310,8 +310,11 @@ function unclearHTML() {
 function takenKey() { return `hw:${state.docKey}:${new Date().toISOString().slice(0, 10)}`; }
 function getTaken() { try { return JSON.parse(localStorage.getItem(takenKey()) || "{}"); } catch { return {}; } }
 
+// a dose rule copied word for word from the papers ("Hold dose if heart rate under 55")
+const holdRule = (m) => (m.hold_rule ? `<div class="s rule">⚠️ Your papers say: “${esc(m.hold_rule)}”</div>` : "");
+const fromPapers = (m) => (checks(m).includes("status_from_papers") ? '<span class="badge gen" title="The AI said on hold; your papers state this status, so it is used.">status from your papers</span>' : "");
 function medRow(m, ico = "💊", extra = "") {
-  return `<div class="row"><span class="ico">${ico}</span><div class="body"><div class="t">${esc(cap(m.name))} ${esc(m.dose)}${trimBadge(m)}${extra}</div><div class="s">${esc(T(`medications.${m.i}.how_plain`, m.how_plain))}</div><div class="q">${srcBtn(m)}</div></div></div>`;
+  return `<div class="row"><span class="ico">${ico}</span><div class="body"><div class="t">${esc(cap(m.name))} ${esc(m.dose)}${trimBadge(m)}${extra}</div><div class="s">${esc(T(`medications.${m.i}.how_plain`, m.how_plain))}</div>${holdRule(m)}<div class="q">${srcBtn(m)}</div></div></div>`;
 }
 function tabToday() {
   const meds = state.plan.medications.map((m, i) => ({ ...m, i }));
@@ -327,7 +330,7 @@ function tabToday() {
       const on = !!taken[id];
       return `<div class="row${on ? " taken" : ""}"><button class="check" data-take="${id}" aria-pressed="${on}" aria-label="Mark ${esc(m.name)} as taken" type="button">${on ? "✓" : ""}</button>
       <div class="body"><div class="t">${esc(cap(m.name))} ${esc(m.dose)}${trimBadge(m)}${m.status === "new" || m.status === "changed" ? `<span class="badge ${m.status}">${STATUS[m.status]}</span>` : ""}${checks(m).includes("status") ? '<span class="badge warn">status unclear</span>' : ""}</div>
-      <div class="s">${esc(T(`medications.${m.i}.how_plain`, m.how_plain))}</div><div class="q">${srcBtn(m)}</div></div></div>`;
+      <div class="s">${esc(T(`medications.${m.i}.how_plain`, m.how_plain))}</div>${holdRule(m)}<div class="q">${srcBtn(m)}</div></div></div>`;
     }).join("")}</div>`;
   }
   const unsure = active.filter((m) => !m.prn && checks(m).includes("timing"));
@@ -362,9 +365,9 @@ function tabMeds() {
     const list = meds.filter((m) => m.status === st);
     if (!list.length) return "";
     return `<div class="group"><h3>${groups[st]}</h3>${list.map((m) => `<div class="row"><span class="ico"${st === "stop" ? ' style="background:var(--red50)"' : ""}>${st === "stop" ? "⛔" : "💊"}</span><div class="body">
-      <div class="t">${esc(cap(m.name))} ${esc(m.dose)}${trimBadge(m)}<span class="badge ${m.status}">${STATUS[m.status]}</span>${m.prn ? '<span class="badge prn">As needed</span>' : ""}${checks(m).includes("status") ? '<span class="badge warn">status unclear</span>' : ""}${checks(m).includes("timing") ? '<span class="badge warn">time unclear</span>' : ""}</div>
+      <div class="t">${esc(cap(m.name))} ${esc(m.dose)}${trimBadge(m)}<span class="badge ${m.status}">${STATUS[m.status]}</span>${m.prn ? '<span class="badge prn">As needed</span>' : ""}${checks(m).includes("status") ? '<span class="badge warn">status unclear</span>' : ""}${checks(m).includes("timing") ? '<span class="badge warn">time unclear</span>' : ""}${fromPapers(m)}</div>
       ${m.name_as_written && normalizeName(m.name_as_written) !== normalizeName(m.name) ? `<div class="s">Written as “${esc(m.name_as_written)}”</div>` : ""}
-      <div class="s">${esc(T(`medications.${m.i}.how_plain`, m.how_plain))}</div>
+      <div class="s">${esc(T(`medications.${m.i}.how_plain`, m.how_plain))}</div>${holdRule(m)}
       ${m.change_plain ? `<div class="s"><b>What changed:</b> ${esc(T(`medications.${m.i}.change_plain`, m.change_plain))}</div>` : ""}
       ${m.purpose_plain ? `<div class="s"><b>For:</b> ${esc(T(`medications.${m.i}.purpose_plain`, m.purpose_plain))}${m.purpose_from_papers === false ? '<span class="badge gen" title="Your papers do not say what this is for. This is general information.">general info</span>' : ""}</div>` : ""}
       <div class="q">${srcBtn(m)}</div></div></div>`).join("")}</div>`;
@@ -513,6 +516,7 @@ function bindAsk() {
       box.innerHTML = d.emergency
         ? `<div class="answer sos"><b>This may be an emergency. Call 911 now.</b><br>${esc(d.answer)}</div>`
         : `<div class="answer ${d.answered ? "" : "no"}"><b>${d.answered ? "From your papers:" : "Your papers don't say."}</b> ${esc(d.answer)}
+          ${d.answered && d.source ? d.source.slice(0, 2).map((x) => `<div class="s quote">“${esc(state.text.slice(x.start, x.end).replace(/\s+/g, " "))}”</div>`).join("") : ""}
           ${src ? `<div><button class="src" data-src="${src.start}:${src.end}" type="button">See the line ›</button></div>` : ""}</div>`;
     } catch (err) { box.innerHTML = `<div class="answer no">${esc(err.message || "Could not answer right now.")}</div>`; }
   });
@@ -545,7 +549,7 @@ $("#trust").addEventListener("click", () => {
   const r = state.report, m = state.meta;
   const reasons = r.unverified.map((u) => `<li><b>${esc(labelOf(u))}</b>: ${esc(u.reason)}</li>`).join("");
   const flaggedList = [...state.plan.medications].filter((x) => checks(x).some((c) => c !== "time_unspecified"))
-    .map((x) => `<li><b>${esc(cap(x.name))}</b>: ${checks(x).filter((c) => c !== "time_unspecified").map((c) => ({ hold: "your papers say to hold it, so it is shown as on hold", status: "the papers don't clearly say new / changed / stop / keep taking", timing: "the times don't match the papers, so it is not on the schedule" }[c])).join("; ")}</li>`).join("");
+    .map((x) => `<li><b>${esc(cap(x.name))}</b>: ${checks(x).filter((c) => c !== "time_unspecified").map((c) => ({ hold: "your papers say to hold it, so it is shown as on hold", status: "the papers don't clearly say new / changed / stop / keep taking", timing: "the times don't match the papers, so it is not on the schedule", status_from_papers: "the AI said on hold, but your papers state another status, so that one is used" }[c])).join("; ")}</li>`).join("");
   sheet(`<h2>What Homeward checks, and what it doesn't</h2>
   <p>The AI (${esc(m.model || "")}) must copy the exact sentence each item came from. Then a separate checker, plain code with no AI, makes sure that:</p>
   <ul><li>the sentence is really in your papers,</li><li>the medicine name and its dose (number and unit) are written for that medicine, not taken from an old dose or a different drug,</li>

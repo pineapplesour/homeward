@@ -139,3 +139,26 @@ test("medical shorthand in the plain wording is spelled out, numbers unchanged",
   const r = run(src, [med({ name: "atorvastatin", name_as_written: "Atorvastatin", dose: "40 mg", status: "continue", times_of_day: ["bedtime"], how_plain: "Take 1 tablet PO QHS. Ask your PCP before stopping.", quote: "Atorvastatin 40 mg - 1 tablet by mouth QHS" })]);
   assert.equal(r.plan.medications[0].how_plain, "Take 1 tablet by mouth at bedtime. Ask your regular doctor before stopping.");
 });
+
+test("a conditional hold ('Hold dose if heart rate under 55') does not put a CHANGED medicine on hold", () => {
+  const src = "| Medicine | How to take | Status |\n|---|---|---|\n| metoprolol tartrate 25 mg tablet | OLD: 50 mg twice daily / NEW: 25 mg (1 tablet) twice daily. Hold dose if heart rate under 55. | CHANGED |";
+  const r = run(src, [med({ name: "metoprolol tartrate", name_as_written: "metoprolol tartrate", dose: "25 mg", status: "changed", times_of_day: ["morning", "evening"], quote: "NEW: 25 mg (1 tablet) twice daily. Hold dose if heart rate under 55." })]);
+  const m = r.plan.medications[0];
+  assert.equal(m.status, "changed");
+  assert.ok(!m.checks.includes("hold"));
+  assert.match(m.hold_rule, /Hold dose if heart rate under 55/);
+});
+
+test("a real hold is still caught", () => {
+  const r = run("HOLD:\n  HOLD metformin 500 mg until seen by PCP.", [med({ name: "metformin", name_as_written: "metformin", dose: "500 mg", status: "continue", times_of_day: ["morning"], quote: "HOLD metformin 500 mg until seen by PCP." })]);
+  assert.equal(r.plan.medications[0].status, "hold");
+});
+
+test("the AI's 'hold' is corrected to the status the papers state", () => {
+  const src = "| Medicine | How to take | Status |\n|---|---|---|\n| metoprolol tartrate 25 mg tablet | OLD: 50 mg twice daily / NEW: 25 mg (1 tablet) twice daily. Hold dose if heart rate under 55. | CHANGED |";
+  const r = run(src, [med({ name: "metoprolol tartrate", name_as_written: "metoprolol tartrate 25 mg tablet", dose: "25 mg", status: "hold", times_of_day: ["morning", "evening"], quote: "metoprolol tartrate 25 mg tablet | OLD: 50 mg twice daily / NEW: 25 mg (1 tablet) twice daily. Hold dose if heart rate under 55. | CHANGED" })]);
+  const m = r.plan.medications[0];
+  assert.equal(m.status, "changed");
+  assert.ok(m.checks.includes("status_from_papers"));
+  assert.ok(!r.plan.unclear.some((u) => /hold metoprolol/i.test(u.question)));
+});

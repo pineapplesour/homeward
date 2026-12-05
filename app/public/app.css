@@ -99,6 +99,7 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--b500);outline-of
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{white-space:nowrap;padding:9px 12px;border-radius:99px;font-weight:600;font-size:15px;color:var(--g600)}
 .tabs button[aria-selected=true]{background:var(--g900);color:#fff}
+.tabs .sm{display:none}
 .panel{min-height:200px}
 .group{background:#fff;border-radius:var(--r-l);padding:8px 20px;margin-bottom:12px}
 .group h3{font-size:15px;color:var(--g600);margin:14px 0 4px;font-weight:600;display:flex;gap:8px;align-items:center}
@@ -206,8 +207,10 @@ mark.flash{animation:flash 1.2s ease 2}
   .kpi{padding:8px 6px;text-align:center}
   .kpi b{font-size:20px}
   .kpi span{font-size:11px;line-height:1.25;display:block}
-  .tabs{flex-wrap:wrap;gap:4px 2px;overflow:visible}
-  .tabs button{padding:7px 10px;font-size:14px}
+  .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;overflow:visible}
+  .tabs button{padding:8px 4px;font-size:14px;text-align:center}
+  .tabs .lg{display:none}
+  .tabs .sm{display:inline}
   .topnav select{max-width:96px}
 }
 @media print{
@@ -227,3 +230,5 @@ mark.flash{animation:flash 1.2s ease 2}
 .trust-note{display:block;flex-basis:100%;font-weight:500;font-size:13px;opacity:.8;margin-top:4px}
 html.big main{zoom:1.18}
 #btn-big[aria-pressed=true]{background:var(--g900);color:#fff}
+.s.rule{color:#b25000;font-weight:600}
+.answer .quote{margin-top:6px;padding-left:10px;border-left:3px solid var(--g200,#e5e8eb);color:var(--g700,#4e5968);font-size:14px}

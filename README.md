@@ -45,11 +45,11 @@ The verifier (`app/public/verify.js`, shared by the browser, the API and the eva
 4. appointment dates are written there in some form (12/17, Dec 17, 2026-12-17...), and phone numbers exist in the papers. If the papers never give the **year** (and are not from late the year before, as with a December discharge and a January visit), the AI had to guess it: the date is shown without a year, kept out of the calendar file, and turned into an "Ask for the full date" question.
 
 **Soft checks** (fail = shown with a warning, not placed on the Today schedule, and turned into an "Ask before you leave" question):
-5. **status**: the status the papers declare for the item (`NEW metformin`, `[STOPPED] Aspirin`, a status column in a table, or the section header such as `CHANGED - Take these differently`) must match the AI's status; in prose, the status word must be in the quoted sentence or next to it. If the papers say **hold** ("do not take until seen by your doctor"), the medicine is shown as *on hold*, whatever the AI said,
+5. **status**: the status the papers declare for the item (`NEW metformin`, `[STOPPED] Aspirin`, a status column in a table, or the section header such as `CHANGED - Take these differently`) must match the AI's status; in prose, the status word must be in the quoted sentence or next to it. If the papers say **hold** ("do not take until seen by your doctor"), the medicine is shown as *on hold*, whatever the AI said. A rule for single doses ("hold dose if heart rate under 55") is not "on hold": it is shown word for word under the medicine, and if the AI called such a medicine "hold" while the papers state another status (e.g. a `CHANGED` table column), the papers' status is used, because taking a medicine off the plan is the dangerous direction,
 6. **times of day**: the AI's morning / midday / evening / bedtime must match the clock times (8 AM, 9 PM, noon, midnight) or the words (breakfast, QHS, BID, TID...) in the item. A medicine whose papers say "once daily" but no time is listed under "Your papers don't say what time" instead of being given a guessed time,
 7. an **amount** the papers don't write (the AI adding "1 tablet" when the papers say "take 40 mg" of 20 mg tablets) is removed from the displayed dose and marked.
 
-A list item ends at a blank line, the next bullet, or a heading line such as `HOLD:` or `STOP - do not take these anymore:`, so a neighbouring drug's status or dose never counts. If the same sentence appears several times (e.g. "1 tab PO daily" under three drugs), the occurrence whose surroundings pass is used, so the highlight lands on the right drug. The **Ask** answers follow the same rule: an answer that claims to come from the papers must carry a quote that is found in the papers (the checker confirms the quote, not that the answer's wording matches it), or it is downgraded to "I could not find this in your papers, so I won't guess." **Translations** keep a sentence only if it contains exactly the same numbers as the English one; otherwise that line stays in English. A **shared link** is re-verified on the receiving device.
+A list item ends at a blank line, the next bullet, or a heading line such as `HOLD:` or `STOP - do not take these anymore:`, so a neighbouring drug's status or dose never counts. If the same sentence appears several times (e.g. "1 tab PO daily" under three drugs), the occurrence whose surroundings pass is used, so the highlight lands on the right drug. The **Ask** answers follow the same rule: an answer that claims to come from the papers must carry a quote that is found in the papers, and every number in the answer must be in those lines (otherwise only the lines are shown); the checker does not verify that the answer's wording means the same as the line. Otherwise it is downgraded to "I could not find this in your papers, so I won't guess." **Translations** keep a sentence only if it contains exactly the same numbers as the English one; otherwise that line stays in English. A **shared link** is re-verified on the receiving device.
 
 ## AI used
 
@@ -69,15 +69,17 @@ Two sets of synthetic discharge papers (fictional patients, gold labels written 
 - `eval/notes/` (11 papers, development set): heart failure, appendectomy, child asthma, new insulin, COPD steroid taper, hip replacement with enoxaparin, pneumonia, atrial fibrillation, kidney stone, C-section, stroke/TIA. Tables, dense prose, abbreviations, a weight-based child dose.
 - `eval/heldout/` (8 papers, written separately to be hard): medicines on HOLD, OLD vs NEW dose lines, dates without a year, clock times and BID/TID/QHS/q8h, sliding-scale insulin, a rivaroxaban starter pack, portal tables, the patient's and family's names inside the text, numeric thresholds, a contradictory instruction. **Their first, unseen run is recorded in [`eval/heldout/FIRST_RUN.md`](eval/heldout/FIRST_RUN.md)**; bugs it exposed were then fixed, so the numbers below for this set are after those fixes.
 
+Model outputs: 16 of the 19 saved outputs come from Gemini 3.5 Flash-Lite and 3 from the first fallback, Gemini 3.1 Flash-Lite (the `model` field of each `out/*.json`). The demo example "A medicine on hold" is held-out paper h01, so the demo is not an unseen case.
+
 Reproduce: `node eval/tools/collect.mjs [url] [notesDir] [outDir]` then `node eval/tools/score.mjs [notesDir] [goldDir] [outDir] [results.json]`.
 
 | Measure | Dev (11) | Held-out (8) |
 | --- | --- | --- |
 | Medicines found / precision | 69 of 69 / 100% | 60 of 60 / 100% |
-| Status (new, changed, stop, continue, hold) matches gold | 100% | 91.7% (mismatches are flagged "status unclear" on screen) |
+| Status (new, changed, stop, continue, hold) matches gold | 100% | 93.3% (most mismatches are flagged "status unclear" on screen) |
 | Dose matches gold (all gold numbers present) | 100% | 89.5% (misses: amount such as "1 capsule" not given) |
 | Appointments found / dates right | 30 of 32 / 100% | 19 of 19 / 100% |
-| Medicines with a time in the papers that Today shows at the gold time (`today_schedule.with_a_time_in_the_papers`) | - | 21 of 27 (1 shown at evening instead of bedtime for 9 PM, 5 kept off the schedule as "check the time") |
+| Medicines with a time in the papers that Today shows at the gold time (`today_schedule.with_a_time_in_the_papers`) | - | 22 of 27 (1 shown at evening instead of bedtime for 9 PM, 4 kept off the schedule as "check the time") |
 | Items that passed the verifier (none wrongly hidden that I found) | 300 of 300 | 195 of 195 |
 | Warning signs shown (`warnings.call_911_signs_shown`, `call_team_signs_shown`; a gold sign counts when a shown item quotes 60%+ of its words) | 911: 58 of 59, care team: 56 of 57 | 911: 34 of 35, care team: 40 of 40 |
 
@@ -125,7 +127,7 @@ npx wrangler pages dev public        # http://localhost:8788
 Deploy: create a KV namespace, put its id in `app/wrangler.toml`, then
 `npx wrangler pages secret put GEMINI_KEYS --project-name <name>` and `npx wrangler pages deploy public --project-name <name>`.
 
-Unit tests of the verifier (18 cases: old-dose lines, hold, "0.25 mg" vs a numbered list, product strengths, repeated sentences, thresholds, dates and years, phones), from the repo root: `node --test test/verify.test.mjs`.
+Unit tests of the verifier (22 cases: old-dose lines, hold and conditional hold, "0.25 mg" vs a numbered list, product strengths, repeated sentences, thresholds, dates and years, phones, shorthand), from the repo root: `node --test test/verify.test.mjs`.
 
 Evaluation (no dependencies), from the repo root: `node eval/tools/collect.mjs [url]`, `node eval/tools/score.mjs` (add `eval/heldout/notes eval/heldout/gold eval/heldout/out eval/heldout/RESULTS.json` for the held-out set). Browser end-to-end test with screenshots: `cd e2e && npm i && node e2e.mjs [url]`.
 
@@ -136,6 +138,7 @@ app/public/      index.html, app.js (UI), verify.js (verifier), redact.js, sampl
 app/functions/   _lib.js (model chain, cache, rate limit), _prompts.js, api/{extract,grade,ask,translate,health}.js
 eval/            notes/, gold/, out/ (model outputs), tools/, RESULTS.json
 test/            unit tests of the verifier (node:test)
+video/           scripts that made the demo video (Gemini TTS, screencast recorder, ffmpeg composer)
 e2e/             Playwright end-to-end test
 ```
 

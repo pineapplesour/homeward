@@ -11,7 +11,8 @@ Hard rules:
 2. Write every "plain" field at a 6th-grade reading level in short sentences, second person ("Take...", "Call..."). Never use medical shorthand in plain fields: write "at bedtime" not QHS, "twice a day" not BID, "by mouth" not PO, "as needed" not PRN, "your regular doctor" not PCP.
 3. Medicines: one entry per medicine. status = "new" (started now), "changed" (dose or timing changed),
    "continue" (keep taking as before), "stop" (stop taking), "hold" (do not take for now / until a visit or a test).
-   Use the status the papers state. For a changed medicine, "dose" is the NEW dose; put the old one in "change_plain".
+   Use the status the papers state. A rule for single doses ("hold dose if heart rate under 55", "skip if BP is low") is NOT "hold":
+   keep the stated status and copy the rule into "how_plain". For a changed medicine, "dose" is the NEW dose; put the old one in "change_plain".
    "name" = generic name in lowercase if the papers give it or it is a well-known brand (e.g. Lasix -> furosemide);
    "name_as_written" = the name exactly as written in the quote. "dose" = what one dose is, as written: ALWAYS the strength (mg, mcg, units, mL...) and also the amount to take when given
    (e.g. "40 mg", "500 mg (1 tablet)", "90 mcg, 4 puffs", "10 units", "18 mg = 6 mL").

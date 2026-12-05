@@ -1,0 +1,13 @@
+[
+ "When you leave the hospital, you get pages like these. In one study, only twenty-eight percent of patients could list all their medicines on the day they went home. Almost one in five Medicare patients is back in the hospital within a month.",
+ "Homeward turns these papers into a plan you can follow. But an AI summary that quietly changes a dose is dangerous. So Homeward follows one rule: no quote, no claim.",
+ "Let's open an example. Names, birth date and record number are hidden in the browser before anything is sent. Then the AI pulls out every medicine, warning sign and appointment, each with the exact sentence it came from.",
+ "A separate checker, plain code with no AI, finds each sentence in the papers. It checks the drug name, the dose and its unit, dates, phone numbers, the status, and the times of day. Anything that fails is hidden, and listed with the reason.",
+ "Today shows what to take, and when. Medicines are grouped as new, changed, stop, and keep taking. And every line links back to the exact words in your papers.",
+ "Warning signs are split into: call nine one one now, and call your care team. Appointments go straight into your calendar, with reminders.",
+ "Here is a harder one. The papers say to hold metformin, so Homeward shows it on hold, and adds a question to ask before you leave. The AI wrote one tablet of furosemide, but the papers only say forty milligrams, and the tablets are twenty. So that amount is removed and marked. And medicines with no time in the papers are not given a guessed time.",
+ "Next, teach-back. Nurses ask patients to explain the plan in their own words. Homeward does the same. It grades your answer against your papers, and tells you what you missed.",
+ "You can also ask questions. Every answer must show the line it came from in your papers. If your papers don't say, Homeward tells you so, instead of guessing.",
+ "Does the checker work? I wrote nineteen test papers. On the first run of the eight harder ones, Homeward found fifty-nine of sixty medicines. Then I injected realistic errors, like old doses and flipped status. The checker caught almost all of them, and every miss is published.",
+ "It speaks ten languages, and prints a fridge sheet. Homeward. Your discharge papers, made into a plan you can follow. Try it at homeward-care dot pages dot dev."
+]

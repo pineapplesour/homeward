@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+body{margin:0;background:#f2f4f6;font-family:"Pretendard Variable",sans-serif;color:#191f28;display:flex;align-items:center;justify-content:center;height:100vh}
+.w{width:1240px}
+h1{font-size:38px;letter-spacing:-1px;margin:0 0 6px}
+p.s{color:#4e5968;font-size:19px;margin:0 0 22px}
+.g{display:grid;grid-template-columns:1fr 1.25fr;gap:18px}
+.c{background:#fff;border-radius:20px;padding:22px 26px}
+.c h2{font-size:17px;color:#6b7684;margin:0 0 12px;font-weight:600}
+.k{display:flex;gap:12px;margin-bottom:12px}
+.k div{flex:1;background:#f9fafb;border-radius:14px;padding:12px 14px}
+.k b{display:block;font-size:34px;letter-spacing:-1px;color:#3182f6}
+.k span{font-size:14px;color:#6b7684}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td{padding:7px 4px;border-top:1px solid #f2f4f6}
+td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+tr.hl td{opacity:0;transform:translateX(-10px);transition:.4s}
+tr.on td{opacity:1;transform:none}
+.foot{color:#8b95a1;font-size:14px;margin-top:14px}
+</style></head><body><div class="w">
+<h1>Does the checker work?</h1>
+<p class="s">19 synthetic discharge papers I wrote, with hand-written answers. 8 harder ones were written separately; their first run is published as is.</p>
+<div class="g">
+<div class="c"><h2>What the AI found</h2>
+<div class="k"><div><b>59/60</b><span>medicines found on the first run of the 8 harder papers</span></div><div><b>129/129</b><span>all 19 papers, after fixing what that run found; 0 extra</span></div></div>
+<div class="k"><div><b>92/94</b><span>“call 911” warning signs shown</span></div><div><b>49/51</b><span>appointments found</span></div></div>
+<div class="k"><div><b>22/27</b><span>times placed right; 4 more kept off as “check the time”</span></div><div><b>33/33</b><span>names hidden in the browser (18/33 on the first run)</span></div></div>
+</div>
+<div class="c"><h2>Realistic errors injected into correct items</h2>
+<table id="t">
+<tr class="hl"><td>Dose swapped for the OLD dose</td><td>5 / 5 caught</td></tr>
+<tr class="hl"><td>Dose swapped for another drug's dose</td><td>109 / 115</td></tr>
+<tr class="hl"><td>Drug name swapped on a real line</td><td>129 / 129</td></tr>
+<tr class="hl"><td>Status flipped (stop → keep taking)</td><td>122 / 129</td></tr>
+<tr class="hl"><td>Times of day moved</td><td>67 / 71</td></tr>
+<tr class="hl"><td>Warning threshold changed (3 lb → 5 lb)</td><td>47 / 47</td></tr>
+<tr class="hl"><td>Appointment date moved</td><td>48 / 48</td></tr>
+<tr class="hl"><td>Phone digit changed</td><td>35 / 35</td></tr>
+</table>
+<div class="foot">Errors are injected by my own scripts, so these are not real-world error rates. Every miss is listed in eval/RESULTS.json.</div></div>
+</div></div>
+<script>let i=0;const r=[...document.querySelectorAll('tr.hl')];setTimeout(function s(){if(i<r.length){r[i++].classList.add('on');setTimeout(s,900)}},1500)</script>
+</body></html>

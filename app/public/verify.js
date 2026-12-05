@@ -85,6 +85,7 @@ function fuzzyLocate(text, map, q) {
 }
 
 const numbersIn = (s) => (normalize(s).replace(/(\d),(\d{3})\b/g, "$1$2").match(/\d*\.\d+|\d+/g) || []).map(Number);
+export const numbersOf = (s) => numbersIn(s);
 const countMap = (arr) => arr.reduce((m, x) => m.set(x, (m.get(x) || 0) + 1), new Map());
 
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
@@ -186,6 +187,9 @@ const STATUS_WORDS = {
   hold: /\b(hold|held|pause\w*|do not (take|restart|resume) .{0,40}until|don'?t take .{0,40}until|until (you are )?(seen|told|cleared|instructed))\b/i,
   continue: /\b(continu\w*|cont|keep|same|no change|unchanged|resume|as before|as usual|home med\w*)\b/i,
 };
+// "Hold dose if heart rate under 55", "skip it when BP is under 100": a rule for single doses, not "on hold".
+const CONDITIONAL_HOLD = /\b(?:hold|skip|do not take|don'?t take)(?:\s+(?:this|the|your|a|that|each))?(?:\s+(?:dose|doses|tablet|pill|it))?\s+(?:if|when|for)\b[^.\n|;]{0,90}\.?/gi;
+export const conditionalHolds = (ctx) => [...String(ctx).matchAll(CONDITIONAL_HOLD)].map((m) => m[0].trim());
 const STATUS_OF = (w) => {
   w = String(w || "").toLowerCase().replace(/[^a-z/]/g, "");
   if (/^(new|start|started|begin|added)$/.test(w)) return "new";
@@ -277,6 +281,7 @@ function mentionsOf(source, item) {
 
 function itemChecks(kind, item, ctx, source, loc, otherNames) {
   const problems = [], flags = [], unverifiedAmounts = [];
+  let declaredOut = null;
   const qn = normalize(ctx);
   const ctxNums = new Set(numbersIn(ctx));
   if (kind === "medications") for (const n of numbersIn(mentionsOf(source, item))) ctxNums.add(n);
@@ -312,7 +317,10 @@ function itemChecks(kind, item, ctx, source, loc, otherNames) {
     }
     // status: must be supported by words in the item or its section header
     const declared = declaredStatus(source, loc, ctx);
-    const holdSaid = STATUS_WORDS.hold.test(ctx) || declared === "hold";
+    if (declared) declaredOut = declared;
+    // a status the papers declare (table column, status word, section header) wins over a "hold" in the text;
+    // conditional holds ("hold dose if heart rate under 55") never mean "on hold"
+    const holdSaid = declared ? declared === "hold" : STATUS_WORDS.hold.test(String(ctx).replace(CONDITIONAL_HOLD, " "));
     if (holdSaid && !["hold", "stop"].includes(item.status)) flags.push("hold");
     else if (declared && declared !== item.status) flags.push("status");
     else if (!declared && item.status && STATUS_WORDS[item.status]) {
@@ -354,7 +362,7 @@ function itemChecks(kind, item, ctx, source, loc, otherNames) {
     const digits = String(item.phone).replace(/\D/g, "");
     if (digits.length >= 7 && !normalize(source).replace(/\D/g, "").includes(digits.slice(-7))) problems.push(`the phone number is not in your papers`);
   }
-  return { problems, flags, unverifiedAmounts };
+  return { problems, flags, unverifiedAmounts, declared: declaredOut };
 }
 
 // "40 mg (1 tab)" -> "40 mg" when "1 tab" is not in the papers
@@ -404,13 +412,13 @@ export function verifyPlan(source, plan) {
       }
       const nameW = new Set(words(`${item.name || ""} ${item.name_as_written || ""}`));
       // Try each occurrence of the (first) quote; keep the first one whose surroundings pass the checks.
-      let found = null, problems = [], flags = [], amounts = [];
+      let found = null, problems = [], flags = [], amounts = [], declared = null;
       for (const first of cands[0].slice(0, 12)) {
         const locs = [first, ...cands.slice(1).map((c) => c[0])];
         const ctx = locs.map((l) => contextOf(source, l)).join("\n");
         const others = kind === "medications" ? (plan.medications || []).filter((x) => x !== item).flatMap((x) => words(x.name).filter((w) => w.length > 3 && !nameW.has(w))) : [];
         const r = itemChecks(kind, item, ctx, source, first, others);
-        if (!r.problems.length) { found = locs; flags = r.flags; amounts = r.unverifiedAmounts; problems = []; break; }
+        if (!r.problems.length) { found = locs; flags = r.flags; amounts = r.unverifiedAmounts; declared = r.declared; problems = []; break; }
         if (!problems.length) problems = r.problems;
       }
       if (!found) { unverified.push({ kind, item, reason: problems.join("; ") }); continue; }
@@ -418,7 +426,15 @@ export function verifyPlan(source, plan) {
       verified++;
       const kept1 = { ...item, source: found, checks: flags };
       for (const f of PLAIN_FIELDS) if (kept1[f]) kept1[f] = plainWords(kept1[f]);
+      if (kind === "medications") { const rules = conditionalHolds(found.map((l) => contextOf(source, l)).join("\n")); if (rules.length) kept1.hold_rule = [...new Set(rules)].join(" "); }
       if (amounts && amounts.length) { kept1.dose = dropAmounts(item.dose, amounts); kept1.dose_trimmed = true; }
+      // the AI said "hold" but the papers state another status for this item (e.g. "CHANGED" with "hold dose if heart rate under 55"):
+      // taking a medicine off the plan is the dangerous direction, so the papers' own status is used
+      if (kind === "medications" && item.status === "hold" && declared && declared !== "hold") {
+        kept1.status = declared;
+        flags = flags.filter((f) => f !== "status");
+        kept1.checks = flags.concat("status_from_papers");
+      }
       if (flags.includes("hold")) {
         kept1.status = "hold";
         autoUnclear.push({ question: `Your papers say to hold ${item.name_as_written || item.name}. Ask when, and whether, to start it again.`, source: found, auto: true });

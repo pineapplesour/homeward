@@ -1,6 +1,6 @@
 import { llmJSON, json, rateLimit, readBody } from "../_lib.js";
 import { ASK_SYSTEM, askUser } from "../_prompts.js";
-import { locate } from "../../public/verify.js";
+import { locate, numbersOf } from "../../public/verify.js";
 
 export async function onRequestPost({ request, env }) {
   let b;
@@ -26,6 +26,13 @@ export async function onRequestPost({ request, env }) {
     let answered = !!data.answered && located.length > 0;
     let answer = String(data.answer || "");
     if (data.answered && !located.length) answer = "I could not find this in your papers, so I won't guess. Please ask your care team.";
-    return json({ answered, answer, source: located, emergency: !!data.emergency, model, grounded: located.length });
+    // Every number in the answer must be in the quoted lines (or the question); otherwise only the lines are shown.
+    let numbersChecked = true;
+    if (answered) {
+      const have = new Set(numbersOf(located.map((l) => text.slice(l.start, l.end)).join(" ") + " " + q));
+      const bad = numbersOf(answer).filter((n) => n !== 911 && n !== 0 && !have.has(n));
+      if (bad.length) { numbersChecked = false; answer = "Here is what your papers say about this (the AI's wording had a number that is not in these lines, so it is not shown):"; }
+    }
+    return json({ answered, answer, source: located, emergency: !!data.emergency, model, grounded: located.length, numbersChecked });
   } catch (e) { return json({ error: e.message }, 503); }
 }
